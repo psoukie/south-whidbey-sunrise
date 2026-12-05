@@ -137,3 +137,17 @@ time { font-variant-numeric: tabular-nums; }
   .about { border-inline-start: 1px solid var(--rule); padding-inline-start: 1.5rem; }
   .episode-layout { grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.6fr); gap: clamp(2rem, 5vw, 4rem); }
 }
+
+/* Build-out additions: audio player, episode description measure,
+   archive spacing, previous/next navigation. */
+audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
+.ep-desc { max-inline-size: 68ch; }
+.archive-list { margin-block-end: 3.5rem; }
+.episode-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  padding-block-end: 2.5rem;
+}
+.episode-nav a { display: inline-flex; align-items: center; min-block-size: 44px; }

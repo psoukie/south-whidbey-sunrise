@@ -151,3 +151,76 @@ audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
   padding-block-end: 2.5rem;
 }
 .episode-nav a { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+/* Site tweaks (Dec 5, 2026): one content measure on home and archive,
+   and a sticky masthead that collapses on scroll. */
+
+/* Tweak 1: at desktop widths the home page no longer splits into two
+   columns, so the Recent episodes list takes the same full measure of
+   the wrap as the archive list on /episodes/. About stacks below it,
+   its divider moved from the side to the top. */
+@media (min-width: 48rem) {
+  .home-sections { grid-template-columns: minmax(0, 1fr); }
+  .about {
+    border-inline-start: none;
+    border-block-start: 1px solid var(--rule);
+    padding-inline-start: 0;
+    padding-block-start: 1.5rem;
+  }
+}
+
+/* Tweak 2: sticky masthead. Expanded it carries the full logo at ~1.7x
+   its former size; scrolled, only the icon remains, at the former
+   logo size. The two brand images share one grid cell. */
+.masthead { position: sticky; top: 0; z-index: 10; }
+.masthead-inner { padding-block: 0.9rem; }
+.skip-link { z-index: 20; }
+.brand { display: grid; }
+.brand img { grid-area: 1 / 1; }
+.brand .logo-full { inline-size: clamp(6.8rem, 18.7vw, 10.2rem); }
+.brand .logo-icon { inline-size: clamp(4rem, 11vw, 6rem); opacity: 0; }
+
+/* Scroll-driven collapse where supported; elsewhere the masthead
+   simply stays expanded and sticky. */
+@supports (animation-timeline: scroll()) {
+  @keyframes masthead-shrink {
+    from { padding-block: 0.9rem; }
+    to { padding-block: 0.4rem; }
+  }
+  @keyframes logo-full-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+      inline-size: clamp(6.8rem, 18.7vw, 10.2rem);
+      visibility: visible;
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.85);
+      inline-size: clamp(2.4rem, 6.3vw, 3.8rem);
+      visibility: hidden;
+    }
+  }
+  @keyframes logo-icon-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .masthead-inner {
+    animation: masthead-shrink linear both;
+    animation-timeline: scroll();
+    animation-range: 0px 160px;
+  }
+  .brand .logo-full {
+    animation: logo-full-out linear both;
+    animation-timeline: scroll();
+    animation-range: 0px 160px;
+  }
+  .brand .logo-icon {
+    animation: logo-icon-in linear both;
+    animation-timeline: scroll();
+    animation-range: 0px 160px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead-inner, .brand .logo-full, .brand .logo-icon { animation: none; }
+}

@@ -183,7 +183,12 @@ audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
    width clamp times its aspect (80.6/127.5 = 0.6322), plus 0.4rem
    of breathing room above and below. */
 :root { --mini-h: calc(clamp(4rem, 11vw, 6rem) * 0.6322 + 0.8rem); }
-.masthead { position: relative; z-index: 6; background: var(--navy); }
+/* translateZ(0) promotes the masthead to its own compositing layer:
+   WebKit paints a stuck sticky element on a promoted layer above a
+   plain positioned sibling regardless of z-index, so without this
+   the mini bar stayed on top of the masthead when scrolled back to
+   the top. On the same plane, z-index 6 vs 5 resolves as intended. */
+.masthead { position: relative; z-index: 6; transform: translateZ(0); background: var(--navy); }
 .masthead-inner { padding-block: 0.9rem; }
 .skip-link { z-index: 20; }
 .brand .logo-full { inline-size: clamp(6.8rem, 18.7vw, 10.2rem); }

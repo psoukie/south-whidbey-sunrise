@@ -153,7 +153,7 @@ audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
 .episode-nav a { display: inline-flex; align-items: center; min-block-size: 44px; }
 
 /* Site tweaks (Dec 5, 2026): one content measure on home and archive,
-   and a sticky masthead that collapses on scroll. */
+   and a hidden sticky mini bar the masthead uncovers on scroll. */
 
 /* Tweak 1: at desktop widths the home page no longer splits into two
    columns, so the Recent episodes list takes the same full measure of
@@ -169,58 +169,65 @@ audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
   }
 }
 
-/* Tweak 2: sticky masthead. Expanded it carries the full logo at ~1.7x
-   its former size; scrolled, only the icon remains, at the former
-   logo size. The two brand images share one grid cell. */
-.masthead { position: sticky; top: 0; z-index: 10; }
+/* Tweak 2 (rebuilt): hidden sticky mini bar. A compact bar (icon +
+   nav) is sticky at the very top of the document but starts out
+   fully covered by the opaque masthead, which is pulled up over it
+   by the bar's negative bottom margin. The masthead itself is
+   ordinary flow content — not sticky — so scrolling carries it away
+   and uncovers the mini bar, already pinned. Pure CSS: no
+   scroll-driven animations (WebKit on iPhone does not engage them)
+   and no JavaScript. The mini bar is a visual duplicate of the
+   masthead's branding and nav: it is aria-hidden and its links are
+   removed from the tab order; the accessible nav is the main one.
+   --mini-h is the bar's exact height at every viewport: the icon's
+   width clamp times its aspect (80.6/127.5 = 0.6322), plus 0.4rem
+   of breathing room above and below. */
+:root { --mini-h: calc(clamp(4rem, 11vw, 6rem) * 0.6322 + 0.8rem); }
+.masthead { position: relative; z-index: 6; background: var(--navy); }
 .masthead-inner { padding-block: 0.9rem; }
 .skip-link { z-index: 20; }
-.brand { display: grid; }
-.brand img { grid-area: 1 / 1; }
 .brand .logo-full { inline-size: clamp(6.8rem, 18.7vw, 10.2rem); }
-.brand .logo-icon { inline-size: clamp(4rem, 11vw, 6rem); opacity: 0; }
-
-/* Scroll-driven collapse where supported; elsewhere the masthead
-   simply stays expanded and sticky. */
-@supports (animation-timeline: scroll()) {
-  @keyframes masthead-shrink {
-    from { padding-block: 0.9rem; }
-    to { padding-block: 0.4rem; }
-  }
-  @keyframes logo-full-out {
-    from {
-      opacity: 1;
-      transform: scale(1);
-      inline-size: clamp(6.8rem, 18.7vw, 10.2rem);
-      visibility: visible;
-    }
-    to {
-      opacity: 0;
-      transform: scale(0.85);
-      inline-size: clamp(2.4rem, 6.3vw, 3.8rem);
-      visibility: hidden;
-    }
-  }
-  @keyframes logo-icon-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  .masthead-inner {
-    animation: masthead-shrink linear both;
-    animation-timeline: scroll();
-    animation-range: 0px 160px;
-  }
-  .brand .logo-full {
-    animation: logo-full-out linear both;
-    animation-timeline: scroll();
-    animation-range: 0px 160px;
-  }
-  .brand .logo-icon {
-    animation: logo-icon-in linear both;
-    animation-timeline: scroll();
-    animation-range: 0px 160px;
-  }
+.mini-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  block-size: var(--mini-h);
+  margin-block-end: calc(-1 * var(--mini-h));
+  background: var(--navy);
+  color: var(--paper);
+  border-block-end: 2px solid var(--gold);
+  overflow: hidden;
 }
-@media (prefers-reduced-motion: reduce) {
-  .masthead-inner, .brand .logo-full, .brand .logo-icon { animation: none; }
+.mini-bar :focus-visible { outline-color: var(--gold); }
+.mini-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+  block-size: 100%;
 }
+.mini-brand { flex: none; display: block; }
+.mini-brand img {
+  display: block;
+  inline-size: clamp(4rem, 11vw, 6rem);
+  block-size: auto;
+}
+.mini-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem clamp(0.75rem, 2.5vw, 1.8rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.mini-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+/* Anchors land below the pinned mini bar, not under it. */
+[id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }

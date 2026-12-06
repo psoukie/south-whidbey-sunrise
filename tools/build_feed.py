@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 
 ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
-PODCAST = "https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md"
+PODCAST = "https://podcastindex.org/namespace/1.0"
 CONTENT = "http://purl.org/rss/1.0/modules/content/"
 ATOM = "http://www.w3.org/2005/Atom"
 for prefix, uri in [("itunes", ITUNES), ("podcast", PODCAST),

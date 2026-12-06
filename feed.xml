@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md" version="2.0">
   <channel>
     <atom:link href="https://southwhidbeysunrise.com/feed.xml" rel="self" type="application/rss+xml" />
     <title>South Whidbey Sunrise</title>
@@ -68,6 +68,7 @@ Almanac: Waning crescent moon, less than a fifth lit, heading to a new moon on T
       <itunes:episode>8</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-04/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Thursday, December 3, 2026</title>
@@ -100,6 +101,7 @@ Almanac: Sunset at 4:18 PM in Langley, eight hours and thirty-six minutes of day
       <itunes:episode>7</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-03/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Wednesday, December 2, 2026</title>
@@ -132,6 +134,7 @@ Almanac: High tide at Langley of 12.0 feet at 11:45 AM today
       <itunes:episode>6</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-02/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Tuesday, December 1, 2026</title>
@@ -162,6 +165,7 @@ Almanac: The moon reaches its last quarter today
       <itunes:episode>5</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-01/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Monday, November 30, 2026</title>
@@ -192,6 +196,7 @@ Almanac: Sunset 4:18 PM in Langley — eight hours and forty-one minutes of dayl
       <itunes:episode>4</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-11-30/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Friday, November 27, 2026</title>
@@ -216,6 +221,7 @@ Almanac: Overnight extra low tide of minus 3.7 feet just before midnight, a swin
       <itunes:episode>3</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-11-27/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Thursday, November 26, 2026</title>
@@ -239,6 +245,7 @@ Almanac: This morning's extra high tide, among the highest of the year, peaking 
       <itunes:episode>2</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-11-26/transcript.vtt" type="text/vtt" />
     </item>
     <item>
       <title>South Whidbey Sunrise — Wednesday, November 25, 2026</title>
@@ -261,6 +268,7 @@ Almanac: Sunset 4:22 PM in Langley — just under nine hours of daylight</descri
       <itunes:episode>1</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-11-25/transcript.vtt" type="text/vtt" />
     </item>
   </channel>
 </rss>

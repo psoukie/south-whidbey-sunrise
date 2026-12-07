@@ -1,0 +1,126 @@
+{
+  "feed_url": "https://southwhidbeysunrise.com/feed.xml",
+  "site_url": "https://southwhidbeysunrise.com/",
+  "media_base": "https://media.southwhidbeysunrise.com/",
+  "title": "South Whidbey Sunrise",
+  "subtitle": "Morning News for Whidbey Island",
+  "author": "Pavel Soukenik",
+  "owner_name": "Pavel Soukenik",
+  "owner_email": "pavels@outlook.com",
+  "language": "en-US",
+  "copyright": "All rights reserved.",
+  "description": "South Whidbey Sunrise is a weekday morning newscast with the day's essential briefing in under ten minutes, focused on the south end of Whidbey Island, Washington.\n\nEach edition includes leading local and national stories and the world headlines, the island weather forecast, travel conditions for the local ferries, regional rail, and local roads. The briefing closes with a short note from the natural world.\n\nEvery weekday carries its own feature: Sports on Monday, Money & Markets on Tuesday, Science & Technology on Wednesday, Arts on Thursday, and a preview of the Whidbey weekend on Friday.\n\nSouth Whidbey Sunrise is created and produced using Muse AI. Format, music, and episode reviews by Pavel Soukenik.",
+  "podcast_guid": "e43d50f7-9335-47a2-92f0-aeeebd18b755",
+  "cover_file": "south-whidbey-sunrise-cover.png",
+  "categories": [
+    {
+      "text": "News",
+      "sub": [
+        "Daily News",
+        "Sports News"
+      ]
+    },
+    {
+      "text": "Business",
+      "sub": []
+    },
+    {
+      "text": "Arts",
+      "sub": []
+    },
+    {
+      "text": "Science",
+      "sub": []
+    }
+  ],
+  "episodes": [
+    {
+      "date": "2026-12-04",
+      "title": "South Whidbey Sunrise — Friday, December 4, 2026",
+      "guid": "f513d7b5-0b15-4048-9f00-07afd0ec1a54",
+      "pubDate": "Fri, 04 Dec 2026 14:32:53 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Washington judge blocks enforcement of voter-approved Initiative 638 ban on transgender girls in girls school sports, the day the law was due to take effect\nWeather: No rain today, mostly cloudy, high near 50, low around 42 tonight; Saturday mostly cloudy, high near 49; Sunday rain chance from late morning, high near 48\nLocal: Tacoma, Yakima and Lake Washington school districts sue Washington over education funding, arguing the state is failing its constitutional duty\nLocal: Island County commissioners hold a public hearing on the 2027 county budget Monday, December 7 at 10 AM in Coupeville\nLocal: Governor Ferguson freezes hiring, salary increases and new contracts at state agencies, citing a 4 billion dollar shortfall\nU.S.: President Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations\nWorld: At least 62 killed in Indonesia's Papua riots; foreign peacekeepers to deploy to Gaza within 60 days; Israel coalition talks hinge ahead of a Sunday deadline\nTravel: Coupeville Port Townsend 5:15 PM and 6:00 PM sailings cancelled tonight for tides; Mukilteo Clinton and Sounder N Line normal; I-5 express lanes close 11 PM tonight until Monday 5 AM\nThe Whidbey Weekend: Clinton Holiday Market Saturday 10 AM to 4 PM and Sunday 10 AM to 2 PM; Langley Celebration of Light Saturday 4 to 6 PM; Freeland Parade of Lights Sunday, festivities from 2 PM, parade at 4 PM\nAlmanac: Waning crescent moon, less than a fifth lit, heading to a new moon on Tuesday, December 8\n\n00:00:00 Top Story\n00:01:03 Weather\n00:01:49 News\n00:04:44 Travel\n00:05:43 The Whidbey Weekend\n00:06:34 Closing",
+      "file": "south-whidbey-sunrise-2026-12-04.mp3",
+      "length": 3724126,
+      "duration": 430,
+      "episode": 8
+    },
+    {
+      "date": "2026-12-03",
+      "title": "South Whidbey Sunrise — Thursday, December 3, 2026",
+      "guid": "ddb58c7c-4b66-4b8e-9bd3-d94b444d3363",
+      "pubDate": "Thu, 03 Dec 2026 14:31:13 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coupeville Town Council unanimously raises Mayor Molly Hughes's salary 23 percent, from $72,000 to $88,560, effective December 1 through December 31, 2027\nWeather: Rain today, high near 47, rain likely mainly before 10 PM tonight, steady around 44; Friday partly sunny, high near 49; Saturday mostly cloudy, high near 49\nLocal: Grant Shaw certified as the next District 3 Island County commissioner, 25,305 votes to Matthew Van Pelt's 18,473\nU.S.: Homeland Security watchdog finds the ICE hiring surge dropped longtime training safeguards to reach expansion targets\nU.S.: Senate passes by voice vote a bill allowing states and Epstein victims to sue for the release of Epstein records, sending it to the president\nU.S.: Nvidia chief executive Jensen Huang testifies publicly before the Senate Banking Committee today as the congressional inquiry into the company widens\nU.S.: Supreme Court seems split over whether assault weapons bans in Connecticut and the Chicago area violate the Second Amendment\nWorld: Russian strike on a Kyiv shopping center kills 4; Nepal declares 3,915 people missing in August's floods dead; Kim Jong Un wraps up a rare state visit to China\nTravel: Both Whidbey ferry routes and the Sounder N Line on normal schedules; northbound I-405 in Renton reopened at 4 AM; tonight northbound I-5 express lanes close fully at 11 PM and the I-405 ramps to eastbound I-90 close at 10 PM\nArts and Entertainment: Whidbey Island Dance Theatre's Nutcracker runs at WICA December 10 to 20 with a Puget Sound second act; callouts to What's That Sound? tonight at WICA, Friday's Lantern Walk in Langley, the Wittlich Chapman Group Saturday at Ott and Hunter, and Pacific Northwest Ballet's Nutcracker Friday at McCaw Hall\nAlmanac: Sunset at 4:18 PM in Langley, eight hours and thirty-six minutes of daylight\n\n00:00:00 Top Story\n00:01:04 Weather\n00:01:50 News\n00:05:07 Travel\n00:05:54 Arts and Entertainment\n00:08:01 Closing",
+      "file": "south-whidbey-sunrise-2026-12-03.mp3",
+      "length": 4375964,
+      "duration": 512,
+      "episode": 7
+    },
+    {
+      "date": "2026-12-02",
+      "title": "South Whidbey Sunrise — Wednesday, December 2, 2026",
+      "guid": "77987fab-4828-4143-b3cb-85615895ad02",
+      "pubDate": "Wed, 02 Dec 2026 14:58:59 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Warren Buffett, Berkshire Hathaway's longtime leader, dies at 96; little change expected at the company right away\nWeather: Increasing clouds, high near 48, rain arriving mainly after 4 AM tonight, low 41; Thursday rain, high 48; Friday mostly cloudy, high 49\nLocal: Island County commissioners consider a $228,741 facility assessment contract and a $267,000 request for Grace Landing Cottages in Langley, and hear a curbside recycling update\nLocal: More than 70 Whidbey students walked out last week pressing the county to declare a climate emergency\nU.S.: Powerful storm brings extreme rain, mudslides and water rescues to Southern California around Los Angeles\nWorld: Russian attacks damage Ukrainian ports and transport, 6 killed in Kharkiv; Xi and Kim agree to deepen China North Korea cooperation; Israel's Eisenkot nears forming a government\nComing up on Whidbey: What's That Sound? holiday variety show at WICA Thursday 7 PM; Bayview Holiday Market Saturday 10 AM–3 PM; Langley Celebration of Light Saturday 4–6 PM; Clinton Holiday Market Saturday and Sunday\nTravel: Both Whidbey ferry routes on normal schedule; Sounder N Line normal; northbound I-405 in Renton closes fully overnight tonight, 11:59 PM–4 AM\nScience and Technology: Seattle startup Talus Bio raises $14 million for AI targeting disordered, hard to drug proteins\nAlmanac: High tide at Langley of 12.0 feet at 11:45 AM today\n\n00:00:00 Top Story\n00:01:01 Weather\n00:01:38 News\n00:03:56 Coming up on Whidbey\n00:04:34 Travel\n00:05:26 Science and Technology\n00:06:24 Closing",
+      "file": "south-whidbey-sunrise-2026-12-02.mp3",
+      "length": 3609501,
+      "duration": 416,
+      "episode": 6
+    },
+    {
+      "date": "2026-12-01",
+      "title": "South Whidbey Sunrise — Tuesday, December 1, 2026",
+      "guid": "ce04c851-e61e-4a28-b5e0-402163da908a",
+      "pubDate": "Tue, 01 Dec 2026 14:17:07 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coastal Flood Advisory for Island County from 8 AM to 2 PM today — minor flooding of 1.75 to 2.5 feet possible around the 11:01 AM high tide at Langley of 12.1 feet, a step down from Monday's warning\nWeather: Rain mainly before 5 PM today, high near 50, low around 40 tonight; Wednesday mostly cloudy, high near 48; Thursday rain, high near 48\nLocal: Island County commissioners take public comment today on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value\nU.S.: Chuck Schumer faces Chris Van Hollen in a vote for Senate Democratic leader\nU.S.: Justice Department and Alabama agree to a settlement over the state's troubled prison system\nWorld: Russian aerial attack on Kyiv and other areas of Ukraine kills 5 and wounds more than 20; Kim Jong Un arrives in Beijing for his first state visit to China; Paris court upholds Sarkozy's 5-year prison sentence\nTravel: Both Whidbey ferry routes on normal schedule with no WSF alert; Sounder N Line normal with no alerts; northbound I-5 express lanes at the Ship Canal Bridge reduced from 7 PM tonight and fully closed at 11 PM\nMoney and Markets: S&P 500 up 0.6% to 7,344.73 and Nasdaq up 1.4% to 24,479.21 in a tech-led Monday close; markets price a 25-basis-point Fed hike at the December 8–9 meeting as near certain, with Friday's jobs report ahead\nAlmanac: The moon reaches its last quarter today\n\n00:00:00 Top Story\n00:01:07 Weather\n00:01:41 News\n00:03:51 Travel\n00:04:41 Money and Markets\n00:05:55 Closing",
+      "file": "south-whidbey-sunrise-2026-12-01.mp3",
+      "length": 3425596,
+      "duration": 393,
+      "episode": 5
+    },
+    {
+      "date": "2026-11-30",
+      "title": "South Whidbey Sunrise — Monday, November 30, 2026",
+      "guid": "46113370-e9ed-4ffa-b886-f4191e0b5a42",
+      "pubDate": "Mon, 30 Nov 2026 14:20:45 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coastal Flood Warning for Island County until 1 PM today — inundation of 2.5 to 3 feet possible along shorelines and low-lying areas, road closures possible\nWeather: Rain all day, high near 52, a half to three quarters of an inch; tonight rain, low around 48, gusts to 36 mph; Wind Advisory 1–10 PM; Tuesday rain likely, high near 50; Wednesday mostly cloudy, high near 49\nLocal: Langley looks to hire a city administrator using revenue from the levy lid lift voters approved this month; the lift was left out of the 2027 budget, so amendments are being considered\nU.S.: Thanksgiving travel weekend closed Sunday with foul weather in some areas and lingering worries after recent airline technology failures\nU.S.: Claiming Age Clarity Act gives Social Security claiming ages new plain-language names; benefits and eligibility unchanged\nWorld: Spain's conservative People's Party and far-right Vox win Sunday's election, ending Prime Minister Sánchez's tenure; deaths in Congo's Ebola outbreak reach 6,000; China manufacturing contracts in November\nTravel: Both Whidbey ferry routes on normal schedule with no WSF alert this morning; Sounder N Line on its normal weekday schedule; northbound I-5 express lanes at the Ship Canal Bridge close at 9 PM tonight for drainage work\nSports: Seahawks lose 20–17 at San Francisco after leading 17–3 at halftime, fall to 6–5; Kraken split the Edmonton home-and-home, winning 4–2 Friday and losing 3–2 in overtime Saturday; Washington Huskies beat No. 14 Oregon 33–27 in double overtime\nAlmanac: Sunset 4:18 PM in Langley — eight hours and forty-one minutes of daylight\n\n00:00:00 Top Story\n00:01:02 Weather\n00:01:48 News\n00:04:13 Travel\n00:05:11 Sports\n00:06:46 Closing",
+      "file": "south-whidbey-sunrise-2026-11-30.mp3",
+      "length": 3804604,
+      "duration": 440,
+      "episode": 4
+    },
+    {
+      "date": "2026-11-27",
+      "title": "South Whidbey Sunrise — Friday, November 27, 2026",
+      "guid": "226348f5-48ae-4f18-9201-4ae9b4210359",
+      "pubDate": "Fri, 27 Nov 2026 14:18:48 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nOpen: Coastal Flood Advisory for Island County until 11 AM today, inundation of 2 to 2.5 feet possible around the 7:42 AM high tide at Langley of 12.6 feet\nWeather: Rain mainly before 4 PM today, high near 51, low around 40 tonight; Saturday mostly cloudy, high near 49; Sunday rain likely, high near 50\nLocal: Island County commissioners take public comment Tuesday, December 1 on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value\nU.S.: Black Friday shoppers put discounted necessities alongside gifts, as AI tools and higher costs steer spending, the AP reports\nU.S.: EPA test results from sampling after Wednesday's Army detonation of lead azide in Middletown, Iowa, could begin arriving today\nU.S.: Federal judge blocks the FCC from an early review of ABC's broadcast licenses\nWorld: European leaders choose Pablo Hernández de Cos as next ECB president; North Korea's Kim vows to build more nuclear weapons; China and other trading partners hit back at U.S. tariff plans\nTravel: Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, final sailings 6:45 PM and 7:30 PM on the last night of tidal cancellations; Mukilteo Clinton running and busy both directions; no Sounder service today\nThe Whidbey Weekend: Greenbank Farm Holiday Market Friday to Sunday 10 AM to 4:30 PM with Santa by fire truck Saturday; Holiday Market at Whidbey Island Distillery in Langley Saturday and Sunday noon to 5; Light Up Your Holiday at Admiralty Head Lighthouse Saturday 4 to 6 PM; Meerkerk Gardens Turkey Trek today at 1 PM\nAlmanac: Overnight extra low tide of minus 3.7 feet just before midnight, a swing of more than 16 feet to this morning's high tide",
+      "file": "south-whidbey-sunrise-2026-11-27.mp3",
+      "length": 4153664,
+      "duration": 484,
+      "episode": 3
+    },
+    {
+      "date": "2026-11-26",
+      "title": "South Whidbey Sunrise — Thursday, November 26, 2026",
+      "guid": "66132ff9-ca16-4dc3-b04c-142c7574fe6a",
+      "pubDate": "Thu, 26 Nov 2026 14:15:30 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nOpen: Coastal Flood Warning for Island County until 10 AM today, inundation of 2.5 to 3.5 feet possible, with a Wind Advisory until noon\nWeather: Rain chance 50% today, high near 57, gusts to 30 mph, low around 46 tonight; Friday rain, high near 50; Saturday partly sunny, high near 49\nU.S.: Powerful storms disrupt Thanksgiving travel; Macy's Thanksgiving Day Parade postponed to Saturday for the first time in 100 years; AAA expects 81.5 million travellers\nU.S.: Army detonates nearly 5 tons of degraded explosives in Middletown, Iowa, on Wednesday\nLocal: Thanksgiving Day Community Dinner in Oak Harbor today, noon to 4 PM\nWorld: Ukraine says Russia hit two grain ships near Odesa; Serbia presidential election set for December 27; Pope Leo criticises the COP31 climate talks failure\nTravel: Mukilteo Clinton on holiday adjustments; Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, final sailings 6:45 PM and 7:30 PM; no Sounder service today or Friday\nArts and Entertainment: Kermet Apio at WICA in Langley Saturday at 7:30 PM; Greenbank Farm Holiday Market Friday to Sunday; Light Up Your Holiday at Admiralty Head Lighthouse Saturday\nAlmanac: This morning's extra high tide, among the highest of the year, peaking for inland waters today",
+      "file": "south-whidbey-sunrise-2026-11-26.mp3",
+      "length": 3679514,
+      "duration": 425,
+      "episode": 2
+    },
+    {
+      "date": "2026-11-25",
+      "title": "South Whidbey Sunrise — Wednesday, November 25, 2026",
+      "guid": "fe1b4f6b-3140-46b6-a73d-9291b0852794",
+      "pubDate": "Wed, 25 Nov 2026 20:54:31 +0000",
+      "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nOpen: King tides bring a coastal flood advisory for Island County until 9 AM today, with a wind advisory from 4 PM today to 11 AM Thanksgiving and a coastal flood watch for Thanksgiving\nWeather: Rain today, high near 55, low around 50 tonight with gusts to 36 mph; Thanksgiving rain, high 56; Friday rain likely, high 51\nLocal: Langley City Council revises affordable housing requirements, exempting developments serving households up to 120% of area median income from the 15% affordable-unit requirement\nU.S.: Kilmar Abrego Garcia leaves the United States voluntarily for Spain\nWorld: US proposes new tariffs on 14 trading partners; Houthis say they attacked a Saudi oil refinery and Riyadh's financial district; record migrant arrivals in Spain's Canary Islands\nTravel: Clinton Mukilteo on normal schedule; Coupeville Port Townsend 6:45 PM and 8:30 PM sailings from Port Townsend and 7:30 PM and 9:10 PM sailings from Coupeville cancelled tonight for tides; Sounder N Line normal today, no Sounder service Thanksgiving or Friday\nScience and Technology: Oregon State study finds smoke-affected hops affect beer most when added after fermentation, not on the hot side of brewing\nAlmanac: Sunset 4:22 PM in Langley — just under nine hours of daylight",
+      "file": "south-whidbey-sunrise-2026-11-25.mp3",
+      "length": 4091345,
+      "duration": 477,
+      "episode": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+00:00:00 Top Story
+00:01:03 Weather
+00:01:49 News
+00:04:44 Travel
+00:05:43 The Whidbey Weekend
+00:06:34 Closing

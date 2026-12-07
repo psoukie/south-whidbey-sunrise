@@ -1,0 +1,6 @@
+turn-01 Top Story
+turn-02 Weather
+turn-03 News
+turn-08 Travel
+turn-09 The Whidbey Weekend
+turn-10 Closing

@@ -1,0 +1,7 @@
+turn-01 Top Story
+turn-02 Weather
+turn-03 News
+turn-07 Coming up on Whidbey
+turn-08 Travel
+turn-09 Sports
+turn-10 Closing

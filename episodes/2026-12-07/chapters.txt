@@ -1,0 +1,7 @@
+00:00:00 Top Story
+00:01:11 Weather
+00:02:04 News
+00:04:41 Coming up on Whidbey
+00:05:26 Travel
+00:06:21 Sports
+00:07:25 Closing

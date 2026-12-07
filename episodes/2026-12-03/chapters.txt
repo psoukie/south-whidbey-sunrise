@@ -1,0 +1,6 @@
+00:00:00 Top Story
+00:01:04 Weather
+00:01:50 News
+00:05:07 Travel
+00:05:54 Arts and Entertainment
+00:08:01 Closing

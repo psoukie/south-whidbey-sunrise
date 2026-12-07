@@ -39,6 +39,39 @@ South Whidbey Sunrise is created and produced using Muse AI. Format, music, and 
     <itunes:explicit>false</itunes:explicit>
     <itunes:new-feed-url>https://southwhidbeysunrise.com/feed.xml</itunes:new-feed-url>
     <item>
+      <title>South Whidbey Sunrise — Monday, December 7, 2026</title>
+      <itunes:title>South Whidbey Sunrise — Monday, December 7, 2026</itunes:title>
+      <itunes:author>Pavel Soukenik</itunes:author>
+      <description>A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.
+
+Top Story: EF3 tornado hits Siloam Springs, Arkansas, early Sunday — 25 to 30 people taken to hospitals, no deaths, more than 200 buildings damaged
+Weather: Rain chance mainly after 4 PM today, high near 50; tonight rain likely, low around 47, south wind gusts to 37 mph and a gale warning on Puget Sound waters; Tuesday rain, high near 54; Wednesday rain, high near 54
+Local: Island County commissioners hold four public hearings today at 10 AM in Coupeville on the 2027 budget and three property tax levy increases
+Local: Washington State Ferries holds a Clinton terminal improvements community meeting Thursday, December 10, 6–7:30 PM at Clinton Community Hall
+U.S.: Senator Chuck Schumer says he will not seek reelection in 2028, days after Democrats reelected him their leader
+World: Israel's Eisenkot says he has formed a government for parliament approval; Malaysia resumes the search for MH370; Gambia's President Barrow wins a third term
+Coming up on Whidbey: Hedgebrook Playwrights Showcase at WICA Tuesday; Langley Library early release activities Wednesday 2–3 PM; Whidbey Island Dance Theatre's Nutcracker opens at WICA Thursday, running to December 20
+Travel: Coupeville Port Townsend tidal cancellations today — 5:15 PM and 6:45 PM from Port Townsend, 6:00 PM and 7:30 PM from Coupeville; Mukilteo Clinton and Sounder N Line normal; I-5 express lanes and westbound SR 520 reopened at 5 AM
+Sports: Kraken beat Buffalo 5–3 Sunday after losing 7–4 at Anaheim Friday; Seahawks host Dallas tonight at 5:15 PM; College Football Playoff top four are Georgia, Utah, Notre Dame and Wake Forest
+Almanac: Extra low tide at Langley tonight — minus 1.6 feet at 9:50 PM
+
+00:00:00 Top Story
+00:01:11 Weather
+00:02:04 News
+00:04:41 Coming up on Whidbey
+00:05:26 Travel
+00:06:21 Sports
+00:07:25 Closing</description>
+      <enclosure url="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-07.mp3" length="4151750" type="audio/mpeg" />
+      <guid isPermaLink="false">3db82527-059a-4fe5-b35b-79657bdf5770</guid>
+      <pubDate>Mon, 07 Dec 2026 14:07:22 +0000</pubDate>
+      <itunes:duration>483</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-07/transcript.vtt" type="text/vtt" />
+    </item>
+    <item>
       <title>South Whidbey Sunrise — Friday, December 4, 2026</title>
       <itunes:title>South Whidbey Sunrise — Friday, December 4, 2026</itunes:title>
       <itunes:author>Pavel Soukenik</itunes:author>

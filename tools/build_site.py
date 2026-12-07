@@ -631,14 +631,14 @@ def masthead(current):
 
 def listen_actions(ep, include_episode_link):
     links = [
-        f'<a class="button" href="{APPLE}">Listen on Apple Podcasts</a>',
+        f'<a href="{APPLE}">Apple Podcasts</a>',
         f'<a href="{SPOTIFY}">Spotify</a>',
         f'<a href="{AMAZON}">Amazon Music</a>',
         f'<a href="{RSS}">RSS</a>',
     ]
     if include_episode_link:
         links.append(
-            f'<a href="/episodes/{ep["date"]}/">Episode &amp; transcript</a>')
+            f'<a href="/episodes/{ep["date"]}/">Summary &amp; transcript</a>')
     return ('      <div class="actions">\n        '
             + "\n        ".join(links) + "\n      </div>")
 
@@ -649,7 +649,10 @@ def audio_element(ep):
             f'</audio>')
 
 
-def edition_item(ep):
+def edition_item(ep, strip_show_prefix=False):
+    title = ep["title"]
+    if strip_show_prefix and title.startswith("South Whidbey Sunrise — "):
+        title = title[len("South Whidbey Sunrise — "):]
     chapters = "".join(
         f'\n                  <li><time datetime="{iso_dur(c["start"])}">'
         f'{mmss(c["start"])}</time> {esc_text(c["name"])}</li>'
@@ -657,7 +660,7 @@ def edition_item(ep):
     return f"""          <li>
             <details>
               <summary>
-                <strong>{esc_text(ep["title"])}</strong>
+                <strong>{esc_text(title)}</strong>
                 <span class="meta"><time datetime="{ep["date"]}">{long_date(ep["date"])}</time><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>
               </summary>
               <div>
@@ -704,7 +707,8 @@ def render_home(episodes):
     if weather is None or travel is None:
         warn(f"home conditions panel: missing Weather/Travel line in "
              f"{latest['date']} description")
-    recent = "\n".join(edition_item(ep) for ep in episodes[1:])
+    recent = "\n".join(edition_item(ep, strip_show_prefix=True)
+                       for ep in episodes[1:])
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
   <main id="main" class="wrap" tabindex="-1">

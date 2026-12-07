@@ -155,6 +155,12 @@ audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
 /* Site tweaks (Dec 5, 2026): one content measure on home and archive,
    and a hidden sticky mini bar the masthead uncovers on scroll. */
 
+/* Tweak (Dec 6, 2026): reserve the scrollbar gutter on every page.
+   The archive page is short enough not to scroll on a desktop monitor
+   while the home and episode pages always do; without a reserved
+   gutter, the wrap column changes width and position between them. */
+html { scrollbar-gutter: stable; }
+
 /* Tweak 1: at desktop widths the home page no longer splits into two
    columns, so the Recent episodes list takes the same full measure of
    the wrap as the archive list on /episodes/. About stacks below it,

@@ -1,0 +1,68 @@
+name: publish-episode
+
+# Publish automation, built Dec 7, 2026. Inert until dispatched:
+# no schedule trigger; dispatch requires the scoped PAT.
+# Triggered only by workflow_dispatch (an event, never a schedule).
+#
+# Assembly happens on Parker's machine: the episode audio is already
+# in R2, and the staged package is the finished artifact set
+# (feed.xml + the rendered site). This job only places those files
+# into the repo and commits — no building happens here.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Episode date, YYYY-MM-DD"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-episode
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download staged artifacts from R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          EP_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          ENDPOINT="https://a182bdeca0a7dbaeac99d4d8c70490ae.r2.cloudflarestorage.com"
+          mkdir -p /tmp/staging
+          aws s3 cp "s3://south-whidbey-sunrise/staging/" /tmp/staging/ \
+            --recursive --endpoint-url "$ENDPOINT"
+          test -f /tmp/staging/manifest.json
+          grep -q "\"date\": \"$EP_DATE\"" /tmp/staging/manifest.json
+          test -f /tmp/staging/feed.xml
+          test -d /tmp/staging/site
+
+      - name: Place artifacts into the repo surface
+        run: |
+          set -euo pipefail
+          cp /tmp/staging/feed.xml feed.xml
+          cp -r /tmp/staging/site/. .
+
+      - name: Commit and push (built-in token only)
+        env:
+          EP_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          git config user.name "sunrise-publish"
+          git config user.email "sunrise-publish@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed — exiting without a commit."
+            exit 0
+          fi
+          git commit -m "Publish episode for $EP_DATE"
+          git push

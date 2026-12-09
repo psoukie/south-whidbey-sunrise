@@ -72,6 +72,9 @@ def load_episodes():
             "file": doc["audio"]["file"],
             "audio_url": doc["audio"]["url"],
             "chapters": chapters,
+            "top_story": doc.get("topStory"),
+            "feature": doc.get("feature"),
+            "headlines": doc.get("headlines"),
         })
     episodes.sort(key=lambda e: e["date"], reverse=True)  # newest first
     return episodes
@@ -539,6 +542,35 @@ def edition_item(ep, strip_show_prefix=False):
           </li>"""
 
 
+def archive_item(ep):
+    """One archive entry (Dec 8, 2026 spec): static, never collapsible.
+    The heading is the date alone, linked to the episode page; the meta
+    line is the duration only. The body is the manifest's Top Story line,
+    the day's feature line, and the local / U.S. / world headlines —
+    no chapter list, no other segments."""
+    lines = []
+    if ep["top_story"]:
+        lines.append(f"Top Story: {ep['top_story']}")
+    feature = ep["feature"] or {}
+    if feature.get("name") and feature.get("text"):
+        lines.append(f"{feature['name']}: {feature['text']}")
+    headlines = ep["headlines"] or {}
+    for item in headlines.get("local") or []:
+        lines.append(f"Local: {item}")
+    if headlines.get("us"):
+        lines.append(f"U.S.: {headlines['us']}")
+    if headlines.get("world"):
+        lines.append(f"World: {headlines['world']}")
+    if not lines:
+        warn(f"archive item: no summary lines for {ep['date']}")
+    paras = "".join(f"\n            <p>{esc_text(ln)}</p>" for ln in lines)
+    return f"""          <li>
+            <strong><a href="/episodes/{ep["date"]}/">{long_date(ep["date"])}</a></strong>
+            <span class="meta"><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>{paras}
+            <a href="/episodes/{ep["date"]}/">Summary &amp; transcript</a>
+          </li>"""
+
+
 def follow_block():
     return f"""        <nav class="follow" aria-labelledby="follow-title">
           <h3 id="follow-title">Listen &amp; follow</h3>
@@ -617,7 +649,7 @@ def render_home(episodes):
 
 
 def render_archive(episodes):
-    items = "\n".join(edition_item(ep) for ep in episodes)
+    items = "\n".join(archive_item(ep) for ep in episodes)
     return f"""{head("Episodes | South Whidbey Sunrise", "Every episode of South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("episodes")}
   <main id="main" class="wrap" tabindex="-1">

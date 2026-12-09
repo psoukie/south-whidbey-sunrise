@@ -440,6 +440,14 @@ html {
 }
 /* Anchors land below the pinned mini bar, not under it. */
 [id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }
+
+/* Archive formatting pass (Dec 9, 2026): breathing room inside and
+   between archive entries — padding above and below each entry, and
+   a clear gap before the closing "Full summary & transcript" link.
+   Scoped to .archive-list, which only the archive page carries, so
+   the home page's edition list renders exactly as before. */
+.archive-list > li { padding-block: 1.25rem 1.5rem; }
+.archive-list .archive-more { display: inline-block; margin-block-start: 1rem; }
 """
 
 
@@ -543,31 +551,37 @@ def edition_item(ep, strip_show_prefix=False):
 
 
 def archive_item(ep):
-    """One archive entry (Dec 8, 2026 spec): static, never collapsible.
-    The heading is the date alone, linked to the episode page; the meta
-    line is the duration only. The body is the manifest's Top Story line,
-    the day's feature line, and the local / U.S. / world headlines —
-    no chapter list, no other segments."""
+    """One archive entry (Dec 8, 2026 spec; formatting pass Dec 9):
+    static, never collapsible. The heading is the date alone, linked
+    to the episode page; the meta line is the duration only. The body
+    is the manifest's Top Story line, the day's feature line, and the
+    local / U.S. / world headlines — no chapter list, no other
+    segments. Each line's label is bold, colon included, and the
+    closing link reads "Full summary & transcript" — archive wording;
+    the home page and episode pages keep "Summary & transcript"."""
     lines = []
     if ep["top_story"]:
-        lines.append(f"Top Story: {ep['top_story']}")
+        lines.append(("Top Story", ep["top_story"]))
     feature = ep["feature"] or {}
     if feature.get("name") and feature.get("text"):
-        lines.append(f"{feature['name']}: {feature['text']}")
+        lines.append((feature["name"], feature["text"]))
     headlines = ep["headlines"] or {}
     for item in headlines.get("local") or []:
-        lines.append(f"Local: {item}")
+        lines.append(("Local", item))
     if headlines.get("us"):
-        lines.append(f"U.S.: {headlines['us']}")
+        lines.append(("U.S.", headlines["us"]))
     if headlines.get("world"):
-        lines.append(f"World: {headlines['world']}")
+        lines.append(("World", headlines["world"]))
     if not lines:
         warn(f"archive item: no summary lines for {ep['date']}")
-    paras = "".join(f"\n            <p>{esc_text(ln)}</p>" for ln in lines)
+    paras = "".join(
+        f"\n            <p><strong>{esc_text(label)}:</strong> "
+        f"{esc_text(text)}</p>"
+        for label, text in lines)
     return f"""          <li>
             <strong><a href="/episodes/{ep["date"]}/">{long_date(ep["date"])}</a></strong>
             <span class="meta"><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>{paras}
-            <a href="/episodes/{ep["date"]}/">Summary &amp; transcript</a>
+            <a class="archive-more" href="/episodes/{ep["date"]}/">Full summary &amp; transcript</a>
           </li>"""
 
 

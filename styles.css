@@ -259,3 +259,11 @@ html {
 }
 /* Anchors land below the pinned mini bar, not under it. */
 [id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }
+
+/* Archive formatting pass (Dec 9, 2026): breathing room inside and
+   between archive entries — padding above and below each entry, and
+   a clear gap before the closing "Full summary & transcript" link.
+   Scoped to .archive-list, which only the archive page carries, so
+   the home page's edition list renders exactly as before. */
+.archive-list > li { padding-block: 1.25rem 1.5rem; }
+.archive-list .archive-more { display: inline-block; margin-block-start: 1rem; }

@@ -1,13 +1,18 @@
 name: publish-episode
 
-# Publish automation, built Dec 7, 2026. Inert until dispatched:
+# Publish automation, build mode (Stage B, Dec 2026). Replaces the
+# placement-mode workflow committed Dec 7, 2026. Inert until dispatched:
 # no schedule trigger; dispatch requires the scoped PAT.
 # Triggered only by workflow_dispatch (an event, never a schedule).
 #
-# Assembly happens on Parker's machine: the episode audio is already
-# in R2, and the staged package is the finished artifact set
-# (feed.xml + the rendered site). This job only places those files
-# into the repo and commits — no building happens here.
+# The staged package is now the episode package — episode.json (the
+# manifest) plus transcript.vtt and transcript.txt; the MP3 is already
+# in R2 under its final key. This job files the manifest into the
+# repo's content store (episodes/<date>/episode.json) and runs the repo
+# builder (builder/), which regenerates feed.xml and the whole site
+# from the accumulated manifests. A guard then checks the builder's
+# rendered transcripts for the episode against the staged package
+# copies; a mismatch fails the run before anything is committed.
 on:
   workflow_dispatch:
     inputs:
@@ -29,7 +34,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download staged artifacts from R2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Download staged episode package from R2
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -43,14 +52,31 @@ jobs:
             --recursive --endpoint-url "$ENDPOINT"
           test -f /tmp/staging/manifest.json
           grep -q "\"date\": \"$EP_DATE\"" /tmp/staging/manifest.json
-          test -f /tmp/staging/feed.xml
-          test -d /tmp/staging/site
+          test -f /tmp/staging/package/episode.json
+          test -f /tmp/staging/package/transcript.vtt
+          test -f /tmp/staging/package/transcript.txt
 
-      - name: Place artifacts into the repo surface
+      - name: File the manifest into the content store
+        env:
+          EP_DATE: ${{ inputs.date }}
         run: |
           set -euo pipefail
-          cp /tmp/staging/feed.xml feed.xml
-          cp -r /tmp/staging/site/. .
+          mkdir -p "episodes/$EP_DATE"
+          cp /tmp/staging/package/episode.json "episodes/$EP_DATE/episode.json"
+
+      - name: Build feed and site from the manifests
+        run: |
+          set -euo pipefail
+          python3 builder/build_feed.py feed.xml
+          python3 builder/build_site.py
+
+      - name: Guard — builder transcripts match the staged package
+        env:
+          EP_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          diff "/tmp/staging/package/transcript.vtt" "episodes/$EP_DATE/transcript.vtt"
+          diff "/tmp/staging/package/transcript.txt" "episodes/$EP_DATE/transcript.txt"
 
       - name: Commit and push (built-in token only)
         env:

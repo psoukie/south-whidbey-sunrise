@@ -1,0 +1,98 @@
+{
+ "schema": 2,
+ "date": "2026-11-30",
+ "episode": 4,
+ "title": "South Whidbey Sunrise — Monday, November 30, 2026",
+ "guid": "46113370-e9ed-4ffa-b886-f4191e0b5a42",
+ "pubDate": "Mon, 30 Nov 2026 14:20:45 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-11-30.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-11-30.mp3",
+  "length": 3992735,
+  "durationSeconds": 463
+ },
+ "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coastal Flood Warning for Island County until 1 PM today — inundation of 2.5 to 3 feet possible along shorelines and low-lying areas, road closures possible\nWeather: Rain all day, high near 52, a half to three quarters of an inch; tonight rain, low around 48, gusts to 36 mph; Wind Advisory 1–10 PM; Tuesday rain likely, high near 50; Wednesday mostly cloudy, high near 49\nLocal: Langley looks to hire a city administrator using revenue from the levy lid lift voters approved this month; the lift was left out of the 2027 budget, so amendments are being considered\nU.S.: Thanksgiving travel weekend closed Sunday with foul weather in some areas and lingering worries after recent airline technology failures\nU.S.: Claiming Age Clarity Act gives Social Security claiming ages new plain-language names; benefits and eligibility unchanged\nWorld: Spain's conservative People's Party and far-right Vox win Sunday's election, ending Prime Minister Sánchez's tenure; deaths in Congo's Ebola outbreak reach 6,000; China manufacturing contracts in November\nTravel: Both Whidbey ferry routes on normal schedule with no WSF alert this morning; Sounder N Line on its normal weekday schedule; northbound I-5 express lanes at the Ship Canal Bridge close at 9 PM tonight for drainage work\nSports: Seahawks lose 20–17 at San Francisco after leading 17–3 at halftime, fall to 6–5; Kraken split the Edmonton home-and-home, winning 4–2 Friday and losing 3–2 in overtime Saturday; Washington Huskies beat No. 14 Oregon 33–27 in double overtime\nAlmanac: Sunset 4:18 PM in Langley — eight hours and forty-one minutes of daylight\n\n00:00:00 Top Story\n00:01:02 Weather\n00:01:48 News\n00:04:13 Travel\n00:05:11 Sports\n00:06:46 Closing",
+ "topStory": "Coastal Flood Warning for Island County until 1 PM today — inundation of 2.5 to 3 feet possible along shorelines and low-lying areas, road closures possible",
+ "weather": "Rain all day, high near 52, a half to three quarters of an inch; tonight rain, low around 48, gusts to 36 mph; Wind Advisory 1–10 PM; Tuesday rain likely, high near 50; Wednesday mostly cloudy, high near 49",
+ "headlines": {
+  "local": [
+   "Langley looks to hire a city administrator using revenue from the levy lid lift voters approved this month; the lift was left out of the 2027 budget, so amendments are being considered"
+  ],
+  "us": "Claiming Age Clarity Act gives Social Security claiming ages new plain-language names; benefits and eligibility unchanged",
+  "world": "Spain's conservative People's Party and far-right Vox win Sunday's election, ending Prime Minister Sánchez's tenure; deaths in Congo's Ebola outbreak reach 6,000; China manufacturing contracts in November"
+ },
+ "comingUp": null,
+ "travel": "Both Whidbey ferry routes on normal schedule with no WSF alert this morning; Sounder N Line on its normal weekday schedule; northbound I-5 express lanes at the Ship Canal Bridge close at 9 PM tonight for drainage work",
+ "feature": {
+  "name": "Sports",
+  "text": "Seahawks lose 20–17 at San Francisco after leading 17–3 at halftime, fall to 6–5; Kraken split the Edmonton home-and-home, winning 4–2 Friday and losing 3–2 in overtime Saturday; Washington Huskies beat No. 14 Oregon 33–27 in double overtime"
+ },
+ "almanac": "Sunset 4:18 PM in Langley — eight hours and forty-one minutes of daylight",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Monday, November 30th. I'm Clara Bennett. Welcome to South Whidbey Sunrise.",
+    "A Coastal Flood Warning is in effect for Island County this morning, from seven o'clock until one this afternoon. The National Weather Service in Seattle says significant coastal flooding is expected around this morning's high tide, with inundation of two and a half to three feet above ground level possible along shorelines and in low lying coastal areas. The Weather Service says numerous road closures are possible, and low lying homes, businesses and some infrastructure may be inundated. If you have to travel, do not drive around barricades or through water of unknown depth. The warning follows a week of king tides on Whidbey, and it arrives with a wet and windy day: rain is certain today, and the wind builds this afternoon, with a Wind Advisory in effect from one o'clock until ten tonight.",
+    "Here's Marina Solberg with the weather."
+   ]
+  },
+  {
+   "start": "00:01:06",
+   "startSeconds": 66,
+   "title": "Weather",
+   "paragraphs": [
+    "The forecast as of six o'clock this morning starts with the rain, because there is a lot of it. Rain is certain through the day, with a half to three quarters of an inch expected, and the high reaches only about fifty two. The east southeast wind picks up through the afternoon, gusting near thirty, and that Wind Advisory runs from one o'clock until ten tonight. Tonight the rain continues, with another quarter to half an inch expected, the temperature holds steady around forty eight, and south winds gust as high as thirty six before easing after midnight. Tuesday brings rain likely, mainly before three in the afternoon, then some clearing, with a high near fifty. Wednesday is mostly cloudy and a touch cooler, with a high near forty nine.",
+    "Over to Daniel Reyes for the local news."
+   ]
+  },
+  {
+   "start": "00:01:53",
+   "startSeconds": 113,
+   "title": "News",
+   "paragraphs": [
+    "In local news, Langley is looking to hire a city administrator, a post the city has left unfilled while money was tight. The South Whidbey Record reports that officials may use additional revenue from the levy lid lift voters approved earlier this month to backfill the position. The city did not factor the levy lift into its twenty twenty seven budget, because the outcome of the ballot measure was unknown when the budget was built. Now that the lift has passed, officials are considering amendments to that budget. The administrator would be the city's top staff post, running day to day operations under the mayor and council.",
+    "In national news, the Thanksgiving travel weekend headed toward its close on Sunday, the Associated Press reports, with some travelers facing foul weather on the way home. Storms hit parts of both coasts over the holiday, and the trip home came with lingering worries after the recent run of airline technology failures. For anyone flying back through SeaTac today, the advice from the airlines is the familiar one: check your flight before you leave for the airport, and allow extra time.",
+    "A new federal law gives the Social Security claiming ages new names, and the Associated Press has published a guide to what changes. The Claiming Age Clarity Act, signed on November twentieth, requires the Social Security Administration to use plainer terms within the next year. Age sixty two, the earliest claiming age, becomes the minimum monthly benefit age. Full retirement age becomes the standard monthly benefit age. And age seventy, when benefits stop growing, becomes the maximum monthly benefit age. The law changes no benefit amounts, no eligibility rules and no retirement ages. It only changes the words, so that the trade off in claiming early is clearer on the page. The measure passed with broad bipartisan support and the backing of the AARP.",
+    "In world news headlines, Spain's conservative People's Party and the far right Vox party won Sunday's national election, ending Prime Minister Pedro Sanchez's eight years in power, and Sanchez has conceded defeat.",
+    "Deaths in Congo's Ebola outbreak have reached six thousand, as health workers continue to face attacks.",
+    "And China's manufacturing contracted in November, as weak spending at home offset demand for exports.",
+    "Here's Marina Solberg with ferries, rail and roads."
+   ]
+  },
+  {
+   "start": "00:04:25",
+   "startSeconds": 265,
+   "title": "Travel",
+   "paragraphs": [
+    "Here is the travel picture as of six o'clock this morning. Both Whidbey ferry routes, the Mukilteo Clinton route and the Port Townsend Coupeville route, are running on their normal schedules, and Washington State Ferries lists no alert for either route this morning. One caution for Coupeville travellers using the Edmonds Kingston route as an alternative this morning: Washington State Ferries warns the seven o'clock sailing from Kingston and the seven fifty five from Edmonds are in danger of not sailing because of a crew shortage, and the route's number two sailings are cancelled until the position is filled. The Sounder N Line is on its normal weekday schedule between Everett and Seattle. On the roads, Interstate five and Interstate four oh five are moving without significant problems this morning, but plan ahead for tonight: the northbound Interstate five express lanes across the Ship Canal Bridge in Seattle are reduced from seven this evening and close fully at nine, for drainage work that repeats overnight through Thursday.",
+    "Here is Molly Hoyle with the sports."
+   ]
+  },
+  {
+   "start": "00:05:28",
+   "startSeconds": 328,
+   "title": "Sports",
+   "paragraphs": [
+    "The Seahawks let a big one get away on Sunday. Seattle led San Francisco seventeen to three at halftime at Levi's Stadium, then did not score again. The Forty Niners scored the final seventeen points, and Eddy Pineiro's twenty two yard field goal with three minutes and four seconds remaining gave San Francisco a twenty to seventeen win and a sweep of the season series. Sam Darnold threw for two hundred eleven yards and two touchdowns, but his late interception sealed the loss. Jaxon Smith Njigba caught seven passes for one hundred thirty eight yards and a score. Seattle falls to six and five, four games behind the ten and one Forty Niners, and the Seahawks are home next, against Dallas on Monday, December seventh.",
+    "The Kraken split a home and home with Edmonton. Seattle won four to two in Edmonton on Friday. On Saturday at Climate Pledge Arena, the Kraken led two nothing after the first period, on goals from Ryker Evans and Matthew Wood, but Evan Bouchard tied the game with ten seconds left in regulation, and Leon Draisaitl scored ten seconds into overtime for a three to two Edmonton win. Seattle still took three of a possible four points from the weekend, and the Kraken host Dallas on Tuesday.",
+    "And in college football, Washington did it again in overtime. The Huskies beat number fourteen Oregon thirty three to twenty seven in double overtime in Eugene on Saturday night. Demond Williams Junior threw three touchdown passes and ran for a fourth score. The win knocks Oregon out of the Big Ten title game, a week after Washington beat Indiana in overtime as well. The Huskies finish the regular season eight and four."
+   ]
+  },
+  {
+   "start": "00:07:07",
+   "startSeconds": 427,
+   "title": "Closing",
+   "paragraphs": [
+    "One note from the day itself before we close. The sun came up in Langley at seven thirty seven this morning, and it sets this evening at four eighteen. That is eight hours and forty one minutes of daylight, among the shortest days of the year, and the days keep shrinking for three more weeks.",
+    "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at Money and Markets. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-11-30/transcript.vtt",
+  "txt": "episodes/2026-11-30/transcript.txt"
+ }
+}

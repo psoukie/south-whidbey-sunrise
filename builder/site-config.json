@@ -1,0 +1,36 @@
+{
+ "feed_url": "https://southwhidbeysunrise.com/feed.xml",
+ "site_url": "https://southwhidbeysunrise.com/",
+ "media_base": "https://media.southwhidbeysunrise.com/",
+ "title": "South Whidbey Sunrise",
+ "subtitle": "Morning News for Whidbey Island",
+ "author": "Pavel Soukenik",
+ "owner_name": "Pavel Soukenik",
+ "owner_email": "pavels@outlook.com",
+ "language": "en-US",
+ "copyright": "All rights reserved.",
+ "description": "South Whidbey Sunrise is a weekday morning newscast with the day's essential briefing in under ten minutes, focused on the south end of Whidbey Island, Washington.\n\nEach edition includes leading local and national stories and the world headlines, the island weather forecast, travel conditions for the local ferries, regional rail, and local roads. The briefing closes with a short note from the natural world.\n\nEvery weekday carries its own feature: Sports on Monday, Money & Markets on Tuesday, Science & Technology on Wednesday, Arts on Thursday, and a preview of the Whidbey weekend on Friday.\n\nSouth Whidbey Sunrise is created and produced using Muse AI. Format, music, and episode reviews by Pavel Soukenik.",
+ "podcast_guid": "e43d50f7-9335-47a2-92f0-aeeebd18b755",
+ "cover_file": "south-whidbey-sunrise-cover.png",
+ "categories": [
+  {
+   "text": "News",
+   "sub": [
+    "Daily News",
+    "Sports News"
+   ]
+  },
+  {
+   "text": "Business",
+   "sub": []
+  },
+  {
+   "text": "Arts",
+   "sub": []
+  },
+  {
+   "text": "Science",
+   "sub": []
+  }
+ ]
+}

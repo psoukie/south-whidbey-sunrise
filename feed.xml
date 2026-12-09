@@ -39,6 +39,38 @@ South Whidbey Sunrise is created and produced using Muse AI. Format, music, and 
     <itunes:explicit>false</itunes:explicit>
     <itunes:new-feed-url>https://southwhidbeysunrise.com/feed.xml</itunes:new-feed-url>
     <item>
+      <title>South Whidbey Sunrise — Wednesday, December 9, 2026</title>
+      <itunes:title>South Whidbey Sunrise — Wednesday, December 9, 2026</itunes:title>
+      <itunes:author>Pavel Soukenik</itunes:author>
+      <description>A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.
+
+Top Story: Island County commissioners adopt the $143.6 million 2027 budget in a split vote, Bacon and Johnson in favor, St. Clair against over WSU Extension cuts; 1% property tax levy increases approved
+Weather: Rain mainly before noon, high near 55, wind advisory from 10 AM today to 10 AM Thursday and a gale warning on the waters tonight; Thursday rain, high 54; Friday rain, high 47
+Local: County work session today weighs the Ituha Stabilization Center lease with Pioneer Human Services and 2027 liability insurance projected at $3.16 million
+U.S.: President Trump reportedly emails Federal Reserve governors pressing for rate cuts as the Fed is expected to raise its rate a quarter point to 4.00–4.25% today
+World: Houthi strike on a Riyadh skyscraper injures 13; AfD's Ulrich Siegmund wins second round vote to lead Saxony-Anhalt; South Korea says North Korea launched an unidentified projectile toward the sea
+Coming up on Whidbey: South Whidbey School Board meets tonight 6:30 PM in Langley; bands and choir winter concert Thursday 7 PM; A Christmas Carol opens Friday 7 PM at Whidbey Playhouse
+Travel: Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, last sailings 6:45 and 7:30 PM; Mukilteo Clinton and Sounder N Line normal; I-5 and 405 conditions not verified
+Science and Technology: Panthalassa's Ocean 3, a 170 foot wave powered floating AI data center prototype spotted between Whidbey and Everett, waits at the Port of Everett for a Pacific test
+Almanac: Sunset at 4:16 PM in Langley, eight hours and twenty-eight minutes of daylight
+
+00:00:00 Top Story
+00:01:03 Weather
+00:01:55 News
+00:04:11 Coming up on Whidbey
+00:04:52 Travel
+00:05:41 Science and Technology
+00:07:09 Closing</description>
+      <enclosure url="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-09.mp3" length="4030166" type="audio/mpeg" />
+      <guid isPermaLink="false">1617ba65-57d1-4e92-8eed-59305bdc00c0</guid>
+      <pubDate>Wed, 09 Dec 2026 14:03:50 +0000</pubDate>
+      <itunes:duration>468</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-09/transcript.vtt" type="text/vtt" />
+    </item>
+    <item>
       <title>South Whidbey Sunrise — Tuesday, December 8, 2026</title>
       <itunes:title>South Whidbey Sunrise — Tuesday, December 8, 2026</itunes:title>
       <itunes:author>Pavel Soukenik</itunes:author>

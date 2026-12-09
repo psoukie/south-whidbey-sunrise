@@ -1,7 +1,0 @@
-00:00:00 Top Story
-00:01:01 Weather
-00:01:38 News
-00:03:56 Coming up on Whidbey
-00:04:34 Travel
-00:05:26 Science and Technology
-00:06:24 Closing

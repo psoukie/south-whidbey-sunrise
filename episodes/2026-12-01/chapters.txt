@@ -1,6 +1,0 @@
-00:00:00 Top Story
-00:01:07 Weather
-00:01:41 News
-00:03:51 Travel
-00:04:41 Money and Markets
-00:05:55 Closing

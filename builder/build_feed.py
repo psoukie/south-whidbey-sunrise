@@ -19,6 +19,7 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -42,6 +43,30 @@ def sub(parent, ns, tag, text=None, **attrib):
     if text is not None:
         el.text = text
     return el
+
+
+def html_description(text):
+    """Render a plain-text episode description as RedCircle-style HTML.
+
+    Each line becomes its own <p> paragraph and each blank line becomes
+    <p><br></p>, wrapped in CDATA by the caller. This is the exact format
+    RedCircle emitted for this show, and the one Apple Podcasts renders
+    with paragraph breaks. The manifests keep storing plain text; only
+    the feed rendering changes.
+    """
+    parts = []
+    for line in text.split("\n"):
+        if line.strip() == "":
+            parts.append("<p><br></p>")
+        else:
+            parts.append(f"<p>{xml_escape(line)}</p>")
+    return "".join(parts).replace("]]>", "]]&gt;")
+
+
+# ElementTree has no portable CDATA writer, so item descriptions are
+# emitted as @@DESCRIPTION_<n>@@ placeholders and swapped for real CDATA
+# sections in the written file (see main()).
+DESCRIPTION_HTML = []
 
 
 def build(data):
@@ -77,7 +102,9 @@ def build(data):
         sub(it, None, "title", ep["title"])
         sub(it, ITUNES, "title", ep["title"])
         sub(it, ITUNES, "author", data["author"])
-        sub(it, None, "description", ep["description"])
+        DESCRIPTION_HTML.append(html_description(ep["description"]))
+        sub(it, None, "description",
+            f"@@DESCRIPTION_{len(DESCRIPTION_HTML) - 1}@@")
         ET.SubElement(it, "enclosure", {
             "url": data["media_base"] + ep["file"],
             "length": str(ep["length"]),
@@ -129,6 +156,13 @@ def main():
     tree = build(data)
     ET.indent(tree, space="  ")
     tree.write(out, encoding="utf-8", xml_declaration=True)
+    text = out.read_text(encoding="utf-8")
+    for i, html in enumerate(DESCRIPTION_HTML):
+        token = f"@@DESCRIPTION_{i}@@"
+        if token not in text:
+            raise SystemExit(f"description placeholder {token} missing")
+        text = text.replace(token, f"<![CDATA[{html}]]>", 1)
+    out.write_text(text, encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size} bytes, "
           f"{len(data['episodes'])} episodes)")
 

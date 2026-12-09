@@ -7,11 +7,11 @@ Good morning. It's Friday, November 27th. I'm Daniel Reyes. Welcome to South Whi
 
 Here's Marina Solberg with the weather.
 
-00:01:00 Weather
+00:01:02 Weather
 
 Good morning. As of about 6 o'clock this morning, the rain is the main story for today. The National Weather Service expects rain mainly before 4 this afternoon, with an 80 percent chance of precipitation and less than a tenth of an inch expected. The high reaches near 51, with a south southeast wind early that turns light and variable this afternoon. Tonight turns mostly cloudy, with a low around 40 and calm wind. Saturday stays mostly cloudy and a touch cooler, with a high near 49. Sunday brings rain back, likely mainly after 10 in the morning, with a high near 50, and Sunday night the rain is close to certain, with a low around 42. So today is the wet day of the weekend's front half, Saturday is the drier window, and the rain returns to close the weekend out.
 
-00:01:47 News
+00:01:52 News
 
 Island County commissioners will take public comment on Tuesday, December 1st, on a change to how Camano Island landowners can move land into the county's open space tax program. The proposal, Ordinance C-74-26, would create a transfer route for land already enrolled in the designated forest or farm and agricultural land programs. Qualifying transfers would be valued at 10 percent of market value under the Public Benefit Rating System, and the county would waive the application fee. County staff say the Planning Commission recommended the changes unanimously on October 21st. The hearing begins no sooner than 10 in the morning in Room 102B of the Island County Annex in Coupeville, with a Zoom option, and written comments go to the Clerk of the Board. The proposal remains subject to the commissioners' decision.
 
@@ -29,13 +29,13 @@ And China, Japan and other United States trading partners have protested the pla
 
 Here's Marina Solberg with ferries, rail and roads.
 
-00:04:45 Travel
+00:04:56 Travel
 
 Here is the travel picture as of about 6 o'clock this morning. On the Coupeville Port Townsend route, tonight is the last night of the tidal cancellations. The 8:30 sailing from Port Townsend and the 9:10 sailing from Coupeville are cancelled for tidal conditions, so the final sailings are 6:45 from Port Townsend and 7:30 from Coupeville. The Mukilteo Clinton route is running its normal schedule, and Washington State Ferries expects a busy day in both directions, with close to 300,000 riders expected across the system from Wednesday through Sunday. The ferries expect the heaviest eastbound traffic, off the islands, on Saturday and Sunday, so build in extra time if you are heading to a terminal this weekend. One accessibility note on the Mukilteo Clinton route: the number one elevator on the Suquamish is unavailable, and the number two elevator is available and ADA compliant. There is no Sounder service today on the N Line or anywhere on the system, under Sound Transit's Thanksgiving holiday schedule, and Link light rail runs on a Saturday schedule. Interstate 5 and Interstate 405 were moving without a major reported disruption at the time of this check.
 
 Here is Tom Erickson with the Whidbey Weekend.
 
-00:05:59 The Whidbey Weekend
+00:06:12 The Whidbey Weekend
 
 The holiday season opens across the island this weekend, and it starts today. In Greenbank, Meerkerk Gardens holds its Turkey Trek winter walk at 1 this afternoon, a guided stretch of the legs through the gardens and the surrounding forest after the Thanksgiving holiday. Also in Greenbank, the Greenbank Farm Holiday Market fills the historic barn today through Sunday, from 10 in the morning to 4:30 in the afternoon. Local artisans and makers change across the market weekends, admission is free, and on Saturday afternoon Santa arrives at the farm by fire truck, from 3 to 4:30.
 
@@ -43,7 +43,7 @@ In Langley, Whidbey Island Distillery holds its Holiday Market at the Distillery
 
 And in Coupeville on Saturday evening, Light Up Your Holiday returns to Admiralty Head Lighthouse at Fort Casey State Park, from 4 to 6. There is seasonal music from the All Island Band and the CUKES Ukulele Group, a visit from Santa and activities for children. Admission is free, parking takes a Discover Pass or a ten dollar day fee, and bring a flashlight for the trail back. The evening is weather dependent, so check before you go if the weather turns.
 
-00:07:24 Closing
+00:07:39 Closing
 
 One note from the water overnight. The tide fell to an unusually low minus three point seven feet just before midnight last night, among the lowest lows of the season, before turning and rising toward this morning's high. A swing of more than sixteen feet, from that overnight low to the twelve point six foot high tide at Langley this morning.
 

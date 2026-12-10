@@ -575,7 +575,7 @@ html {
 .list-date {
   font-family: var(--sans);
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.3;
 }
 .list-top {

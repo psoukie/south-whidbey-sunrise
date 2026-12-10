@@ -267,3 +267,23 @@ html {
    the home page's edition list renders exactly as before. */
 .archive-list > li { padding-block: 1.25rem 1.5rem; }
 .archive-list .archive-more { display: inline-block; margin-block-start: 1rem; }
+
+/* Episode hierarchy (Dec 9, 2026): the slug / headline / summary /
+   source-credit story blocks shared by the archive entries and the
+   episode pages' summary sections. Every rule is scoped to the new
+   component classes, which the home page never carries, so nothing
+   here reaches it. The slug is body size — a label, not a heading —
+   set in caps by text-transform; the headline takes the serif at
+   h4 size; stories breathe at the archive's established rhythm. */
+.story-sections { margin-block-start: 1rem; }
+.episode-head .story-sections { max-inline-size: 68ch; margin-block-end: 0.85rem; }
+.story + .story, .news-block + .story { margin-block-start: 1.15rem; }
+.story-slug { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.story-headline {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin-block: 0.2rem 0.35rem;
+}
+.world-list { margin: 0; padding-inline-start: 1.25rem; }
+.world-list li + li { margin-block-start: 0.3rem; }

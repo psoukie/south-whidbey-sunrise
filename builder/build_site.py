@@ -74,20 +74,54 @@ def _section_summaries(value):
     return [value]
 
 
+def _story_dict(story):
+    """A manifest story normalized to {headline, summary, source}:
+    v3 dicts pass their fields through; a v2 bare string becomes a
+    summary-only story (no headline, no source credit)."""
+    if isinstance(story, dict):
+        return {"headline": story.get("headline"),
+                "summary": story.get("summary", ""),
+                "source": story.get("source")}
+    return {"headline": None, "summary": story, "source": None}
+
+
+def _section_stories(value):
+    """A headlines section as its list of normalized story dicts:
+    v3 stores a list of stories; v2 stored a list of strings (local)
+    or one joined string (us) — a joined string is one story here,
+    exactly as the summary normalization has always treated it."""
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [_story_dict(s) for s in value]
+    return [_story_dict(value)]
+
+
+def _world_items(value):
+    """The world section as its individual items: v3 stores a list
+    of plain summary strings; v2 stored one "; "-joined string,
+    which splits back into its items."""
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(s) for s in value]
+    return [part.strip() for part in str(value).split("; ")
+            if part.strip()]
+
+
 def load_episodes():
     """Every episode's manifest, newest first, in the shape the page
     renderers consume: chapters as {name, start (seconds), paragraphs}.
 
-    Schema v3 manifests carry {headline, summary, source} stories; they are
-    normalized here to the summary strings the renderers have always
-    consumed (the U.S. / world sections re-join with "; ", exactly the
-    v2 string), so v3 renders byte-identically to v2 until the page
-    hierarchy redesign consumes the headlines themselves. Each story's
-    source credit is carried through untouched alongside its summary
-    ("top_story_source", and per-story lists in "headline_sources")
-    for that redesign; the feature dict passes through whole, source
-    included. Nothing renders the sources yet. v2 manifests pass
-    through unchanged."""
+    Schema v3 manifests carry {headline, summary, source} stories.
+    The summary normalization below still runs (the U.S. / world
+    sections re-join with "; ", exactly the v2 string), and alongside
+    it the structured stories themselves are carried through —
+    "top_story_full", "local_stories", "us_stories", "world_stories",
+    and the feature dict whole — for the page hierarchy rendering
+    (slug / headline / summary / source credit) that the archive and
+    episode pages now share. v2 manifests pass through unchanged;
+    their bare-string stories normalize to summary-only stories."""
     episodes = []
     for name in sorted(os.listdir(EP_ROOT)):
         path = os.path.join(EP_ROOT, name, "episode.json")
@@ -127,6 +161,11 @@ def load_episodes():
                 "us": [_story_source(s)
                        for s in headlines.get("us") or []],
             },
+            "top_story_full": (_story_dict(top_story)
+                               if top_story else None),
+            "local_stories": _section_stories(headlines.get("local")),
+            "us_stories": _section_stories(headlines.get("us")),
+            "world_stories": _world_items(headlines.get("world")),
         })
     episodes.sort(key=lambda e: e["date"], reverse=True)  # newest first
     return episodes
@@ -500,6 +539,26 @@ html {
    the home page's edition list renders exactly as before. */
 .archive-list > li { padding-block: 1.25rem 1.5rem; }
 .archive-list .archive-more { display: inline-block; margin-block-start: 1rem; }
+
+/* Episode hierarchy (Dec 9, 2026): the slug / headline / summary /
+   source-credit story blocks shared by the archive entries and the
+   episode pages' summary sections. Every rule is scoped to the new
+   component classes, which the home page never carries, so nothing
+   here reaches it. The slug is body size — a label, not a heading —
+   set in caps by text-transform; the headline takes the serif at
+   h4 size; stories breathe at the archive's established rhythm. */
+.story-sections { margin-block-start: 1rem; }
+.episode-head .story-sections { max-inline-size: 68ch; margin-block-end: 0.85rem; }
+.story + .story, .news-block + .story { margin-block-start: 1.15rem; }
+.story-slug { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.story-headline {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin-block: 0.2rem 0.35rem;
+}
+.world-list { margin: 0; padding-inline-start: 1.25rem; }
+.world-list li + li { margin-block-start: 0.3rem; }
 """
 
 
@@ -602,37 +661,179 @@ def edition_item(ep, strip_show_prefix=False):
           </li>"""
 
 
-def archive_item(ep):
-    """One archive entry (Dec 8, 2026 spec; formatting pass Dec 9):
-    static, never collapsible. The heading is the date alone, linked
-    to the episode page; the meta line is the duration only. The body
-    is the manifest's Top Story line, the day's feature line, and the
-    local / U.S. / world headlines — no chapter list, no other
-    segments. Each line's label is bold, colon included, and the
-    closing link reads "Full summary & transcript" — archive wording;
-    the home page and episode pages keep "Summary & transcript"."""
-    lines = []
-    if ep["top_story"]:
-        lines.append(("Top Story", ep["top_story"]))
+# ------------------------------------------------------ story hierarchy
+# The hierarchy presentation (Pavel, Dec 9, 2026), shared by the
+# archive entries and the episode pages' summary sections: a News
+# block in which the Top Story and each Local and U.S. story renders
+# as a body-size slug (TOP STORY / LOCAL NEWS / U.S. NEWS — the slug
+# repeats per story), its newspaper headline as a heading, its
+# summary, and its source credit as a parenthetical linked name
+# right after the summary. World News is the exception: one heading,
+# then the world items as a bullet list — no per-story headings, no
+# credits. The day's feature follows the News block in the same form,
+# captioned by its name.
+
+def _credit_html(source):
+    """A story's source credit: the parenthetical linked publication
+    name, e.g. (<a href="…">South Whidbey Record</a>)."""
+    if not source:
+        return ""
+    return (f' (<a href="{esc(source["url"])}">'
+            f'{esc_text(source["name"])}</a>)')
+
+
+def _story_html(slug_label, story, indent):
+    """One story: slug, headline heading, summary with its credit.
+    A summary-only story (a v2 string, or a description line the
+    manifest never captured) renders as slug + summary alone."""
+    lines = [f'{indent}<div class="story">',
+             f'{indent}  <p class="story-slug">{esc_text(slug_label)}</p>']
+    if story.get("headline"):
+        lines.append(
+            f'{indent}  <h4 class="story-headline">'
+            f'{esc_text(story["headline"])}</h4>')
+    lines.append(
+        f'{indent}  <p>{esc_text(story["summary"])}'
+        f'{_credit_html(story.get("source"))}</p>')
+    lines.append(f'{indent}</div>')
+    return "\n".join(lines)
+
+
+def _world_html(items, indent):
+    lis = "".join(f'\n{indent}    <li>{esc_text(text)}</li>'
+                  for text in items)
+    return (f'{indent}<div class="story story-world">\n'
+            f'{indent}  <h4 class="story-headline">World News</h4>\n'
+            f'{indent}  <ul class="world-list">{lis}\n'
+            f'{indent}  </ul>\n'
+            f'{indent}</div>')
+
+
+def story_sections_html(top_story, local, us, world, feature, indent):
+    """The full hierarchy block for one episode: the News block
+    (Top Story, Local stories, U.S. stories, World News) followed by
+    the feature. Empty sections are omitted; returns "" when the
+    episode carries nothing at all."""
+    stories = []
+    if top_story:
+        stories.append(_story_html("Top Story", top_story, indent + "  "))
+    for story in local:
+        stories.append(_story_html("Local News", story, indent + "  "))
+    for story in us:
+        stories.append(_story_html("U.S. News", story, indent + "  "))
+    if world:
+        stories.append(_world_html(world, indent + "  "))
+    parts = []
+    if stories:
+        parts.append(f'{indent}<div class="news-block">\n'
+                     + "\n".join(stories)
+                     + f'\n{indent}</div>')
+    if feature and feature.get("name") and feature.get("text"):
+        feat = {"headline": feature.get("headline"),
+                "summary": feature["text"],
+                "source": feature.get("source")}
+        parts.append(_story_html(feature["name"], feat, indent))
+    return "\n".join(parts)
+
+
+def _merge_section(desc_texts, stories):
+    """Interleave a section's description lines with its manifest
+    stories, matching on summary text: a matched line takes the
+    manifest story (headline, source credit); an unmatched line —
+    a story the v2-era manifest harvest never captured — becomes a
+    summary-only story in its spoken place, so the episode page
+    loses nothing it used to show. Manifest stories the description
+    never mentions are appended in manifest order (defensive; the
+    current catalog has none)."""
+    pool = list(stories)
+    merged = []
+    for text in desc_texts:
+        hit = next((s for s in pool if s["summary"] == text), None)
+        if hit is not None:
+            pool.remove(hit)
+            merged.append(hit)
+        else:
+            merged.append({"headline": None, "summary": text,
+                           "source": None})
+    merged.extend(pool)
+    return merged
+
+
+def _desc_story_lines(ep):
+    """The episode description's story lines, grouped by section in
+    description order: (top, local, us, world, feature) — texts with
+    their labels stripped. The earliest episodes label the top story
+    "Open:" rather than "Top Story:"."""
     feature = ep["feature"] or {}
-    if feature.get("name") and feature.get("text"):
-        lines.append((feature["name"], feature["text"]))
-    headlines = ep["headlines"] or {}
-    for item in headlines.get("local") or []:
-        lines.append(("Local", item))
-    if headlines.get("us"):
-        lines.append(("U.S.", headlines["us"]))
-    if headlines.get("world"):
-        lines.append(("World", headlines["world"]))
-    if not lines:
+    fname = feature.get("name")
+    top, local, us, world, feat = [], [], [], None, None
+    for p in description_paragraphs(ep["description"]):
+        if p.startswith("Top Story:"):
+            top.append(p[len("Top Story:"):].strip())
+        elif p.startswith("Open:"):
+            top.append(p[len("Open:"):].strip())
+        elif p.startswith("Local:"):
+            local.append(p[len("Local:"):].strip())
+        elif p.startswith("U.S.:"):
+            us.append(p[len("U.S.:"):].strip())
+        elif p.startswith("World:"):
+            world = p[len("World:"):].strip()
+        elif fname and p.startswith(fname + ":"):
+            feat = p[len(fname) + 1:].strip()
+    return top, local, us, world, feat
+
+
+def _is_story_line(ep, p):
+    """True when a description paragraph is one of the story lines
+    the hierarchy block replaces (see _desc_story_lines)."""
+    feature = ep["feature"] or {}
+    prefixes = ["Top Story:", "Open:", "Local:", "U.S.:", "World:"]
+    if feature.get("name"):
+        prefixes.append(feature["name"] + ":")
+    return any(p.startswith(pre) for pre in prefixes)
+
+
+def episode_sections_html(ep, indent):
+    """The hierarchy block for an episode page: the manifest's
+    stories enriched, in spoken order, by any story lines the
+    description carries that the manifest never captured."""
+    top_t, local_t, us_t, world_t, _feat_t = _desc_story_lines(ep)
+    top = _merge_section(
+        top_t, [ep["top_story_full"]] if ep["top_story_full"] else [])
+    world = ep["world_stories"]
+    if not world and world_t:
+        world = [part.strip() for part in world_t.split("; ")
+                 if part.strip()]
+    return story_sections_html(
+        top[0] if top else None,
+        _merge_section(local_t, ep["local_stories"]),
+        _merge_section(us_t, ep["us_stories"]),
+        world, ep["feature"], indent)
+
+
+def archive_item(ep):
+    """One archive entry (Dec 8, 2026 spec; formatting pass Dec 9;
+    hierarchy presentation Dec 9): static, never collapsible. The
+    heading is the date alone, linked to the episode page; the meta
+    line is the duration only. The body is the shared hierarchy
+    block — the News block (Top Story, Local and U.S. stories as
+    slug / headline / summary / source credit, then World News as a
+    bullet list) followed by the day's feature — rendered from the
+    manifest alone, exactly the content the archive has always
+    shown. No chapter list, no other segments. The closing link
+    reads "Full summary & transcript" — archive wording; the home
+    page and episode pages keep "Summary & transcript"."""
+    block = story_sections_html(
+        ep["top_story_full"], ep["local_stories"], ep["us_stories"],
+        ep["world_stories"], ep["feature"], "            ")
+    if not block:
         warn(f"archive item: no summary lines for {ep['date']}")
-    paras = "".join(
-        f"\n            <p><strong>{esc_text(label)}:</strong> "
-        f"{esc_text(text)}</p>"
-        for label, text in lines)
+        block_html = ""
+    else:
+        block_html = f"\n{block}"
     return f"""          <li>
             <strong><a href="/episodes/{ep["date"]}/">{long_date(ep["date"])}</a></strong>
-            <span class="meta"><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>{paras}
+            <span class="meta"><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>{block_html}
             <a class="archive-more" href="/episodes/{ep["date"]}/">Full summary &amp; transcript</a>
           </li>"""
 
@@ -735,9 +936,27 @@ def render_archive(episodes):
 
 
 def render_episode_page(ep, newer, older):
-    desc_paras = "\n        ".join(
-        f'<p class="ep-desc">{esc_text(p)}</p>'
-        for p in description_paragraphs(ep["description"]))
+    # The header's summary section takes the hierarchy form: the
+    # description's story lines are replaced, at the first story
+    # line's position, by the shared hierarchy block; every other
+    # description paragraph (credits, Weather, Coming up, Travel,
+    # Almanac) renders exactly as before.
+    block = episode_sections_html(ep, "          ")
+    header_parts = []
+    inserted = False
+    for p in description_paragraphs(ep["description"]):
+        if _is_story_line(ep, p):
+            if not inserted and block:
+                header_parts.append(
+                    f'<div class="story-sections">\n{block}\n'
+                    f'        </div>')
+                inserted = True
+            continue
+        header_parts.append(f'<p class="ep-desc">{esc_text(p)}</p>')
+    if not inserted and block:
+        header_parts.append(
+            f'<div class="story-sections">\n{block}\n        </div>')
+    desc_paras = "\n        ".join(header_parts)
     rail = ""
     sections = ""
     for c in ep["chapters"]:

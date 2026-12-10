@@ -663,7 +663,8 @@ def edition_item(ep, strip_show_prefix=False):
 
 # ------------------------------------------------------ story hierarchy
 # The hierarchy presentation (Pavel, Dec 9, 2026), shared by the
-# archive entries and the episode pages' summary sections: a News
+# archive entries, the episode pages' summary sections, and the
+# home page's lead edition: a News
 # block in which the Top Story and each Local and U.S. story renders
 # as a body-size slug (TOP STORY / LOCAL NEWS / U.S. NEWS — the slug
 # repeats per story), its newspaper headline as a heading, its
@@ -862,6 +863,27 @@ def follow_block():
 
 def render_home(episodes):
     latest = episodes[0]
+    # The lead edition's news takes the hierarchy treatment, same as
+    # the archive pages (Pavel, Dec 9, 2026): the flat first-line
+    # summary paragraph is replaced by the shared hierarchy block
+    # rendered from the manifest — News block and feature — above
+    # the Weather & travel section, which keeps its own presentation
+    # below, untouched. The Recent episodes list is likewise
+    # untouched. An episode with no stories at all falls back to the
+    # flat summary line.
+    lead_block = story_sections_html(
+        latest["top_story_full"], latest["local_stories"],
+        latest["us_stories"], latest["world_stories"],
+        latest["feature"], "      ")
+    if lead_block:
+        lead_summary = lead_block
+    else:
+        warn(f"home lead: no stories for {latest['date']}; "
+             f"falling back to the flat summary line")
+        lead_summary = (
+            f'      <p class="summary">'
+            f'{esc_text(description_first_content_line(latest["description"]))}'
+            f'</p>')
     weather = description_segment_line(latest["description"], "Weather:")
     travel = description_segment_line(latest["description"], "Travel:")
     cond = ""
@@ -889,7 +911,7 @@ def render_home(episodes):
       <p class="kicker">Latest edition &middot; Episode {latest["episode"]}</p>
       {meta_line(latest)}
       <h1 id="latest-title">{esc_text(latest["title"])}</h1>
-      <p class="summary">{esc_text(description_first_content_line(latest["description"]))}</p>
+{lead_summary}
 {audio_element(latest)}
 {listen_actions(latest, include_episode_link=True)}
     </article>

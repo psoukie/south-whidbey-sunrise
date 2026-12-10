@@ -39,6 +39,20 @@ South Whidbey Sunrise is created and produced using Muse AI. Format, music, and 
     <itunes:explicit>false</itunes:explicit>
     <itunes:new-feed-url>https://southwhidbeysunrise.com/feed.xml</itunes:new-feed-url>
     <item>
+      <title>South Whidbey Sunrise — Thursday, December 10, 2026</title>
+      <itunes:title>South Whidbey Sunrise — Thursday, December 10, 2026</itunes:title>
+      <itunes:author>Pavel Soukenik</itunes:author>
+      <description><![CDATA[<p>A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.</p><p><br></p><p>Top Story: Wind advisory for Island County until 10 AM with gusts up to 50 mph; outages peaked at about 2,000 customers late Wednesday, hundreds still without power overnight</p><p>Weather: Rain today, half to three quarters of an inch, temperatures falling to around 43 by 5 PM, wind advisory until 10 AM; tonight rain likely, low 39; Friday partly sunny, high 46; Saturday mostly cloudy, high 45, rain likely after 4 PM</p><p>Local: Justice Department sues Washington over the officer mask ban and the Keep Washington Working Act limits on local cooperation with federal immigration authorities</p><p>Local: Washington State Ferries holds its Clinton terminal community meeting tonight 6 to 7:30 PM at Clinton Community Hall on hybrid electric charging and an overhead walkway</p><p>U.S.: Federal Reserve raises rates unanimously a quarter point to 4.00–4.25%, its second hike this year, with projections pointing to at least two more hikes in 2027</p><p>U.S.: House passes stopgap funding 344–74 through March 19, but Senate package fails 45–50 ahead of a Friday midnight shutdown deadline</p><p>World: Israel's Eisenkot seals a coalition deal with an ultra-Orthodox party ahead of a confidence vote</p><p>World: Afghanistan and Pakistan say they launched strikes on each other after a deadly mine attack</p><p>World: Reuters finds six, not five, killed in the Sarov nuclear centre blast, including two leading scientists</p><p>Travel: No disruptions posted for either Whidbey ferry route or the Sounder N Line as of about 6 AM, no Coupeville tidal cancellations today; I-5 and I-405 clear of reported accidents; express lanes two lanes from 7 PM tonight, fully closed Friday 11 PM to Sunday 10 AM</p><p>Arts and Entertainment: Cathe Sherburne Mueller, at 76, returns to public exhibiting with sashiko textile work at the Art of Community market Friday and Saturday in Langley; callouts to A Christmas Carol Friday, Saratoga Orchestra and Greg Beck Quartet Saturday, and Anita Spritzer in Seattle</p><p>Almanac: Langley high tide 12.1 feet at 6:59 AM, low minus 1.5 feet at 11:32 PM, a 13.6 foot spread</p>]]></description>
+      <enclosure url="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-10.mp3" length="5056545" type="audio/mpeg" />
+      <guid isPermaLink="false">46581775-8b35-4a67-8e9e-412e3a72e097</guid>
+      <pubDate>Thu, 10 Dec 2026 14:02:49 +0000</pubDate>
+      <itunes:duration>596</itunes:duration>
+      <itunes:episode>12</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-10/transcript.vtt" type="text/vtt" />
+    </item>
+    <item>
       <title>South Whidbey Sunrise — Wednesday, December 9, 2026</title>
       <itunes:title>South Whidbey Sunrise — Wednesday, December 9, 2026</itunes:title>
       <itunes:author>Pavel Soukenik</itunes:author>

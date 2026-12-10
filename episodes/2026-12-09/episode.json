@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-12-09",
  "episode": 11,
  "title": "South Whidbey Sunrise — Wednesday, December 9, 2026",
@@ -12,20 +12,52 @@
   "durationSeconds": 468
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Island County commissioners adopt the $143.6 million 2027 budget in a split vote, Bacon and Johnson in favor, St. Clair against over WSU Extension cuts; 1% property tax levy increases approved\nWeather: Rain mainly before noon, high near 55, wind advisory from 10 AM today to 10 AM Thursday and a gale warning on the waters tonight; Thursday rain, high 54; Friday rain, high 47\nLocal: County work session today weighs the Ituha Stabilization Center lease with Pioneer Human Services and 2027 liability insurance projected at $3.16 million\nU.S.: President Trump reportedly emails Federal Reserve governors pressing for rate cuts as the Fed is expected to raise its rate a quarter point to 4.00–4.25% today\nWorld: Houthi strike on a Riyadh skyscraper injures 13; AfD's Ulrich Siegmund wins second round vote to lead Saxony-Anhalt; South Korea says North Korea launched an unidentified projectile toward the sea\nComing up on Whidbey: South Whidbey School Board meets tonight 6:30 PM in Langley; bands and choir winter concert Thursday 7 PM; A Christmas Carol opens Friday 7 PM at Whidbey Playhouse\nTravel: Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, last sailings 6:45 and 7:30 PM; Mukilteo Clinton and Sounder N Line normal; I-5 and 405 conditions not verified\nScience and Technology: Panthalassa's Ocean 3, a 170 foot wave powered floating AI data center prototype spotted between Whidbey and Everett, waits at the Port of Everett for a Pacific test\nAlmanac: Sunset at 4:16 PM in Langley, eight hours and twenty-eight minutes of daylight\n\n00:00:00 Top Story\n00:01:03 Weather\n00:01:55 News\n00:04:11 Coming up on Whidbey\n00:04:52 Travel\n00:05:41 Science and Technology\n00:07:09 Closing",
- "topStory": "Island County commissioners adopt the $143.6 million 2027 budget in a split vote, Bacon and Johnson in favor, St. Clair against over WSU Extension cuts; 1% property tax levy increases approved",
+ "topStory": {
+  "headline": "Commissioners adopt $143.6 million 2027 budget in split vote",
+  "summary": "Island County commissioners adopt the $143.6 million 2027 budget in a split vote, Bacon and Johnson in favor, St. Clair against over WSU Extension cuts; 1% property tax levy increases approved",
+  "source": {
+   "name": "South Whidbey Record",
+   "url": "https://www.southwhidbeyrecord.com/"
+  }
+ },
  "weather": "Rain mainly before noon, high near 55, wind advisory from 10 AM today to 10 AM Thursday and a gale warning on the waters tonight; Thursday rain, high 54; Friday rain, high 47",
  "headlines": {
   "local": [
-   "County work session today weighs the Ituha Stabilization Center lease with Pioneer Human Services and 2027 liability insurance projected at $3.16 million"
+   {
+    "headline": "Work session weighs Ituha lease, $3.16 million insurance projection",
+    "summary": "County work session today weighs the Ituha Stabilization Center lease with Pioneer Human Services and 2027 liability insurance projected at $3.16 million",
+    "source": {
+     "name": "Commissioner Melanie Bacon's newsletter",
+     "url": "https://clintoncommunitycouncil.org/"
+    }
+   }
   ],
-  "us": "President Trump reportedly emails Federal Reserve governors pressing for rate cuts as the Fed is expected to raise its rate a quarter point to 4.00–4.25% today",
-  "world": "Houthi strike on a Riyadh skyscraper injures 13; AfD's Ulrich Siegmund wins second round vote to lead Saxony-Anhalt; South Korea says North Korea launched an unidentified projectile toward the sea"
+  "us": [
+   {
+    "headline": "Trump urges Fed rate cuts as hike expected",
+    "summary": "President Trump reportedly emails Federal Reserve governors pressing for rate cuts as the Fed is expected to raise its rate a quarter point to 4.00–4.25% today",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://apnews.com/"
+    }
+   }
+  ],
+  "world": [
+   "Houthi strike on a Riyadh skyscraper injures 13",
+   "AfD's Ulrich Siegmund wins second round vote to lead Saxony-Anhalt",
+   "South Korea says North Korea launched an unidentified projectile toward the sea"
+  ]
  },
  "comingUp": "South Whidbey School Board meets tonight 6:30 PM in Langley; bands and choir winter concert Thursday 7 PM; A Christmas Carol opens Friday 7 PM at Whidbey Playhouse",
  "travel": "Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, last sailings 6:45 and 7:30 PM; Mukilteo Clinton and Sounder N Line normal; I-5 and 405 conditions not verified",
  "feature": {
   "name": "Science and Technology",
-  "text": "Panthalassa's Ocean 3, a 170 foot wave powered floating AI data center prototype spotted between Whidbey and Everett, waits at the Port of Everett for a Pacific test"
+  "headline": "Floating AI data center awaits Pacific test",
+  "text": "Panthalassa's Ocean 3, a 170 foot wave powered floating AI data center prototype spotted between Whidbey and Everett, waits at the Port of Everett for a Pacific test",
+  "source": {
+   "name": "South Whidbey Record",
+   "url": "https://www.southwhidbeyrecord.com/"
+  }
  },
  "almanac": "Sunset at 4:16 PM in Langley, eight hours and twenty-eight minutes of daylight",
  "chapters": [

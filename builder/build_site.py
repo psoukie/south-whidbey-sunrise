@@ -50,9 +50,44 @@ def warn(msg):
 
 # ---------------------------------------------------------------- data
 
+def _story_summary(story):
+    """A v3 story ({headline, summary, source}) renders as its summary; a v2
+    bare string is already the summary."""
+    return story["summary"] if isinstance(story, dict) else story
+
+
+def _story_source(story):
+    """A v3 story's source credit ({name, url}), carried through
+    untouched for the page hierarchy redesign; v2 stories and bare
+    strings have none."""
+    return story.get("source") if isinstance(story, dict) else None
+
+
+def _section_summaries(value):
+    """A headlines section in either schema's shape, as the list of
+    its stories' summaries: v3 stores a list of stories; v2 stored a
+    list of strings (local) or one joined string (us / world)."""
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [_story_summary(s) for s in value]
+    return [value]
+
+
 def load_episodes():
     """Every episode's manifest, newest first, in the shape the page
-    renderers consume: chapters as {name, start (seconds), paragraphs}."""
+    renderers consume: chapters as {name, start (seconds), paragraphs}.
+
+    Schema v3 manifests carry {headline, summary, source} stories; they are
+    normalized here to the summary strings the renderers have always
+    consumed (the U.S. / world sections re-join with "; ", exactly the
+    v2 string), so v3 renders byte-identically to v2 until the page
+    hierarchy redesign consumes the headlines themselves. Each story's
+    source credit is carried through untouched alongside its summary
+    ("top_story_source", and per-story lists in "headline_sources")
+    for that redesign; the feature dict passes through whole, source
+    included. Nothing renders the sources yet. v2 manifests pass
+    through unchanged."""
     episodes = []
     for name in sorted(os.listdir(EP_ROOT)):
         path = os.path.join(EP_ROOT, name, "episode.json")
@@ -63,6 +98,8 @@ def load_episodes():
         chapters = [{"name": c["title"], "start": float(c["startSeconds"]),
                      "paragraphs": c["paragraphs"]}
                     for c in doc["chapters"]]
+        top_story = doc.get("topStory")
+        headlines = doc.get("headlines") or {}
         episodes.append({
             "date": doc["date"],
             "episode": doc["episode"],
@@ -72,9 +109,24 @@ def load_episodes():
             "file": doc["audio"]["file"],
             "audio_url": doc["audio"]["url"],
             "chapters": chapters,
-            "top_story": doc.get("topStory"),
+            "top_story": (_story_summary(top_story)
+                          if top_story else None),
+            "top_story_source": (_story_source(top_story)
+                                 if top_story else None),
             "feature": doc.get("feature"),
-            "headlines": doc.get("headlines"),
+            "headlines": {
+                "local": _section_summaries(headlines.get("local")),
+                "us": "; ".join(_section_summaries(headlines.get("us")))
+                      or None,
+                "world": "; ".join(_section_summaries(
+                    headlines.get("world"))) or None,
+            },
+            "headline_sources": {
+                "local": [_story_source(s)
+                          for s in headlines.get("local") or []],
+                "us": [_story_source(s)
+                       for s in headlines.get("us") or []],
+            },
         })
     episodes.sort(key=lambda e: e["date"], reverse=True)  # newest first
     return episodes

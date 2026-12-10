@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-11-27",
  "episode": 3,
  "title": "South Whidbey Sunrise — Friday, November 27, 2026",
@@ -12,20 +12,52 @@
   "durationSeconds": 500
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nOpen: Coastal Flood Advisory for Island County until 11 AM today, inundation of 2 to 2.5 feet possible around the 7:42 AM high tide at Langley of 12.6 feet\nWeather: Rain mainly before 4 PM today, high near 51, low around 40 tonight; Saturday mostly cloudy, high near 49; Sunday rain likely, high near 50\nLocal: Island County commissioners take public comment Tuesday, December 1 on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value\nU.S.: Black Friday shoppers put discounted necessities alongside gifts, as AI tools and higher costs steer spending, the AP reports\nU.S.: EPA test results from sampling after Wednesday's Army detonation of lead azide in Middletown, Iowa, could begin arriving today\nU.S.: Federal judge blocks the FCC from an early review of ABC's broadcast licenses\nWorld: European leaders choose Pablo Hernández de Cos as next ECB president; North Korea's Kim vows to build more nuclear weapons; China and other trading partners hit back at U.S. tariff plans\nTravel: Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, final sailings 6:45 PM and 7:30 PM on the last night of tidal cancellations; Mukilteo Clinton running and busy both directions; no Sounder service today\nThe Whidbey Weekend: Greenbank Farm Holiday Market Friday to Sunday 10 AM to 4:30 PM with Santa by fire truck Saturday; Holiday Market at Whidbey Island Distillery in Langley Saturday and Sunday noon to 5; Light Up Your Holiday at Admiralty Head Lighthouse Saturday 4 to 6 PM; Meerkerk Gardens Turkey Trek today at 1 PM\nAlmanac: Overnight extra low tide of minus 3.7 feet just before midnight, a swing of more than 16 feet to this morning's high tide",
- "topStory": "Coastal Flood Advisory for Island County until 11 AM today, inundation of 2 to 2.5 feet possible around the 7:42 AM high tide at Langley of 12.6 feet",
+ "topStory": {
+  "headline": "Coastal flood advisory until 11 AM",
+  "summary": "Coastal Flood Advisory for Island County until 11 AM today, inundation of 2 to 2.5 feet possible around the 7:42 AM high tide at Langley of 12.6 feet",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://www.weather.gov/"
+  }
+ },
  "weather": "Rain mainly before 4 PM today, high near 51, low around 40 tonight; Saturday mostly cloudy, high near 49; Sunday rain likely, high near 50",
  "headlines": {
   "local": [
-   "Island County commissioners take public comment Tuesday, December 1 on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value"
+   {
+    "headline": "Comment Tuesday on Camano open space ordinance",
+    "summary": "Island County commissioners take public comment Tuesday, December 1 on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value",
+    "source": {
+     "name": "Just Abouts",
+     "url": "https://justabouts.com/camano-open-space-tax-program-hearing-december-1-2026/"
+    }
+   }
   ],
-  "us": "Federal judge blocks the FCC from an early review of ABC's broadcast licenses",
-  "world": "European leaders choose Pablo Hernández de Cos as next ECB president; North Korea's Kim vows to build more nuclear weapons; China and other trading partners hit back at U.S. tariff plans"
+  "us": [
+   {
+    "headline": "Judge blocks early FCC review of ABC licenses",
+    "summary": "Federal judge blocks the FCC from an early review of ABC's broadcast licenses",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://apnews.com/"
+    }
+   }
+  ],
+  "world": [
+   "European leaders choose Pablo Hernández de Cos as next ECB president",
+   "North Korea's Kim vows to build more nuclear weapons",
+   "China and other trading partners hit back at U.S. tariff plans"
+  ]
  },
  "comingUp": null,
  "travel": "Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, final sailings 6:45 PM and 7:30 PM on the last night of tidal cancellations; Mukilteo Clinton running and busy both directions; no Sounder service today",
  "feature": {
   "name": "The Whidbey Weekend",
-  "text": "Greenbank Farm Holiday Market Friday to Sunday 10 AM to 4:30 PM with Santa by fire truck Saturday; Holiday Market at Whidbey Island Distillery in Langley Saturday and Sunday noon to 5; Light Up Your Holiday at Admiralty Head Lighthouse Saturday 4 to 6 PM; Meerkerk Gardens Turkey Trek today at 1 PM"
+  "headline": "Greenbank Farm Holiday Market anchors weekend",
+  "text": "Greenbank Farm Holiday Market Friday to Sunday 10 AM to 4:30 PM with Santa by fire truck Saturday; Holiday Market at Whidbey Island Distillery in Langley Saturday and Sunday noon to 5; Light Up Your Holiday at Admiralty Head Lighthouse Saturday 4 to 6 PM; Meerkerk Gardens Turkey Trek today at 1 PM",
+  "source": {
+   "name": "Whidbey Local",
+   "url": "https://www.whidbeylocal.com/"
+  }
  },
  "almanac": "Overnight extra low tide of minus 3.7 feet just before midnight, a swing of more than 16 feet to this morning's high tide",
  "chapters": [

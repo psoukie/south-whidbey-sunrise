@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-12-02",
  "episode": 6,
  "title": "South Whidbey Sunrise — Wednesday, December 2, 2026",
@@ -12,21 +12,60 @@
   "durationSeconds": 416
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Warren Buffett, Berkshire Hathaway's longtime leader, dies at 96; little change expected at the company right away\nWeather: Increasing clouds, high near 48, rain arriving mainly after 4 AM tonight, low 41; Thursday rain, high 48; Friday mostly cloudy, high 49\nLocal: Island County commissioners consider a $228,741 facility assessment contract and a $267,000 request for Grace Landing Cottages in Langley, and hear a curbside recycling update\nLocal: More than 70 Whidbey students walked out last week pressing the county to declare a climate emergency\nU.S.: Powerful storm brings extreme rain, mudslides and water rescues to Southern California around Los Angeles\nWorld: Russian attacks damage Ukrainian ports and transport, 6 killed in Kharkiv; Xi and Kim agree to deepen China North Korea cooperation; Israel's Eisenkot nears forming a government\nComing up on Whidbey: What's That Sound? holiday variety show at WICA Thursday 7 PM; Bayview Holiday Market Saturday 10 AM–3 PM; Langley Celebration of Light Saturday 4–6 PM; Clinton Holiday Market Saturday and Sunday\nTravel: Both Whidbey ferry routes on normal schedule; Sounder N Line normal; northbound I-405 in Renton closes fully overnight tonight, 11:59 PM–4 AM\nScience and Technology: Seattle startup Talus Bio raises $14 million for AI targeting disordered, hard to drug proteins\nAlmanac: High tide at Langley of 12.0 feet at 11:45 AM today\n\n00:00:00 Top Story\n00:01:01 Weather\n00:01:38 News\n00:03:56 Coming up on Whidbey\n00:04:34 Travel\n00:05:26 Science and Technology\n00:06:24 Closing",
- "topStory": "Warren Buffett, Berkshire Hathaway's longtime leader, dies at 96; little change expected at the company right away",
+ "topStory": {
+  "headline": "Buffett of Berkshire Hathaway dies at 96",
+  "summary": "Warren Buffett, Berkshire Hathaway's longtime leader, dies at 96; little change expected at the company right away",
+  "source": {
+   "name": "Associated Press",
+   "url": "https://www.reflector.com/news/national/ap-news-summary-at-7-47-a-m-est/article_1e0c517c-46e1-59a7-be0c-1b230d67a467.html"
+  }
+ },
  "weather": "Increasing clouds, high near 48, rain arriving mainly after 4 AM tonight, low 41; Thursday rain, high 48; Friday mostly cloudy, high 49",
  "headlines": {
   "local": [
-   "Island County commissioners consider a $228,741 facility assessment contract and a $267,000 request for Grace Landing Cottages in Langley, and hear a curbside recycling update",
-   "More than 70 Whidbey students walked out last week pressing the county to declare a climate emergency"
+   {
+    "headline": "Commissioners weigh facility deal, Grace Landing request, recycling update",
+    "summary": "Island County commissioners consider a $228,741 facility assessment contract and a $267,000 request for Grace Landing Cottages in Langley, and hear a curbside recycling update",
+    "source": {
+     "name": "AgendaTrace",
+     "url": "https://agendatrace.com/reports/island-county-wa-2026-12-02-tgje"
+    }
+   },
+   {
+    "headline": "70-plus students walk out for climate emergency declaration",
+    "summary": "More than 70 Whidbey students walked out last week pressing the county to declare a climate emergency",
+    "source": {
+     "name": "Hot Press Daily",
+     "url": "https://hotpressdaily.com/article/70-students-walk-out-to-push-county-on-climate-emergency/"
+    }
+   }
   ],
-  "us": "Powerful storm brings extreme rain, mudslides and water rescues to Southern California around Los Angeles",
-  "world": "Russian attacks damage Ukrainian ports and transport, 6 killed in Kharkiv; Xi and Kim agree to deepen China North Korea cooperation; Israel's Eisenkot nears forming a government"
+  "us": [
+   {
+    "headline": "Extreme rain, mudslides batter Southern California",
+    "summary": "Powerful storm brings extreme rain, mudslides and water rescues to Southern California around Los Angeles",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.reflector.com/news/national/ap-news-summary-at-7-47-a-m-est/article_1e0c517c-46e1-59a7-be0c-1b230d67a467.html"
+    }
+   }
+  ],
+  "world": [
+   "Russian attacks damage Ukrainian ports and transport, 6 killed in Kharkiv",
+   "Xi and Kim agree to deepen China North Korea cooperation",
+   "Israel's Eisenkot nears forming a government"
+  ]
  },
  "comingUp": "What's That Sound? holiday variety show at WICA Thursday 7 PM; Bayview Holiday Market Saturday 10 AM–3 PM; Langley Celebration of Light Saturday 4–6 PM; Clinton Holiday Market Saturday and Sunday",
  "travel": "Both Whidbey ferry routes on normal schedule; Sounder N Line normal; northbound I-405 in Renton closes fully overnight tonight, 11:59 PM–4 AM",
  "feature": {
   "name": "Science and Technology",
-  "text": "Seattle startup Talus Bio raises $14 million for AI targeting disordered, hard to drug proteins"
+  "headline": "Talus Bio raises $14 million for AI drug targeting",
+  "text": "Seattle startup Talus Bio raises $14 million for AI targeting disordered, hard to drug proteins",
+  "source": {
+   "name": "GeekWire",
+   "url": "https://www.geekwire.com/2026/seattle-startup-talus-bio-lands-14m-for-ai-that-targets-floppy-hard-to-drug-proteins/"
+  }
  },
  "almanac": "High tide at Langley of 12.0 feet at 11:45 AM today",
  "chapters": [

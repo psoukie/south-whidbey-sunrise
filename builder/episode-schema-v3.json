@@ -1,0 +1,273 @@
+{
+ "$defs": {
+  "source": {
+   "additionalProperties": false,
+   "description": "The story's source credit: the publication that carried the reporting the story is drawn from, and the canonical (https) link to the source article. Rendered on the website as a parenthetical linked name immediately after the story's summary paragraph (for the feature, after its text). Never voiced, never in the feed description.",
+   "properties": {
+    "name": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "url": {
+     "pattern": "^https://",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "url"
+   ],
+   "type": "object"
+  },
+  "story": {
+   "additionalProperties": false,
+   "description": "One news story. 'summary' is the spoken line (the v2 string, unchanged). 'headline' is a newspaper-style headline authored at production time for the website only: never voiced, never in the feed description. 'source' credits the publication and article the story is drawn from, captured at research time; it renders as a source credit after the summary and is likewise never voiced and never in the feed description.",
+   "properties": {
+    "headline": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "summary": {
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "headline",
+    "summary",
+    "source"
+   ],
+   "type": "object"
+  }
+ },
+ "$id": "https://southwhidbeysunrise.com/schema/episode-v3.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builders (builder/ in the GitHub repo). v3 carries a newspaper-style headline for the Top Story and for every story in the Local and U.S. news sections; each of those stories is a {headline, summary, source} object, where 'source' ({name, url}) credits the publication and the canonical article the story is drawn from and renders as a parenthetical linked name after the summary. The World section carries no headlines and no sources: its items are plain summary strings, exactly as in v2, and the World view renders those strings as its bullets. The day-of-week feature carries a headline and a source of its own ({name, headline, text, source}). A summary is the spoken line, exactly as in v2; a headline and a source are web-only and are never used in the audio or the feed description. See episode-schema-v3.md for the full spec, the reserved weather/traffic extension points, and the two-copy sync rule.",
+ "properties": {
+  "almanac": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "audio": {
+   "additionalProperties": false,
+   "properties": {
+    "durationSeconds": {
+     "minimum": 0,
+     "type": "number"
+    },
+    "file": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "length": {
+     "minimum": 0,
+     "type": "integer"
+    },
+    "url": {
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "file",
+    "url",
+    "length",
+    "durationSeconds"
+   ],
+   "type": "object"
+  },
+  "chapters": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "paragraphs": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "start": {
+      "pattern": "^\\d{2}:\\d{2}:\\d{2}$",
+      "type": "string"
+     },
+     "startSeconds": {
+      "minimum": 0,
+      "type": "number"
+     },
+     "title": {
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "startSeconds",
+     "title",
+     "paragraphs"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "comingUp": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "date": {
+   "description": "The edition's date, YYYY-MM-DD; also its folder name.",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+   "type": "string"
+  },
+  "description": {
+   "description": "The feed description, composed exactly as in v2 from the story (summary) lines. Headlines never enter it.",
+   "minLength": 1,
+   "type": "string"
+  },
+  "episode": {
+   "minimum": 1,
+   "type": "integer"
+  },
+  "feature": {
+   "additionalProperties": false,
+   "description": "The day-of-week feature. v3 adds a required 'headline': a newspaper-style headline authored at production time for the website only (never voiced, never in the feed description). For a multi-item feature it headlines the most important or notable item. It also carries a required 'source': the publication and article the feature is drawn from (for a multi-item feature, the lead item's source), rendered as a source credit after the feature's text.",
+   "properties": {
+    "headline": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "name": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "text": {
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "headline",
+    "text",
+    "source"
+   ],
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "guid": {
+   "minLength": 1,
+   "type": "string"
+  },
+  "headlines": {
+   "additionalProperties": false,
+   "description": "The News segment's stories, in rundown order. v3 replaces v2's inconsistent shapes (local a list of strings, us/world single semicolon-joined strings) with a list of {headline, summary, source} stories in Local and U.S.; World stays a list of plain summary strings — it carries no headlines and no sources, and the World view renders the strings themselves as bullets.",
+   "properties": {
+    "local": {
+     "items": {
+      "$ref": "#/$defs/story"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "us": {
+     "items": {
+      "$ref": "#/$defs/story"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "world": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "minItems": 1,
+     "type": "array"
+    }
+   },
+   "required": [
+    "local",
+    "us",
+    "world"
+   ],
+   "type": "object"
+  },
+  "pubDate": {
+   "minLength": 1,
+   "type": "string"
+  },
+  "schema": {
+   "const": 3
+  },
+  "title": {
+   "minLength": 1,
+   "type": "string"
+  },
+  "topStory": {
+   "$ref": "#/$defs/story"
+  },
+  "transcript": {
+   "additionalProperties": false,
+   "properties": {
+    "txt": {
+     "minLength": 1,
+     "type": "string"
+    },
+    "vtt": {
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "vtt",
+    "txt"
+   ],
+   "type": "object"
+  },
+  "travel": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "weather": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "date",
+  "episode",
+  "title",
+  "guid",
+  "pubDate",
+  "audio",
+  "description",
+  "topStory",
+  "weather",
+  "headlines",
+  "comingUp",
+  "travel",
+  "feature",
+  "almanac",
+  "chapters",
+  "transcript"
+ ],
+ "title": "South Whidbey Sunrise episode manifest, schema v3",
+ "type": "object"
+}

@@ -793,6 +793,14 @@ def _is_story_line(ep, p):
     return any(p.startswith(pre) for pre in prefixes)
 
 
+# Description segments omitted from the episode page's summary
+# (Pavel, Dec 9, 2026): Weather, Travel and Coming up on Whidbey
+# do not appear there. They remain in the feed description and in
+# the episode's chapter sections, which render in full.
+EPISODE_PAGE_OMITTED_PREFIXES = ("Weather:", "Travel:",
+                                 "Coming up on Whidbey:")
+
+
 def episode_sections_html(ep, indent):
     """The hierarchy block for an episode page: the manifest's
     stories enriched, in spoken order, by any story lines the
@@ -938,13 +946,16 @@ def render_archive(episodes):
 def render_episode_page(ep, newer, older):
     # The header's summary section takes the hierarchy form: the
     # description's story lines are replaced, at the first story
-    # line's position, by the shared hierarchy block; every other
-    # description paragraph (credits, Weather, Coming up, Travel,
-    # Almanac) renders exactly as before.
+    # line's position, by the shared hierarchy block; the Weather,
+    # Travel and Coming up on Whidbey paragraphs are omitted (see
+    # EPISODE_PAGE_OMITTED_PREFIXES); every other description
+    # paragraph (credits, Almanac) renders exactly as before.
     block = episode_sections_html(ep, "          ")
     header_parts = []
     inserted = False
     for p in description_paragraphs(ep["description"]):
+        if p.startswith(EPISODE_PAGE_OMITTED_PREFIXES):
+            continue
         if _is_story_line(ep, p):
             if not inserted and block:
                 header_parts.append(

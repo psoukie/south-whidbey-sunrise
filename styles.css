@@ -298,8 +298,18 @@ html {
    separated by " • ", in a muted tone. The feature's name is set
    in true small caps — lowercased by text-transform, then
    small-caps — on its own line, its headline bold below it. The
-   list's own rules (the edition-list borders) separate entries. */
-.list-entry { padding-block: 1rem 1.25rem; }
+   list's own rules (the edition-list borders) separate entries.
+   The whole entry is a clickable card: the date's anchor — the
+   entry's only link — is stretched over the entry, nothing in
+   the entry is underlined at rest, the Top Story headline
+   underlines on hover, keyboard focus outlines the whole
+   entry, and the closing line sits in the muted tone. */
+.list-entry { padding-block: 1rem 1.25rem; position: relative; }
+.list-entry a { text-decoration: none; }
+.list-date a::after { content: ""; position: absolute; inset: 0; }
+.list-entry:hover .list-top { text-decoration: underline; text-underline-offset: 0.21em; }
+.list-date a:focus-visible { outline: none; }
+.list-entry:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
 .list-date {
   font-family: var(--sans);
   font-size: 1.02rem;
@@ -331,5 +341,9 @@ html {
   font-weight: 700;
   margin-block-start: 0.15rem;
 }
-.list-more { display: inline-block; margin-block-start: 0.6rem; }
+.list-more {
+  display: inline-block;
+  margin-block-start: 0.6rem;
+  color: color-mix(in srgb, var(--navy) 72%, var(--paper));
+}
 .all-episodes { margin-block-start: 1rem; }

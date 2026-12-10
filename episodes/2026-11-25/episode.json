@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-11-25",
  "episode": 1,
  "title": "South Whidbey Sunrise — Wednesday, November 25, 2026",
@@ -12,20 +12,52 @@
   "durationSeconds": 485
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nOpen: King tides bring a coastal flood advisory for Island County until 9 AM today, with a wind advisory from 4 PM today to 11 AM Thanksgiving and a coastal flood watch for Thanksgiving\nWeather: Rain today, high near 55, low around 50 tonight with gusts to 36 mph; Thanksgiving rain, high 56; Friday rain likely, high 51\nLocal: Langley City Council revises affordable housing requirements, exempting developments serving households up to 120% of area median income from the 15% affordable-unit requirement\nU.S.: Kilmar Abrego Garcia leaves the United States voluntarily for Spain\nWorld: US proposes new tariffs on 14 trading partners; Houthis say they attacked a Saudi oil refinery and Riyadh's financial district; record migrant arrivals in Spain's Canary Islands\nTravel: Clinton Mukilteo on normal schedule; Coupeville Port Townsend 6:45 PM and 8:30 PM sailings from Port Townsend and 7:30 PM and 9:10 PM sailings from Coupeville cancelled tonight for tides; Sounder N Line normal today, no Sounder service Thanksgiving or Friday\nScience and Technology: Oregon State study finds smoke-affected hops affect beer most when added after fermentation, not on the hot side of brewing\nAlmanac: Sunset 4:22 PM in Langley — just under nine hours of daylight",
- "topStory": "King tides bring a coastal flood advisory for Island County until 9 AM today, with a wind advisory from 4 PM today to 11 AM Thanksgiving and a coastal flood watch for Thanksgiving",
+ "topStory": {
+  "headline": "King tides prompt coastal flood advisory",
+  "summary": "King tides bring a coastal flood advisory for Island County until 9 AM today, with a wind advisory from 4 PM today to 11 AM Thanksgiving and a coastal flood watch for Thanksgiving",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://www.weather.gov/"
+  }
+ },
  "weather": "Rain today, high near 55, low around 50 tonight with gusts to 36 mph; Thanksgiving rain, high 56; Friday rain likely, high 51",
  "headlines": {
   "local": [
-   "Langley City Council revises affordable housing requirements, exempting developments serving households up to 120% of area median income from the 15% affordable-unit requirement"
+   {
+    "headline": "Langley exempts some housing from 15% affordable-unit rule",
+    "summary": "Langley City Council revises affordable housing requirements, exempting developments serving households up to 120% of area median income from the 15% affordable-unit requirement",
+    "source": {
+     "name": "Voter Interests Project",
+     "url": "https://voterinterests.com/langley-city-revises-affordable-housing-requirements/"
+    }
+   }
   ],
-  "us": "Kilmar Abrego Garcia leaves the United States voluntarily for Spain",
-  "world": "US proposes new tariffs on 14 trading partners; Houthis say they attacked a Saudi oil refinery and Riyadh's financial district; record migrant arrivals in Spain's Canary Islands"
+  "us": [
+   {
+    "headline": "Abrego Garcia leaves voluntarily for Spain",
+    "summary": "Kilmar Abrego Garcia leaves the United States voluntarily for Spain",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.reflector.com/news/national/ap-news-summary-at-2-56-a-m-est/article_0b2e264b-034f-5a0b-9f0e-fcffdfaf9d42.html"
+    }
+   }
+  ],
+  "world": [
+   "US proposes new tariffs on 14 trading partners",
+   "Houthis say they attacked a Saudi oil refinery and Riyadh's financial district",
+   "record migrant arrivals in Spain's Canary Islands"
+  ]
  },
  "comingUp": null,
  "travel": "Clinton Mukilteo on normal schedule; Coupeville Port Townsend 6:45 PM and 8:30 PM sailings from Port Townsend and 7:30 PM and 9:10 PM sailings from Coupeville cancelled tonight for tides; Sounder N Line normal today, no Sounder service Thanksgiving or Friday",
  "feature": {
   "name": "Science and Technology",
-  "text": "Oregon State study finds smoke-affected hops affect beer most when added after fermentation, not on the hot side of brewing"
+  "headline": "Smoke-exposed hops and beer fermentation",
+  "text": "Oregon State study finds smoke-affected hops affect beer most when added after fermentation, not on the hot side of brewing",
+  "source": {
+   "name": "Phys.org",
+   "url": "https://phys.org/news/2026-11-affected-greatest-impact-beer-added.html"
+  }
  },
  "almanac": "Sunset 4:22 PM in Langley — just under nine hours of daylight",
  "chapters": [

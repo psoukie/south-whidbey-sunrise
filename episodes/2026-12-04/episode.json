@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-12-04",
  "episode": 8,
  "title": "South Whidbey Sunrise — Friday, December 4, 2026",
@@ -12,22 +12,68 @@
   "durationSeconds": 430
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Washington judge blocks enforcement of voter-approved Initiative 638 ban on transgender girls in girls school sports, the day the law was due to take effect\nWeather: No rain today, mostly cloudy, high near 50, low around 42 tonight; Saturday mostly cloudy, high near 49; Sunday rain chance from late morning, high near 48\nLocal: Tacoma, Yakima and Lake Washington school districts sue Washington over education funding, arguing the state is failing its constitutional duty\nLocal: Island County commissioners hold a public hearing on the 2027 county budget Monday, December 7 at 10 AM in Coupeville\nLocal: Governor Ferguson freezes hiring, salary increases and new contracts at state agencies, citing a 4 billion dollar shortfall\nU.S.: President Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations\nWorld: At least 62 killed in Indonesia's Papua riots; foreign peacekeepers to deploy to Gaza within 60 days; Israel coalition talks hinge ahead of a Sunday deadline\nTravel: Coupeville Port Townsend 5:15 PM and 6:00 PM sailings cancelled tonight for tides; Mukilteo Clinton and Sounder N Line normal; I-5 express lanes close 11 PM tonight until Monday 5 AM\nThe Whidbey Weekend: Clinton Holiday Market Saturday 10 AM to 4 PM and Sunday 10 AM to 2 PM; Langley Celebration of Light Saturday 4 to 6 PM; Freeland Parade of Lights Sunday, festivities from 2 PM, parade at 4 PM\nAlmanac: Waning crescent moon, less than a fifth lit, heading to a new moon on Tuesday, December 8\n\n00:00:00 Top Story\n00:01:03 Weather\n00:01:49 News\n00:04:44 Travel\n00:05:43 The Whidbey Weekend\n00:06:34 Closing",
- "topStory": "Washington judge blocks enforcement of voter-approved Initiative 638 ban on transgender girls in girls school sports, the day the law was due to take effect",
+ "topStory": {
+  "headline": "Judge blocks Initiative 638 ban on transgender girls' sports",
+  "summary": "Washington judge blocks enforcement of voter-approved Initiative 638 ban on transgender girls in girls school sports, the day the law was due to take effect",
+  "source": {
+   "name": "Associated Press",
+   "url": "https://www.reflector.com/news/national/ap-news-in-brief-at-12-04-a-m-est/article_e7024662-ff1e-5b24-bdfe-75ff0c96bda3.html"
+  }
+ },
  "weather": "No rain today, mostly cloudy, high near 50, low around 42 tonight; Saturday mostly cloudy, high near 49; Sunday rain chance from late morning, high near 48",
  "headlines": {
   "local": [
-   "Tacoma, Yakima and Lake Washington school districts sue Washington over education funding, arguing the state is failing its constitutional duty",
-   "Island County commissioners hold a public hearing on the 2027 county budget Monday, December 7 at 10 AM in Coupeville",
-   "Governor Ferguson freezes hiring, salary increases and new contracts at state agencies, citing a 4 billion dollar shortfall"
+   {
+    "headline": "3 school districts sue state over education funding",
+    "summary": "Tacoma, Yakima and Lake Washington school districts sue Washington over education funding, arguing the state is failing its constitutional duty",
+    "source": {
+     "name": "Washington State Standard",
+     "url": "https://www.issaquahreporter.com/2026/12/03/3-school-districts-sue-the-state-over-funding-public-education/"
+    }
+   },
+   {
+    "headline": "Commissioners hold hearing Monday on 2027 budget",
+    "summary": "Island County commissioners hold a public hearing on the 2027 county budget Monday, December 7 at 10 AM in Coupeville",
+    "source": {
+     "name": "The Real Olympic Herald",
+     "url": "https://therealolympicherald.com/coverage/island-county-commissioners-to-hold-public-hearing-on-2027-budget-in-coupeville/"
+    }
+   },
+   {
+    "headline": "Ferguson freezes hiring, contracts over $4 billion shortfall",
+    "summary": "Governor Ferguson freezes hiring, salary increases and new contracts at state agencies, citing a 4 billion dollar shortfall",
+    "source": {
+     "name": "My Bellingham Now",
+     "url": "https://mybellinghamnow.com/news/297792-gov-ferguson-institutes-freezes-on-hiring-salary-increases-for-all-state-agencies/"
+    }
+   }
   ],
-  "us": "President Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations",
-  "world": "At least 62 killed in Indonesia's Papua riots; foreign peacekeepers to deploy to Gaza within 60 days; Israel coalition talks hinge ahead of a Sunday deadline"
+  "us": [
+   {
+    "headline": "Trump signs 63 pardons and commutations",
+    "summary": "President Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.reflector.com/news/national/trump-signs-63-pardons-and-commutations-including-for-drug-charges-and-clean-air-act-violations/article_ac186368-252e-5685-b3be-8ea2d3fd2986.html"
+    }
+   }
+  ],
+  "world": [
+   "At least 62 killed in Indonesia's Papua riots",
+   "foreign peacekeepers to deploy to Gaza within 60 days",
+   "Israel coalition talks hinge ahead of a Sunday deadline"
+  ]
  },
  "comingUp": null,
  "travel": "Coupeville Port Townsend 5:15 PM and 6:00 PM sailings cancelled tonight for tides; Mukilteo Clinton and Sounder N Line normal; I-5 express lanes close 11 PM tonight until Monday 5 AM",
  "feature": {
   "name": "The Whidbey Weekend",
-  "text": "Clinton Holiday Market Saturday 10 AM to 4 PM and Sunday 10 AM to 2 PM; Langley Celebration of Light Saturday 4 to 6 PM; Freeland Parade of Lights Sunday, festivities from 2 PM, parade at 4 PM"
+  "headline": "Weekend of lights at Clinton Holiday Market",
+  "text": "Clinton Holiday Market Saturday 10 AM to 4 PM and Sunday 10 AM to 2 PM; Langley Celebration of Light Saturday 4 to 6 PM; Freeland Parade of Lights Sunday, festivities from 2 PM, parade at 4 PM",
+  "source": {
+   "name": "Whidbey Local",
+   "url": "https://www.whidbeylocal.com/article/view/6240/2026/11/christmas-holiday-events-on-whidbey-island-2026"
+  }
  },
  "almanac": "Waning crescent moon, less than a fifth lit, heading to a new moon on Tuesday, December 8",
  "chapters": [

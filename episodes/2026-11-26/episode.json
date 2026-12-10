@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-11-26",
  "episode": 2,
  "title": "South Whidbey Sunrise — Thursday, November 26, 2026",
@@ -12,20 +12,52 @@
   "durationSeconds": 443
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nOpen: Coastal Flood Warning for Island County until 10 AM today, inundation of 2.5 to 3.5 feet possible, with a Wind Advisory until noon\nWeather: Rain chance 50% today, high near 57, gusts to 30 mph, low around 46 tonight; Friday rain, high near 50; Saturday partly sunny, high near 49\nU.S.: Powerful storms disrupt Thanksgiving travel; Macy's Thanksgiving Day Parade postponed to Saturday for the first time in 100 years; AAA expects 81.5 million travellers\nU.S.: Army detonates nearly 5 tons of degraded explosives in Middletown, Iowa, on Wednesday\nLocal: Thanksgiving Day Community Dinner in Oak Harbor today, noon to 4 PM\nWorld: Ukraine says Russia hit two grain ships near Odesa; Serbia presidential election set for December 27; Pope Leo criticises the COP31 climate talks failure\nTravel: Mukilteo Clinton on holiday adjustments; Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, final sailings 6:45 PM and 7:30 PM; no Sounder service today or Friday\nArts and Entertainment: Kermet Apio at WICA in Langley Saturday at 7:30 PM; Greenbank Farm Holiday Market Friday to Sunday; Light Up Your Holiday at Admiralty Head Lighthouse Saturday\nAlmanac: This morning's extra high tide, among the highest of the year, peaking for inland waters today",
- "topStory": "Coastal Flood Warning for Island County until 10 AM today, inundation of 2.5 to 3.5 feet possible, with a Wind Advisory until noon",
+ "topStory": {
+  "headline": "Coastal flood warning: inundation up to 3.5 feet",
+  "summary": "Coastal Flood Warning for Island County until 10 AM today, inundation of 2.5 to 3.5 feet possible, with a Wind Advisory until noon",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://forecast.weather.gov/product.php?site=NWS&issuedby=SEW&product=AFD&format=txt&version=1&glossary=0"
+  }
+ },
  "weather": "Rain chance 50% today, high near 57, gusts to 30 mph, low around 46 tonight; Friday rain, high near 50; Saturday partly sunny, high near 49",
  "headlines": {
   "local": [
-   "Thanksgiving Day Community Dinner in Oak Harbor today, noon to 4 PM"
+   {
+    "headline": "Thanksgiving community dinner in Oak Harbor, noon to 4",
+    "summary": "Thanksgiving Day Community Dinner in Oak Harbor today, noon to 4 PM",
+    "source": {
+     "name": "Whidbey Weekly",
+     "url": "https://whidbeyweekly.com/"
+    }
+   }
   ],
-  "us": "Army detonates nearly 5 tons of degraded explosives in Middletown, Iowa, on Wednesday",
-  "world": "Ukraine says Russia hit two grain ships near Odesa; Serbia presidential election set for December 27; Pope Leo criticises the COP31 climate talks failure"
+  "us": [
+   {
+    "headline": "Army detonates nearly 5 tons of degraded explosives in Iowa",
+    "summary": "Army detonates nearly 5 tons of degraded explosives in Middletown, Iowa, on Wednesday",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/sustainability/iowas-thanksgiving-week-blast-2026-11-26/"
+    }
+   }
+  ],
+  "world": [
+   "Ukraine says Russia hit two grain ships near Odesa",
+   "Serbia presidential election set for December 27",
+   "Pope Leo criticises the COP31 climate talks failure"
+  ]
  },
  "comingUp": null,
  "travel": "Mukilteo Clinton on holiday adjustments; Coupeville Port Townsend 8:30 PM and 9:10 PM sailings cancelled tonight for tides, final sailings 6:45 PM and 7:30 PM; no Sounder service today or Friday",
  "feature": {
   "name": "Arts and Entertainment",
-  "text": "Kermet Apio at WICA in Langley Saturday at 7:30 PM; Greenbank Farm Holiday Market Friday to Sunday; Light Up Your Holiday at Admiralty Head Lighthouse Saturday"
+  "headline": "Kermet Apio at WICA Saturday night",
+  "text": "Kermet Apio at WICA in Langley Saturday at 7:30 PM; Greenbank Farm Holiday Market Friday to Sunday; Light Up Your Holiday at Admiralty Head Lighthouse Saturday",
+  "source": {
+   "name": "BaseLocal",
+   "url": "https://baselocal.com/"
+  }
  },
  "almanac": "This morning's extra high tide, among the highest of the year, peaking for inland waters today",
  "chapters": [

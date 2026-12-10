@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-12-03",
  "episode": 7,
  "title": "South Whidbey Sunrise — Thursday, December 3, 2026",
@@ -12,20 +12,52 @@
   "durationSeconds": 512
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coupeville Town Council unanimously raises Mayor Molly Hughes's salary 23 percent, from $72,000 to $88,560, effective December 1 through December 31, 2027\nWeather: Rain today, high near 47, rain likely mainly before 10 PM tonight, steady around 44; Friday partly sunny, high near 49; Saturday mostly cloudy, high near 49\nLocal: Grant Shaw certified as the next District 3 Island County commissioner, 25,305 votes to Matthew Van Pelt's 18,473\nU.S.: Homeland Security watchdog finds the ICE hiring surge dropped longtime training safeguards to reach expansion targets\nU.S.: Senate passes by voice vote a bill allowing states and Epstein victims to sue for the release of Epstein records, sending it to the president\nU.S.: Nvidia chief executive Jensen Huang testifies publicly before the Senate Banking Committee today as the congressional inquiry into the company widens\nU.S.: Supreme Court seems split over whether assault weapons bans in Connecticut and the Chicago area violate the Second Amendment\nWorld: Russian strike on a Kyiv shopping center kills 4; Nepal declares 3,915 people missing in August's floods dead; Kim Jong Un wraps up a rare state visit to China\nTravel: Both Whidbey ferry routes and the Sounder N Line on normal schedules; northbound I-405 in Renton reopened at 4 AM; tonight northbound I-5 express lanes close fully at 11 PM and the I-405 ramps to eastbound I-90 close at 10 PM\nArts and Entertainment: Whidbey Island Dance Theatre's Nutcracker runs at WICA December 10 to 20 with a Puget Sound second act; callouts to What's That Sound? tonight at WICA, Friday's Lantern Walk in Langley, the Wittlich Chapman Group Saturday at Ott and Hunter, and Pacific Northwest Ballet's Nutcracker Friday at McCaw Hall\nAlmanac: Sunset at 4:18 PM in Langley, eight hours and thirty-six minutes of daylight\n\n00:00:00 Top Story\n00:01:04 Weather\n00:01:50 News\n00:05:07 Travel\n00:05:54 Arts and Entertainment\n00:08:01 Closing",
- "topStory": "Coupeville Town Council unanimously raises Mayor Molly Hughes's salary 23 percent, from $72,000 to $88,560, effective December 1 through December 31, 2027",
+ "topStory": {
+  "headline": "Coupeville raises Mayor Hughes's salary 23 percent, to $88,560",
+  "summary": "Coupeville Town Council unanimously raises Mayor Molly Hughes's salary 23 percent, from $72,000 to $88,560, effective December 1 through December 31, 2027",
+  "source": {
+   "name": "South Whidbey Record",
+   "url": "https://www.southwhidbeyrecord.com/"
+  }
+ },
  "weather": "Rain today, high near 47, rain likely mainly before 10 PM tonight, steady around 44; Friday partly sunny, high near 49; Saturday mostly cloudy, high near 49",
  "headlines": {
   "local": [
-   "Grant Shaw certified as the next District 3 Island County commissioner, 25,305 votes to Matthew Van Pelt's 18,473"
+   {
+    "headline": "Grant Shaw certified as District 3 commissioner",
+    "summary": "Grant Shaw certified as the next District 3 Island County commissioner, 25,305 votes to Matthew Van Pelt's 18,473",
+    "source": {
+     "name": "Stanwood Camano News",
+     "url": "https://www.goskagit.com/scnews"
+    }
+   }
   ],
-  "us": "Supreme Court seems split over whether assault weapons bans in Connecticut and the Chicago area violate the Second Amendment",
-  "world": "Russian strike on a Kyiv shopping center kills 4; Nepal declares 3,915 people missing in August's floods dead; Kim Jong Un wraps up a rare state visit to China"
+  "us": [
+   {
+    "headline": "Court seems split over assault weapons bans",
+    "summary": "Supreme Court seems split over whether assault weapons bans in Connecticut and the Chicago area violate the Second Amendment",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.reflector.com/news/national/ap-news-summary-at-6-12-a-m-est/article_229af589-f888-5dcf-b456-7cfb56f1b6d2.html"
+    }
+   }
+  ],
+  "world": [
+   "Russian strike on a Kyiv shopping center kills 4",
+   "Nepal declares 3,915 people missing in August's floods dead",
+   "Kim Jong Un wraps up a rare state visit to China"
+  ]
  },
  "comingUp": null,
  "travel": "Both Whidbey ferry routes and the Sounder N Line on normal schedules; northbound I-405 in Renton reopened at 4 AM; tonight northbound I-5 express lanes close fully at 11 PM and the I-405 ramps to eastbound I-90 close at 10 PM",
  "feature": {
   "name": "Arts and Entertainment",
-  "text": "Whidbey Island Dance Theatre's Nutcracker runs at WICA December 10 to 20 with a Puget Sound second act; callouts to What's That Sound? tonight at WICA, Friday's Lantern Walk in Langley, the Wittlich Chapman Group Saturday at Ott and Hunter, and Pacific Northwest Ballet's Nutcracker Friday at McCaw Hall"
+  "headline": "Nutcracker runs December 10 to 20 at WICA",
+  "text": "Whidbey Island Dance Theatre's Nutcracker runs at WICA December 10 to 20 with a Puget Sound second act; callouts to What's That Sound? tonight at WICA, Friday's Lantern Walk in Langley, the Wittlich Chapman Group Saturday at Ott and Hunter, and Pacific Northwest Ballet's Nutcracker Friday at McCaw Hall",
+  "source": {
+   "name": "Whidbey Island Center for the Arts",
+   "url": "https://purchase.wicaonline.org/EventAvailability?EventId=28203"
+  }
  },
  "almanac": "Sunset at 4:18 PM in Langley, eight hours and thirty-six minutes of daylight",
  "chapters": [

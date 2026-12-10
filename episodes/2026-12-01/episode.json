@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "date": "2026-12-01",
  "episode": 5,
  "title": "South Whidbey Sunrise — Tuesday, December 1, 2026",
@@ -12,20 +12,52 @@
   "durationSeconds": 393
  },
  "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coastal Flood Advisory for Island County from 8 AM to 2 PM today — minor flooding of 1.75 to 2.5 feet possible around the 11:01 AM high tide at Langley of 12.1 feet, a step down from Monday's warning\nWeather: Rain mainly before 5 PM today, high near 50, low around 40 tonight; Wednesday mostly cloudy, high near 48; Thursday rain, high near 48\nLocal: Island County commissioners take public comment today on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value\nU.S.: Chuck Schumer faces Chris Van Hollen in a vote for Senate Democratic leader\nU.S.: Justice Department and Alabama agree to a settlement over the state's troubled prison system\nWorld: Russian aerial attack on Kyiv and other areas of Ukraine kills 5 and wounds more than 20; Kim Jong Un arrives in Beijing for his first state visit to China; Paris court upholds Sarkozy's 5-year prison sentence\nTravel: Both Whidbey ferry routes on normal schedule with no WSF alert; Sounder N Line normal with no alerts; northbound I-5 express lanes at the Ship Canal Bridge reduced from 7 PM tonight and fully closed at 11 PM\nMoney and Markets: S&P 500 up 0.6% to 7,344.73 and Nasdaq up 1.4% to 24,479.21 in a tech-led Monday close; markets price a 25-basis-point Fed hike at the December 8–9 meeting as near certain, with Friday's jobs report ahead\nAlmanac: The moon reaches its last quarter today\n\n00:00:00 Top Story\n00:01:07 Weather\n00:01:41 News\n00:03:51 Travel\n00:04:41 Money and Markets\n00:05:55 Closing",
- "topStory": "Coastal Flood Advisory for Island County from 8 AM to 2 PM today — minor flooding of 1.75 to 2.5 feet possible around the 11:01 AM high tide at Langley of 12.1 feet, a step down from Monday's warning",
+ "topStory": {
+  "headline": "Coastal flood advisory steps down, 8 AM to 2 PM",
+  "summary": "Coastal Flood Advisory for Island County from 8 AM to 2 PM today — minor flooding of 1.75 to 2.5 feet possible around the 11:01 AM high tide at Langley of 12.1 feet, a step down from Monday's warning",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://www.weather.gov/"
+  }
+ },
  "weather": "Rain mainly before 5 PM today, high near 50, low around 40 tonight; Wednesday mostly cloudy, high near 48; Thursday rain, high near 48",
  "headlines": {
   "local": [
-   "Island County commissioners take public comment today on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value"
+   {
+    "headline": "Comment today on Camano open space tax ordinance",
+    "summary": "Island County commissioners take public comment today on Ordinance C-74-26, letting Camano landowners transfer forest and farm land into the open space tax program at 10% of market value",
+    "source": {
+     "name": "Just Abouts",
+     "url": "https://justabouts.com/camano-open-space-tax-program-hearing-december-1-2026/"
+    }
+   }
   ],
-  "us": "Justice Department and Alabama agree to a settlement over the state's troubled prison system",
-  "world": "Russian aerial attack on Kyiv and other areas of Ukraine kills 5 and wounds more than 20; Kim Jong Un arrives in Beijing for his first state visit to China; Paris court upholds Sarkozy's 5-year prison sentence"
+  "us": [
+   {
+    "headline": "Justice Department, Alabama settle over troubled prisons",
+    "summary": "Justice Department and Alabama agree to a settlement over the state's troubled prison system",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://apnews.com/"
+    }
+   }
+  ],
+  "world": [
+   "Russian aerial attack on Kyiv and other areas of Ukraine kills 5 and wounds more than 20",
+   "Kim Jong Un arrives in Beijing for his first state visit to China",
+   "Paris court upholds Sarkozy's 5-year prison sentence"
+  ]
  },
  "comingUp": null,
  "travel": "Both Whidbey ferry routes on normal schedule with no WSF alert; Sounder N Line normal with no alerts; northbound I-5 express lanes at the Ship Canal Bridge reduced from 7 PM tonight and fully closed at 11 PM",
  "feature": {
   "name": "Money and Markets",
-  "text": "S&P 500 up 0.6% to 7,344.73 and Nasdaq up 1.4% to 24,479.21 in a tech-led Monday close; markets price a 25-basis-point Fed hike at the December 8–9 meeting as near certain, with Friday's jobs report ahead"
+  "headline": "Stocks climb in tech-led Monday close",
+  "text": "S&P 500 up 0.6% to 7,344.73 and Nasdaq up 1.4% to 24,479.21 in a tech-led Monday close; markets price a 25-basis-point Fed hike at the December 8–9 meeting as near certain, with Friday's jobs report ahead",
+  "source": {
+   "name": "Associated Press",
+   "url": "https://theretest.com/brief/2026-11-30-close"
+  }
  },
  "almanac": "The moon reaches its last quarter today",
  "chapters": [

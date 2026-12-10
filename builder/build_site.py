@@ -74,20 +74,54 @@ def _section_summaries(value):
     return [value]
 
 
+def _story_dict(story):
+    """A manifest story normalized to {headline, summary, source}:
+    v3 dicts pass their fields through; a v2 bare string becomes a
+    summary-only story (no headline, no source credit)."""
+    if isinstance(story, dict):
+        return {"headline": story.get("headline"),
+                "summary": story.get("summary", ""),
+                "source": story.get("source")}
+    return {"headline": None, "summary": story, "source": None}
+
+
+def _section_stories(value):
+    """A headlines section as its list of normalized story dicts:
+    v3 stores a list of stories; v2 stored a list of strings (local)
+    or one joined string (us) — a joined string is one story here,
+    exactly as the summary normalization has always treated it."""
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [_story_dict(s) for s in value]
+    return [_story_dict(value)]
+
+
+def _world_items(value):
+    """The world section as its individual items: v3 stores a list
+    of plain summary strings; v2 stored one "; "-joined string,
+    which splits back into its items."""
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(s) for s in value]
+    return [part.strip() for part in str(value).split("; ")
+            if part.strip()]
+
+
 def load_episodes():
     """Every episode's manifest, newest first, in the shape the page
     renderers consume: chapters as {name, start (seconds), paragraphs}.
 
-    Schema v3 manifests carry {headline, summary, source} stories; they are
-    normalized here to the summary strings the renderers have always
-    consumed (the U.S. / world sections re-join with "; ", exactly the
-    v2 string), so v3 renders byte-identically to v2 until the page
-    hierarchy redesign consumes the headlines themselves. Each story's
-    source credit is carried through untouched alongside its summary
-    ("top_story_source", and per-story lists in "headline_sources")
-    for that redesign; the feature dict passes through whole, source
-    included. Nothing renders the sources yet. v2 manifests pass
-    through unchanged."""
+    Schema v3 manifests carry {headline, summary, source} stories.
+    The summary normalization below still runs (the U.S. / world
+    sections re-join with "; ", exactly the v2 string), and alongside
+    it the structured stories themselves are carried through —
+    "top_story_full", "local_stories", "us_stories", "world_stories",
+    and the feature dict whole — for the page hierarchy rendering
+    (slug / headline / summary / source credit) that the archive and
+    episode pages now share. v2 manifests pass through unchanged;
+    their bare-string stories normalize to summary-only stories."""
     episodes = []
     for name in sorted(os.listdir(EP_ROOT)):
         path = os.path.join(EP_ROOT, name, "episode.json")
@@ -127,6 +161,11 @@ def load_episodes():
                 "us": [_story_source(s)
                        for s in headlines.get("us") or []],
             },
+            "top_story_full": (_story_dict(top_story)
+                               if top_story else None),
+            "local_stories": _section_stories(headlines.get("local")),
+            "us_stories": _section_stories(headlines.get("us")),
+            "world_stories": _world_items(headlines.get("world")),
         })
     episodes.sort(key=lambda e: e["date"], reverse=True)  # newest first
     return episodes
@@ -500,6 +539,86 @@ html {
    the home page's edition list renders exactly as before. */
 .archive-list > li { padding-block: 1.25rem 1.5rem; }
 .archive-list .archive-more { display: inline-block; margin-block-start: 1rem; }
+
+/* Episode hierarchy (Dec 9, 2026): the slug / headline / summary /
+   source-credit story blocks shared by the archive entries and the
+   episode pages' summary sections. Every rule is scoped to the new
+   component classes, which the home page never carries, so nothing
+   here reaches it. The slug is body size — a label, not a heading —
+   set in caps by text-transform; the headline takes the serif at
+   h4 size; stories breathe at the archive's established rhythm. */
+.story-sections { margin-block-start: 1rem; }
+.episode-head .story-sections { max-inline-size: 68ch; margin-block-end: 0.85rem; }
+.story + .story, .news-block + .story { margin-block-start: 1.15rem; }
+.story-slug { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.story-headline {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin-block: 0.2rem 0.35rem;
+}
+.world-list { margin: 0; padding-inline-start: 1.25rem; }
+.world-list li + li { margin-block-start: 0.3rem; }
+
+/* Episode list design (Dec 9, 2026): the compact headline entries
+   shared by the archive page and the home page's Recent episodes.
+   The date is the entry's heading (an h2) but takes the smaller
+   size, in the sans; the Top Story headline is a styled paragraph
+   — no heading element — at the larger size in the bold serif, so
+   the headline leads visually while the semantics stay with the
+   date. The remaining news headlines run inline, Local then U.S.,
+   separated by " • ", in a muted tone. The feature's name is set
+   in true small caps — lowercased by text-transform, then
+   small-caps — on its own line, its headline bold below it. The
+   list's own rules (the edition-list borders) separate entries.
+   The whole entry is a clickable card: the date's anchor — the
+   entry's only link — is stretched over the entry, nothing in
+   the entry is underlined at rest, the Top Story headline
+   underlines on hover, keyboard focus outlines the whole
+   entry, and the closing line sits in the muted tone. */
+.list-entry { padding-block: 1rem 1.25rem; position: relative; }
+.list-entry a { text-decoration: none; }
+.list-date a::after { content: ""; position: absolute; inset: 0; }
+.list-entry:hover .list-top { text-decoration: underline; text-underline-offset: 0.21em; }
+.list-date a:focus-visible { outline: none; }
+.list-entry:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
+.list-date {
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.list-top {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-block-start: 0.35rem;
+}
+.list-news {
+  font-family: var(--serif);
+  color: color-mix(in srgb, var(--navy) 72%, var(--paper));
+  margin-block-start: 0.3rem;
+}
+.list-feature-name {
+  font-family: var(--sans);
+  font-size: 1.06rem;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  margin-block-start: 0.55rem;
+}
+.list-feature-headline {
+  font-family: var(--serif);
+  font-weight: 700;
+  margin-block-start: 0.15rem;
+}
+.list-more {
+  display: inline-block;
+  margin-block-start: 0.6rem;
+  color: color-mix(in srgb, var(--navy) 72%, var(--paper));
+}
+.all-episodes { margin-block-start: 1rem; }
 """
 
 
@@ -578,63 +697,215 @@ def audio_element(ep):
             f'</audio>')
 
 
-def edition_item(ep, strip_show_prefix=False):
-    title = ep["title"]
-    if strip_show_prefix and title.startswith("South Whidbey Sunrise — "):
-        title = title[len("South Whidbey Sunrise — "):]
-    chapters = "".join(
-        f'\n                  <li><time datetime="{iso_dur(c["start"])}">'
-        f'{mmss(c["start"])}</time> {esc_text(c["name"])}</li>'
-        for c in ep["chapters"])
-    return f"""          <li>
-            <details>
-              <summary>
-                <strong>{esc_text(title)}</strong>
-                <span class="meta"><time datetime="{ep["date"]}">{long_date(ep["date"])}</time><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>
-              </summary>
-              <div>
-                <p>{esc_text(description_first_content_line(ep["description"]))}</p>
-                <ol class="compact-chapters" aria-label="Chapters">{chapters}
-                </ol>
-                <a href="/episodes/{ep["date"]}/">Episode &amp; transcript</a>
-              </div>
-            </details>
-          </li>"""
+# ------------------------------------------------------ story hierarchy
+# The hierarchy presentation (Pavel, Dec 9, 2026), shared by the
+# episode pages' summary sections and the home page's lead edition: a News
+# block in which the Top Story and each Local and U.S. story renders
+# as a body-size slug (TOP STORY / LOCAL NEWS / U.S. NEWS — the slug
+# repeats per story), its newspaper headline as a heading, its
+# summary, and its source credit as a parenthetical linked name
+# right after the summary. World News is the exception: one heading,
+# then the world items as a bullet list — no per-story headings, no
+# credits. The day's feature follows the News block in the same form,
+# captioned by its name.
+
+def _credit_html(source):
+    """A story's source credit: the parenthetical linked publication
+    name, e.g. (<a href="…">South Whidbey Record</a>)."""
+    if not source:
+        return ""
+    return (f' (<a href="{esc(source["url"])}">'
+            f'{esc_text(source["name"])}</a>)')
 
 
-def archive_item(ep):
-    """One archive entry (Dec 8, 2026 spec; formatting pass Dec 9):
-    static, never collapsible. The heading is the date alone, linked
-    to the episode page; the meta line is the duration only. The body
-    is the manifest's Top Story line, the day's feature line, and the
-    local / U.S. / world headlines — no chapter list, no other
-    segments. Each line's label is bold, colon included, and the
-    closing link reads "Full summary & transcript" — archive wording;
-    the home page and episode pages keep "Summary & transcript"."""
-    lines = []
-    if ep["top_story"]:
-        lines.append(("Top Story", ep["top_story"]))
+def _story_html(slug_label, story, indent):
+    """One story: slug, headline heading, summary with its credit.
+    A summary-only story (a v2 string, or a description line the
+    manifest never captured) renders as slug + summary alone."""
+    lines = [f'{indent}<div class="story">',
+             f'{indent}  <p class="story-slug">{esc_text(slug_label)}</p>']
+    if story.get("headline"):
+        lines.append(
+            f'{indent}  <h4 class="story-headline">'
+            f'{esc_text(story["headline"])}</h4>')
+    lines.append(
+        f'{indent}  <p>{esc_text(story["summary"])}'
+        f'{_credit_html(story.get("source"))}</p>')
+    lines.append(f'{indent}</div>')
+    return "\n".join(lines)
+
+
+def _world_html(items, indent):
+    lis = "".join(f'\n{indent}    <li>{esc_text(text)}</li>'
+                  for text in items)
+    return (f'{indent}<div class="story story-world">\n'
+            f'{indent}  <h4 class="story-headline">World News</h4>\n'
+            f'{indent}  <ul class="world-list">{lis}\n'
+            f'{indent}  </ul>\n'
+            f'{indent}</div>')
+
+
+def story_sections_html(top_story, local, us, world, feature, indent):
+    """The full hierarchy block for one episode: the News block
+    (Top Story, Local stories, U.S. stories, World News) followed by
+    the feature. Empty sections are omitted; returns "" when the
+    episode carries nothing at all."""
+    stories = []
+    if top_story:
+        stories.append(_story_html("Top Story", top_story, indent + "  "))
+    for story in local:
+        stories.append(_story_html("Local News", story, indent + "  "))
+    for story in us:
+        stories.append(_story_html("U.S. News", story, indent + "  "))
+    if world:
+        stories.append(_world_html(world, indent + "  "))
+    parts = []
+    if stories:
+        parts.append(f'{indent}<div class="news-block">\n'
+                     + "\n".join(stories)
+                     + f'\n{indent}</div>')
+    if feature and feature.get("name") and feature.get("text"):
+        feat = {"headline": feature.get("headline"),
+                "summary": feature["text"],
+                "source": feature.get("source")}
+        parts.append(_story_html(feature["name"], feat, indent))
+    return "\n".join(parts)
+
+
+def _merge_section(desc_texts, stories):
+    """Interleave a section's description lines with its manifest
+    stories, matching on summary text: a matched line takes the
+    manifest story (headline, source credit); an unmatched line —
+    a story the v2-era manifest harvest never captured — becomes a
+    summary-only story in its spoken place, so the episode page
+    loses nothing it used to show. Manifest stories the description
+    never mentions are appended in manifest order (defensive; the
+    current catalog has none)."""
+    pool = list(stories)
+    merged = []
+    for text in desc_texts:
+        hit = next((s for s in pool if s["summary"] == text), None)
+        if hit is not None:
+            pool.remove(hit)
+            merged.append(hit)
+        else:
+            merged.append({"headline": None, "summary": text,
+                           "source": None})
+    merged.extend(pool)
+    return merged
+
+
+def _desc_story_lines(ep):
+    """The episode description's story lines, grouped by section in
+    description order: (top, local, us, world, feature) — texts with
+    their labels stripped. The earliest episodes label the top story
+    "Open:" rather than "Top Story:"."""
     feature = ep["feature"] or {}
-    if feature.get("name") and feature.get("text"):
-        lines.append((feature["name"], feature["text"]))
-    headlines = ep["headlines"] or {}
-    for item in headlines.get("local") or []:
-        lines.append(("Local", item))
-    if headlines.get("us"):
-        lines.append(("U.S.", headlines["us"]))
-    if headlines.get("world"):
-        lines.append(("World", headlines["world"]))
-    if not lines:
-        warn(f"archive item: no summary lines for {ep['date']}")
-    paras = "".join(
-        f"\n            <p><strong>{esc_text(label)}:</strong> "
-        f"{esc_text(text)}</p>"
-        for label, text in lines)
-    return f"""          <li>
-            <strong><a href="/episodes/{ep["date"]}/">{long_date(ep["date"])}</a></strong>
-            <span class="meta"><time datetime="{iso_dur(ep["duration"])}">{runtime_text(ep["duration"])}</time></span>{paras}
-            <a class="archive-more" href="/episodes/{ep["date"]}/">Full summary &amp; transcript</a>
-          </li>"""
+    fname = feature.get("name")
+    top, local, us, world, feat = [], [], [], None, None
+    for p in description_paragraphs(ep["description"]):
+        if p.startswith("Top Story:"):
+            top.append(p[len("Top Story:"):].strip())
+        elif p.startswith("Open:"):
+            top.append(p[len("Open:"):].strip())
+        elif p.startswith("Local:"):
+            local.append(p[len("Local:"):].strip())
+        elif p.startswith("U.S.:"):
+            us.append(p[len("U.S.:"):].strip())
+        elif p.startswith("World:"):
+            world = p[len("World:"):].strip()
+        elif fname and p.startswith(fname + ":"):
+            feat = p[len(fname) + 1:].strip()
+    return top, local, us, world, feat
+
+
+def _is_story_line(ep, p):
+    """True when a description paragraph is one of the story lines
+    the hierarchy block replaces (see _desc_story_lines)."""
+    feature = ep["feature"] or {}
+    prefixes = ["Top Story:", "Open:", "Local:", "U.S.:", "World:"]
+    if feature.get("name"):
+        prefixes.append(feature["name"] + ":")
+    return any(p.startswith(pre) for pre in prefixes)
+
+
+# Description segments omitted from the episode page's summary
+# (Pavel, Dec 9, 2026): Weather, Travel and Coming up on Whidbey
+# do not appear there. They remain in the feed description and in
+# the episode's chapter sections, which render in full.
+EPISODE_PAGE_OMITTED_PREFIXES = ("Weather:", "Travel:",
+                                 "Coming up on Whidbey:")
+
+
+def episode_sections_html(ep, indent):
+    """The hierarchy block for an episode page: the manifest's
+    stories enriched, in spoken order, by any story lines the
+    description carries that the manifest never captured."""
+    top_t, local_t, us_t, world_t, _feat_t = _desc_story_lines(ep)
+    top = _merge_section(
+        top_t, [ep["top_story_full"]] if ep["top_story_full"] else [])
+    world = ep["world_stories"]
+    if not world and world_t:
+        world = [part.strip() for part in world_t.split("; ")
+                 if part.strip()]
+    return story_sections_html(
+        top[0] if top else None,
+        _merge_section(local_t, ep["local_stories"]),
+        _merge_section(us_t, ep["us_stories"]),
+        world, ep["feature"], indent)
+
+
+def list_entry(ep):
+    """One episode in the compact list design (Pavel, Dec 9, 2026),
+    shared by the archive page (every episode) and the home page's
+    Recent episodes (the latest four past episodes): static, never
+    collapsible, no duration — durations live on the home page's
+    lead edition and the episode pages. The date is the entry's
+    heading — an h2, linked to the episode page — set in the sans
+    at the smaller size; the Top Story headline follows as a styled
+    paragraph (no heading element) in the bold serif at the larger
+    size. The two sizes are deliberately swapped: the headline
+    leads visually while the semantics stay with the date. The
+    remaining news headlines — Local, then U.S., in spoken order —
+    run inline, separated by " • ", in a muted tone; World carries
+    no headlines and does not appear. The day's feature is
+    captioned by its name in true small caps on its own line, its
+    headline bold below it. A muted "Full summary, audio &
+    transcript" line closes the entry, and the list's rules
+    separate the entries. The whole entry is one click target:
+    the date's anchor is the entry's only link, stretched over
+    the entry by CSS, and the Top Story headline underlines on
+    hover — no underlines at rest anywhere in the entry. The
+    full hierarchy presentation lives on the episode pages and
+    the home page's lead edition."""
+    parts = [
+        '          <li class="list-entry">',
+        f'            <h2 class="list-date"><a href="/episodes/{ep["date"]}/">'
+        f'{long_date(ep["date"])}</a></h2>',
+    ]
+    top = ep["top_story_full"]
+    if top and top.get("headline"):
+        parts.append(
+            f'            <p class="list-top">'
+            f'{esc_text(top["headline"])}</p>')
+    news = [s["headline"] for s in ep["local_stories"] + ep["us_stories"]
+            if s.get("headline")]
+    if news:
+        joined = " • ".join(esc_text(h) for h in news)
+        parts.append(f'            <p class="list-news">{joined}</p>')
+    feature = ep["feature"] or {}
+    if feature.get("name") and feature.get("headline"):
+        parts.append(
+            f'            <p class="list-feature-name">'
+            f'{esc_text(feature["name"])}</p>')
+        parts.append(
+            f'            <p class="list-feature-headline">'
+            f'{esc_text(feature["headline"])}</p>')
+    parts.append(
+        f'            <span class="list-more">'
+        f'Full summary, audio &amp; transcript</span>')
+    parts.append('          </li>')
+    return "\n".join(parts)
 
 
 def follow_block():
@@ -653,6 +924,28 @@ def follow_block():
 
 def render_home(episodes):
     latest = episodes[0]
+    # The lead edition's news takes the hierarchy treatment
+    # (Pavel, Dec 9, 2026): the flat first-line summary paragraph
+    # is replaced by the shared hierarchy block rendered from the
+    # manifest — News block and feature — above the Weather &
+    # travel section, which keeps its own presentation below,
+    # untouched. An episode with no stories at all falls back to
+    # the flat summary line. The Recent episodes list below takes
+    # the compact list design (list_entry), capped at the four most
+    # recent past episodes and closed by an "All episodes" link.
+    lead_block = story_sections_html(
+        latest["top_story_full"], latest["local_stories"],
+        latest["us_stories"], latest["world_stories"],
+        latest["feature"], "      ")
+    if lead_block:
+        lead_summary = lead_block
+    else:
+        warn(f"home lead: no stories for {latest['date']}; "
+             f"falling back to the flat summary line")
+        lead_summary = (
+            f'      <p class="summary">'
+            f'{esc_text(description_first_content_line(latest["description"]))}'
+            f'</p>')
     weather = description_segment_line(latest["description"], "Weather:")
     travel = description_segment_line(latest["description"], "Travel:")
     cond = ""
@@ -671,8 +964,7 @@ def render_home(episodes):
     if weather is None or travel is None:
         warn(f"home conditions panel: missing Weather/Travel line in "
              f"{latest['date']} description")
-    recent = "\n".join(edition_item(ep, strip_show_prefix=True)
-                       for ep in episodes[1:])
+    recent = "\n".join(list_entry(ep) for ep in episodes[1:5])
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
   <main id="main" class="wrap" tabindex="-1">
@@ -680,7 +972,7 @@ def render_home(episodes):
       <p class="kicker">Latest edition &middot; Episode {latest["episode"]}</p>
       {meta_line(latest)}
       <h1 id="latest-title">{esc_text(latest["title"])}</h1>
-      <p class="summary">{esc_text(description_first_content_line(latest["description"]))}</p>
+{lead_summary}
 {audio_element(latest)}
 {listen_actions(latest, include_episode_link=True)}
     </article>
@@ -698,6 +990,7 @@ def render_home(episodes):
         <ol class="edition-list" role="list">
 {recent}
         </ol>
+        <p class="all-episodes"><a href="/episodes/">All episodes</a></p>
       </section>
 
       <section id="about" class="about" aria-labelledby="about-title">
@@ -715,7 +1008,7 @@ def render_home(episodes):
 
 
 def render_archive(episodes):
-    items = "\n".join(archive_item(ep) for ep in episodes)
+    items = "\n".join(list_entry(ep) for ep in episodes)
     return f"""{head("Episodes | South Whidbey Sunrise", "Every episode of South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("episodes")}
   <main id="main" class="wrap" tabindex="-1">
@@ -735,9 +1028,30 @@ def render_archive(episodes):
 
 
 def render_episode_page(ep, newer, older):
-    desc_paras = "\n        ".join(
-        f'<p class="ep-desc">{esc_text(p)}</p>'
-        for p in description_paragraphs(ep["description"]))
+    # The header's summary section takes the hierarchy form: the
+    # description's story lines are replaced, at the first story
+    # line's position, by the shared hierarchy block; the Weather,
+    # Travel and Coming up on Whidbey paragraphs are omitted (see
+    # EPISODE_PAGE_OMITTED_PREFIXES); every other description
+    # paragraph (credits, Almanac) renders exactly as before.
+    block = episode_sections_html(ep, "          ")
+    header_parts = []
+    inserted = False
+    for p in description_paragraphs(ep["description"]):
+        if p.startswith(EPISODE_PAGE_OMITTED_PREFIXES):
+            continue
+        if _is_story_line(ep, p):
+            if not inserted and block:
+                header_parts.append(
+                    f'<div class="story-sections">\n{block}\n'
+                    f'        </div>')
+                inserted = True
+            continue
+        header_parts.append(f'<p class="ep-desc">{esc_text(p)}</p>')
+    if not inserted and block:
+        header_parts.append(
+            f'<div class="story-sections">\n{block}\n        </div>')
+    desc_paras = "\n        ".join(header_parts)
     rail = ""
     sections = ""
     for c in ep["chapters"]:

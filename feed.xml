@@ -39,6 +39,20 @@ South Whidbey Sunrise is created and produced using Muse AI. Format, music, and 
     <itunes:explicit>false</itunes:explicit>
     <itunes:new-feed-url>https://southwhidbeysunrise.com/feed.xml</itunes:new-feed-url>
     <item>
+      <title>South Whidbey Sunrise — Friday, December 11, 2026</title>
+      <itunes:title>South Whidbey Sunrise — Friday, December 11, 2026</itunes:title>
+      <itunes:author>Pavel Soukenik</itunes:author>
+      <description><![CDATA[<p>A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.</p><p><br></p><p>Top Story: Senate expected to vote today on the House spending bill funding the federal government through March 19, hours before the midnight shutdown deadline</p><p>Weather: 50% chance of rain mainly before 2 PM today, high near 44, low around 35 tonight; Saturday mostly cloudy, high near 43; Sunday rain, high near 48</p><p>Local: Whidbey power outages fell sharply late Thursday, Coupeville down from 911 affected accounts in the evening to 21 by 11:44 PM</p><p>Local: Legislative staff put Washington's maintenance shortfall at $1.53 billion against Governor Ferguson's roughly $4 billion, with his budget due next week</p><p>Local: Oak Harbor man accused of kidnapping his pregnant girlfriend arrested after a Thursday pursuit into Snohomish County</p><p>U.S.: House votes 213–208 to end the unauthorized Iran war, its fourth war powers measure since February</p><p>World: Gadi Eisenkot becomes Israel's prime minister after his government is approved 58–50</p><p>World: Russian strikes kill six in Ukraine and hit a Kyiv bridge, officials say</p><p>World: China says Xi Jinping will attend the G20 summit in Miami December 13–16</p><p>Travel: No ferry or Sounder N Line disruptions posted just before 6 AM, Salish passenger elevator out; I-5 express lanes close 11 PM tonight to 10 AM Sunday and SR 520 closes overnight</p><p>The Whidbey Weekend: Cowboy Christmas Market in Langley and Dancing Fish artisan market in Freeland Saturday, Greenbank Farm market all weekend, candlelight gathering in Clinton Sunday</p><p>Almanac: Thin waxing crescent moon, about 5% lit, setting about 6:29 PM</p>]]></description>
+      <enclosure url="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-11.mp3" length="5359525" type="audio/mpeg" />
+      <guid isPermaLink="false">4c7339fe-51b6-441a-ba24-5f9bf99d0c74</guid>
+      <pubDate>Fri, 11 Dec 2026 14:06:50 +0000</pubDate>
+      <itunes:duration>634</itunes:duration>
+      <itunes:episode>13</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:transcript url="https://southwhidbeysunrise.com/episodes/2026-12-11/transcript.vtt" type="text/vtt" />
+    </item>
+    <item>
       <title>South Whidbey Sunrise — Thursday, December 10, 2026</title>
       <itunes:title>South Whidbey Sunrise — Thursday, December 10, 2026</itunes:title>
       <itunes:author>Pavel Soukenik</itunes:author>

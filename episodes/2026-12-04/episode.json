@@ -1,5 +1,5 @@
 {
- "schema": 3,
+ "schema": 4,
  "date": "2026-12-04",
  "episode": 8,
  "title": "South Whidbey Sunrise — Friday, December 4, 2026",
@@ -11,7 +11,6 @@
   "length": 3724126,
   "durationSeconds": 430
  },
- "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Washington judge blocks enforcement of voter-approved Initiative 638 ban on transgender girls in girls school sports, the day the law was due to take effect\nWeather: No rain today, mostly cloudy, high near 50, low around 42 tonight; Saturday mostly cloudy, high near 49; Sunday rain chance from late morning, high near 48\nLocal: Tacoma, Yakima and Lake Washington school districts sue Washington over education funding, arguing the state is failing its constitutional duty\nLocal: Island County commissioners hold a public hearing on the 2027 county budget Monday, December 7 at 10 AM in Coupeville\nLocal: Governor Ferguson freezes hiring, salary increases and new contracts at state agencies, citing a 4 billion dollar shortfall\nU.S.: President Trump signs 63 pardons and commutations, including for drug charges and Clean Air Act violations\nWorld: At least 62 killed in Indonesia's Papua riots; foreign peacekeepers to deploy to Gaza within 60 days; Israel coalition talks hinge ahead of a Sunday deadline\nTravel: Coupeville Port Townsend 5:15 PM and 6:00 PM sailings cancelled tonight for tides; Mukilteo Clinton and Sounder N Line normal; I-5 express lanes close 11 PM tonight until Monday 5 AM\nThe Whidbey Weekend: Clinton Holiday Market Saturday 10 AM to 4 PM and Sunday 10 AM to 2 PM; Langley Celebration of Light Saturday 4 to 6 PM; Freeland Parade of Lights Sunday, festivities from 2 PM, parade at 4 PM\nAlmanac: Waning crescent moon, less than a fifth lit, heading to a new moon on Tuesday, December 8\n\n00:00:00 Top Story\n00:01:03 Weather\n00:01:49 News\n00:04:44 Travel\n00:05:43 The Whidbey Weekend\n00:06:34 Closing",
  "topStory": {
   "headline": "Judge blocks Initiative 638 ban on transgender girls' sports",
   "summary": "Washington judge blocks enforcement of voter-approved Initiative 638 ban on transgender girls in girls school sports, the day the law was due to take effect",

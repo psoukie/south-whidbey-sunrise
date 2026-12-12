@@ -21,6 +21,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from episode_description import render_description  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
@@ -51,8 +54,8 @@ def html_description(text):
     Each line becomes its own <p> paragraph and each blank line becomes
     <p><br></p>, wrapped in CDATA by the caller. This is the exact format
     RedCircle emitted for this show, and the one Apple Podcasts renders
-    with paragraph breaks. The manifests keep storing plain text; only
-    the feed rendering changes.
+    with paragraph breaks. The plain text is rendered
+    deterministically from the structured manifest before this step.
     """
     parts = []
     for line in text.split("\n"):
@@ -133,11 +136,13 @@ def load_data():
         if not path.is_file():
             continue
         doc = json.loads(path.read_text())
+        if doc.get("schema") != 4:
+            raise SystemExit(f"{path}: schema {doc.get('schema')!r}, expected 4")
         episodes.append({
             "date": doc["date"],
             "episode": doc["episode"],
             "title": doc["title"],
-            "description": doc["description"],
+            "description": render_description(doc, config["episode_credits"]),
             "file": doc["audio"]["file"],
             "length": doc["audio"]["length"],
             "duration": doc["audio"]["durationSeconds"],

@@ -1,5 +1,5 @@
 {
- "schema": 3,
+ "schema": 4,
  "date": "2026-12-02",
  "episode": 6,
  "title": "South Whidbey Sunrise — Wednesday, December 2, 2026",
@@ -11,7 +11,6 @@
   "length": 3609501,
   "durationSeconds": 416
  },
- "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Warren Buffett, Berkshire Hathaway's longtime leader, dies at 96; little change expected at the company right away\nWeather: Increasing clouds, high near 48, rain arriving mainly after 4 AM tonight, low 41; Thursday rain, high 48; Friday mostly cloudy, high 49\nLocal: Island County commissioners consider a $228,741 facility assessment contract and a $267,000 request for Grace Landing Cottages in Langley, and hear a curbside recycling update\nLocal: More than 70 Whidbey students walked out last week pressing the county to declare a climate emergency\nU.S.: Powerful storm brings extreme rain, mudslides and water rescues to Southern California around Los Angeles\nWorld: Russian attacks damage Ukrainian ports and transport, 6 killed in Kharkiv; Xi and Kim agree to deepen China North Korea cooperation; Israel's Eisenkot nears forming a government\nComing up on Whidbey: What's That Sound? holiday variety show at WICA Thursday 7 PM; Bayview Holiday Market Saturday 10 AM–3 PM; Langley Celebration of Light Saturday 4–6 PM; Clinton Holiday Market Saturday and Sunday\nTravel: Both Whidbey ferry routes on normal schedule; Sounder N Line normal; northbound I-405 in Renton closes fully overnight tonight, 11:59 PM–4 AM\nScience and Technology: Seattle startup Talus Bio raises $14 million for AI targeting disordered, hard to drug proteins\nAlmanac: High tide at Langley of 12.0 feet at 11:45 AM today\n\n00:00:00 Top Story\n00:01:01 Weather\n00:01:38 News\n00:03:56 Coming up on Whidbey\n00:04:34 Travel\n00:05:26 Science and Technology\n00:06:24 Closing",
  "topStory": {
   "headline": "Buffett of Berkshire Hathaway dies at 96",
   "summary": "Warren Buffett, Berkshire Hathaway's longtime leader, dies at 96; little change expected at the company right away",

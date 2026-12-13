@@ -517,7 +517,6 @@ html {
 .home {
   --home-ink: #344963;
   --home-rule: #bdcad6;
-  --home-green: #e7ede3;
   --home-green-rule: #a3b59d;
   line-height: 1.5;
 }
@@ -573,9 +572,15 @@ html {
   text-decoration: none;
 }
 .home-platforms a:hover { background: #d1e5f6; color: #174e7a; }
+/* A newspaper department, not a callout: thick-thin double rule,
+   then slug, headline, and text. */
 .home-feature {
-  margin-top: 34px; padding: 15px 17px 17px;
-  border-left: 4px solid var(--home-green-rule); background: var(--home-green);
+  position: relative; margin-top: 34px; padding-top: 13px;
+  border-top: 3px solid var(--navy);
+}
+.home-feature::before {
+  content: ""; position: absolute; top: 2px; left: 0; right: 0;
+  border-top: 1px solid var(--navy);
 }
 .home-feature .home-label { margin-bottom: 5px; }
 .home-feature h2 { font-size: 27px; margin-bottom: 5px; }

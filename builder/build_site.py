@@ -7,7 +7,6 @@ from:
   episodes/<date>/episode.json   the per-episode manifest — the show's
                                  content store (identity, structured
                                  stories and segments, chapters)
-  builder/site-config.json       show-level constants
 
 This is the website's own code and lives in the repo (Stage B of the
 publish-automation build, Dec 2026): the publish Action runs it over the
@@ -36,19 +35,23 @@ APPLE = "https://podcasts.apple.com/us/podcast/south-whidbey-sunrise/id683939089
 SPOTIFY = "https://open.spotify.com/show/2NDxscDAvsZ0L2NNaIwzkB"
 AMAZON = "https://music.amazon.com/podcasts/58d64354-d76d-48ee-adb2-8b4102a3e04a/south-whidbey-sunrise"
 RSS = "https://southwhidbeysunrise.com/feed.xml"
+# Website-only credits, shared by the homepage About and the quiet
+# line at the end of each episode edition so they cannot drift.  The
+# RSS/MP3 episode credits in site-config.json are a separate surface.
+WEBSITE_CREDITS = (
+    "The website content and newscast audio are created and produced by "
+    "Parker, a Muse AI, from credited public sources; the voices are "
+    "synthetic. Program format, website design direction, music, and "
+    "episode reviews by Pavel Soukenik."
+)
 ABOUT_PARAGRAPHS = (
     "South Whidbey Sunrise is a weekday morning newscast with the day's "
     "essential briefing in under ten minutes, focused on the south end of "
     "Whidbey Island, Washington.",
-    "The website content and newscast audio are created and produced by "
-    "Parker, a Muse AI, from credited public sources; the voices are "
-    "synthetic. Program format, website design direction, music, and "
-    "episode reviews by Pavel Soukenik.",
+    WEBSITE_CREDITS,
 )
 
 WARNINGS = []
-with open(os.path.join(HERE, "site-config.json"), encoding="utf-8") as _fh:
-    EPISODE_CREDITS = json.load(_fh)["episode_credits"]
 
 
 def warn(msg):
@@ -900,7 +903,7 @@ def render_episode_page(ep, newer, older):
     # Coming up and the Almanac reinstated, every summary, and the
     # standing credits quietly at the end of the edition summary.
     credits = (f'\n        <p class="edition-credits">'
-               f'{esc_text(EPISODE_CREDITS)}</p>')
+               f'{esc_text(WEBSITE_CREDITS)}</p>')
     edition = render_edition(
         ep, transcript_href="#transcript-title", tail_html=credits)
     rail = ""

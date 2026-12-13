@@ -46,7 +46,7 @@
  "$id": "https://southwhidbeysunrise.com/schema/episode-v4.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builders (builder/ in the GitHub repo). v4 stores episode content once, in structured fields: it removes v3's stored flat description. builder/episode_description.py renders the RSS and ID3 Comment description deterministically from the structured stories, segment fields, chapters, and the show-level episode_credits in builder/site-config.json. Stories remain {headline, summary, source}; World remains plain summary strings; the feature remains {name, headline, text, source}. Headlines and sources are web-only and never enter the rendered description. See episode-schema-v4.md for the full spec and the two-copy sync rule.",
+ "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builder (builder/build_site.py in the GitHub repo). v4 stores episode content once, in structured fields: it removes v3's stored flat description. Publication freezes an episode: the VM-only tools/episode_description.py renders the description once at production time for the MP3 ID3 Comment and that episode's newly rendered RSS item; GitHub inserts that item into the existing feed without re-rendering published episodes. Chapters are required and non-empty. Stories remain {headline, summary, source}; World remains plain summary strings; the feature remains {name, headline, text, source}. Headlines and sources are web-only and never enter the rendered description. See episode-schema-v4.md for the full spec and the schema/config copy rule.",
  "properties": {
   "almanac": {
    "type": [
@@ -90,6 +90,7 @@
       "items": {
        "type": "string"
       },
+      "minItems": 1,
       "type": "array"
      },
      "start": {
@@ -113,6 +114,7 @@
     ],
     "type": "object"
    },
+   "minItems": 1,
    "type": "array"
   },
   "comingUp": {

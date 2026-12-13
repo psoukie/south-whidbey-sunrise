@@ -7,7 +7,7 @@ from:
   episodes/<date>/episode.json   the per-episode manifest — the show's
                                  content store (identity, structured
                                  stories and segments, chapters)
-  builder/site-config.json       channel-level constants
+  builder/site-config.json       show-level constants
 
 This is the website's own code and lives in the repo (Stage B of the
 publish-automation build, Dec 2026): the publish Action runs it over the
@@ -27,8 +27,6 @@ from datetime import date as date_cls
 from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from episode_description import first_content_line  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = ROOT
@@ -76,7 +74,7 @@ def load_episodes():
             "date": doc["date"],
             "episode": doc["episode"],
             "title": doc["title"],
-            "meta_summary": first_content_line(doc),
+            "meta_summary": f"Top Story: {doc['topStory']['summary']}",
             "duration": doc["audio"]["durationSeconds"],
             "file": doc["audio"]["file"],
             "audio_url": doc["audio"]["url"],

@@ -261,13 +261,6 @@ time { font-variant-numeric: tabular-nums; }
 .conditions dd { margin: 0.1rem 0 0; }
 
 .home-sections { display: grid; gap: 2rem; padding-block: 2.5rem 3.5rem; }
-.edition-list { padding: 0; margin: 0.85rem 0 0; list-style: none; border-block-end: 1px solid var(--rule); }
-.edition-list > li { border-block-start: 1px solid var(--rule); }
-.edition-list summary { padding-block: 0.7rem; cursor: pointer; }
-.edition-list summary::marker { font-size: 0.75em; }
-.edition-list strong { font-family: var(--serif); font-size: 1.2rem; }
-.edition-list .meta { margin-block: 0.25rem 0; }
-.edition-list details > div { padding: 0 0 0.9rem 1rem; }
 .compact-chapters { padding-inline-start: 1.3rem; }
 .about p { margin-block-start: 0.7rem; }
 .follow { margin-block-start: 1.5rem; }
@@ -305,7 +298,6 @@ APPEND_CSS = """
    archive spacing, previous/next navigation. */
 audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
 .ep-desc { max-inline-size: 68ch; }
-.archive-list { margin-block-end: 3.5rem; }
 .episode-nav {
   display: flex;
   flex-wrap: wrap;
@@ -423,17 +415,9 @@ html {
 /* Anchors land below the pinned mini bar, not under it. */
 [id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }
 
-/* Archive formatting pass (Dec 9, 2026): breathing room inside and
-   between archive entries — padding above and below each entry, and
-   a clear gap before the closing "Full summary & transcript" link.
-   Scoped to .archive-list, which only the archive page carries, so
-   the home page's edition list renders exactly as before. */
-.archive-list > li { padding-block: 1.25rem 1.5rem; }
-.archive-list .archive-more { display: inline-block; margin-block-start: 1rem; }
-
 /* Episode hierarchy (Dec 9, 2026): the slug / headline / summary /
-   source-credit story blocks shared by the archive entries and the
-   episode pages' summary sections. Every rule is scoped to the new
+   source-credit story blocks on the episode pages' summary
+   sections. Every rule is scoped to the new
    component classes, which the home page never carries, so nothing
    here reaches it. The slug is body size — a label, not a heading —
    set in caps by text-transform; the headline takes the serif at
@@ -451,75 +435,15 @@ html {
 .world-list { margin: 0; padding-inline-start: 1.25rem; }
 .world-list li + li { margin-block-start: 0.3rem; }
 
-/* Episode list design (Dec 9, 2026): the compact headline entries
-   shared by the archive page and the home page's Recent episodes.
-   The date is the entry's heading (an h2) but takes the smaller
-   size, in the sans; the Top Story headline is a styled paragraph
-   — no heading element — at the larger size in the bold serif, so
-   the headline leads visually while the semantics stay with the
-   date. The remaining news headlines run inline, Local then U.S.,
-   separated by " • ", in a muted tone. The feature's name is set
-   in true small caps — lowercased by text-transform, then
-   small-caps — on its own line, its headline bold below it. The
-   list's own rules (the edition-list borders) separate entries.
-   The whole entry is a clickable card: the date's anchor — the
-   entry's only link — is stretched over the entry, nothing in
-   the entry is underlined at rest, the Top Story headline
-   underlines on hover, keyboard focus outlines the whole
-   entry, and the closing line sits in the muted tone. */
-.list-entry { padding-block: 1rem 1.25rem; position: relative; }
-.list-entry a { text-decoration: none; }
-.list-date a::after { content: ""; position: absolute; inset: 0; }
-.list-entry:hover .list-top { text-decoration: underline; text-underline-offset: 0.21em; }
-.list-date a:focus-visible { outline: none; }
-.list-entry:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
-.list-date {
-  font-family: var(--sans);
-  font-size: 1.02rem;
-  font-weight: 400;
-  line-height: 1.3;
-}
-.list-top {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-block-start: 0.35rem;
-}
-.list-news {
-  font-family: var(--serif);
-  color: color-mix(in srgb, var(--navy) 72%, var(--paper));
-  margin-block-start: 0.3rem;
-}
-.list-feature-name {
-  font-family: var(--sans);
-  font-size: 1.06rem;
-  font-variant: small-caps;
-  letter-spacing: 0.03em;
-  text-transform: lowercase;
-  margin-block-start: 0.55rem;
-}
-.list-feature-headline {
-  font-family: var(--serif);
-  font-weight: 700;
-  margin-block-start: 0.15rem;
-}
-.list-more {
-  display: inline-block;
-  margin-block-start: 0.6rem;
-  color: color-mix(in srgb, var(--navy) 72%, var(--paper));
-}
-.all-episodes { margin-block-start: 1rem; }
-
 /* Homepage redesign (Dec 13, 2026): visual language adapted from
-   Pavel's ChatGPT mockup, scoped entirely to .home so archive and
-   episode pages keep their established presentation. */
-.home {
+   Pavel's ChatGPT mockup, scoped to .home; the short episode
+   listing below is shared with the archive page. */
+:root {
   --home-ink: #344963;
+  --home-muted: #6b7f94;
   --home-rule: #bdcad6;
-  --home-green-rule: #a3b59d;
-  line-height: 1.5;
 }
+.home { line-height: 1.5; }
 .home-label {
   font: 750 11px/1.4 var(--sans);
   letter-spacing: .13em;
@@ -531,7 +455,7 @@ html {
   font-size: 13px;
 }
 .home-edition .home-label { margin-right: 5px; }
-.home-edition .home-sep { color: #52667c; }
+.home-edition .home-sep { color: var(--home-muted); }
 .home-grid {
   display: grid;
   grid-template-columns: minmax(0,1.85fr) minmax(0,1fr);
@@ -552,7 +476,7 @@ html {
 .home h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.018em; }
 .home h3 { font-size: 24px; line-height: 1.14; letter-spacing: -.012em; }
 .home-dek { max-width: 56ch; font-size: 17px; line-height: 1.53; color: var(--home-ink); }
-.home-source { color: #52667c; font: 500 12px/1.4 var(--sans); }
+.home-source { color: var(--home-muted); font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
 .home-listen {
@@ -599,17 +523,21 @@ html {
 .home-secondary > div > .home-source { display: inline-block; margin-top: 4px; }
 .home-secondary p { margin-top: 5px; }
 .home-weather {
-  background: var(--mist); padding: 15px 19px 13px;
-  border-top: 3px solid var(--water);
+  background: color-mix(in srgb, var(--gold) 14%, var(--paper));
+  padding: 15px 19px 13px;
+  border-top: 3px solid color-mix(in srgb, var(--gold) 58%, var(--home-rule));
 }
 .home-weather h2, .home-travel h2, .home-sidebar-note h2, .home-about h2 { font-size: 26px; }
 .home-weather p, .home-travel p, .home-sidebar-note p, .home-about p {
   font-size: 13px; color: var(--home-ink); margin-top: 8px;
 }
-.home-travel { margin-top: 17px; }
+.home-travel {
+  margin-top: 17px; padding: 15px 19px 13px;
+  background: var(--mist);
+  border-top: 3px solid var(--water);
+}
 .home-travel h2 { margin-bottom: 1px; }
 .home .home-asof { color: var(--home-ink); font-size: 11px; margin: 0 0 6px; }
-.home-travel .home-prose { border-top: 1px solid var(--home-rule); padding-top: 8px; }
 .home-sidebar-note { margin-top: 22px; border-top: 1px solid var(--home-rule); padding-top: 10px; }
 .home-about { margin-top: 25px; border-top: 2px solid var(--navy); padding-top: 12px; }
 .home-about h2 { margin-bottom: 8px; }
@@ -625,33 +553,42 @@ html {
 .home-lower li + li { margin-top: 4px; }
 .home-digest .home-secondary { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
 .home-digest .home-secondary h3 { font-size: 18px; }
-.home-recent { container-type: inline-size; padding-top: 13px; border-top: 1px solid var(--home-rule); }
-.home-episode-list { display: grid; gap: 18px; }
+/* Short episode listing, shared by Recent episodes and the
+   archive: date slug, linked top headline (the whole card is the
+   target), bullet-joined roundup, then the feature slug and
+   headline. */
+.home-recent, .archive-listing { container-type: inline-size; }
+.home-recent { padding-top: 13px; border-top: 1px solid var(--home-rule); }
+.archive-listing { margin-block: 1.5rem 3.5rem; }
+.episode-list { display: grid; gap: 18px; }
 @container (min-width:560px) {
-  .home-episode-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .episode-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @container (width < 560px) {
-  .home-episode-card + .home-episode-card {
+  .episode-card + .episode-card {
     padding-top: 11px; border-top: 1px solid var(--home-rule);
   }
 }
-.home-episode-card { position: relative; min-width: 0; }
-.home-episode-date {
+.episode-card { position: relative; min-width: 0; line-height: 1.5; }
+.episode-date {
   display: block; margin-bottom: 3px;
   font: 600 11px var(--sans); text-transform: uppercase;
 }
-.home-episode-card h3 { font: 700 16px/1.4 var(--serif); letter-spacing: normal; }
-.home-episode-card h3 a { text-decoration: none; }
-.home-episode-card h3 a::after { content: ""; position: absolute; inset: 0; }
-.home-episode-card:hover h3 { text-decoration: underline; text-underline-offset: .21em; }
-.home-episode-card:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
-.home-episode-card h3 a:focus-visible { outline: none; }
-.home-roundup { margin-top: 4px; font: 13px/1.45 var(--serif); color: var(--home-ink); }
-.home-episode-feature {
-  margin-top: 9px; border-left: 3px solid var(--home-green-rule); padding-left: 10px;
+.episode-card > h2, .episode-card > h3 {
+  font: 700 16px/1.4 var(--serif); letter-spacing: normal;
 }
-.home-episode-feature .home-label { margin-bottom: 3px; font-size: 10px; color: var(--home-ink); }
-.home-episode-feature h4 { margin: 0; font: 700 14px/1.3 var(--serif); }
+.episode-card > :is(h2, h3) a { text-decoration: none; }
+.episode-card > :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; }
+.episode-card:hover > :is(h2, h3) { text-decoration: underline; text-underline-offset: .21em; }
+.episode-card:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
+.episode-card > :is(h2, h3) a:focus-visible { outline: none; }
+.episode-roundup { margin-top: 4px; font: 13px/1.45 var(--serif); color: var(--home-ink); }
+.episode-feature { margin-top: 9px; }
+.episode-feature-label {
+  margin-bottom: 3px; font: 750 10px/1.4 var(--sans);
+  letter-spacing: .13em; text-transform: uppercase; color: var(--home-ink);
+}
+.episode-feature :is(h3, h4) { margin: 0; font: 700 14px/1.3 var(--serif); }
 .home-all { margin-top: 16px; font-size: 13px; font-weight: 700; }
 @media(max-width:760px) {
   .home-edition { padding-top: 15px; }
@@ -828,58 +765,6 @@ def episode_sections_html(ep, indent):
         ep["top_story_full"], ep["local_stories"], ep["us_stories"],
         ep["world_stories"], ep["feature"], indent)
 
-def list_entry(ep):
-    """One episode in the compact list design (Pavel, Dec 9, 2026),
-    shared by the archive page (every episode) and the home page's
-    Recent episodes (the latest four past episodes): static, never
-    collapsible, no duration — durations live on the home page's
-    lead edition and the episode pages. The date is the entry's
-    heading — an h2, linked to the episode page — set in the sans
-    at the smaller size; the Top Story headline follows as a styled
-    paragraph (no heading element) in the bold serif at the larger
-    size. The two sizes are deliberately swapped: the headline
-    leads visually while the semantics stay with the date. The
-    remaining news headlines — Local, then U.S., in spoken order —
-    run inline, separated by " • ", in a muted tone; World carries
-    no headlines and does not appear. The day's feature is
-    captioned by its name in true small caps on its own line, its
-    headline bold below it. A muted "Full summary, audio &
-    transcript" line closes the entry, and the list's rules
-    separate the entries. The whole entry is one click target:
-    the date's anchor is the entry's only link, stretched over
-    the entry by CSS, and the Top Story headline underlines on
-    hover — no underlines at rest anywhere in the entry. The
-    full hierarchy presentation lives on the episode pages and
-    the home page's lead edition."""
-    parts = [
-        '          <li class="list-entry">',
-        f'            <h2 class="list-date"><a href="/episodes/{ep["date"]}/">'
-        f'{long_date(ep["date"])}</a></h2>',
-    ]
-    top = ep["top_story_full"]
-    if top and top.get("headline"):
-        parts.append(
-            f'            <p class="list-top">'
-            f'{esc_text(top["headline"])}</p>')
-    news = [s["headline"] for s in ep["local_stories"] + ep["us_stories"]
-            if s.get("headline")]
-    if news:
-        joined = " • ".join(esc_text(h) for h in news)
-        parts.append(f'            <p class="list-news">{joined}</p>')
-    feature = ep["feature"] or {}
-    if feature.get("name") and feature.get("headline"):
-        parts.append(
-            f'            <p class="list-feature-name">'
-            f'{esc_text(feature["name"])}</p>')
-        parts.append(
-            f'            <p class="list-feature-headline">'
-            f'{esc_text(feature["headline"])}</p>')
-    parts.append(
-        f'            <span class="list-more">'
-        f'Full summary, audio &amp; transcript</span>')
-    parts.append('          </li>')
-    return "\n".join(parts)
-
 
 def follow_block():
     return f"""        <nav class="follow" aria-labelledby="follow-title">
@@ -941,29 +826,33 @@ def _home_stories(stories, secondary_summaries=False):
     return "\n".join(parts)
 
 
-def _home_recent_card(ep):
+def short_episode_card(ep, heading_level=3, include_year=False):
+    """The short episode listing shared by Recent episodes and the
+    archive. The archive adds the year to its date slug."""
     day = date_cls.fromisoformat(ep["date"])
+    slug = f'{day.strftime("%A")} &middot; {day.strftime("%b %-d")}'
+    if include_year:
+        slug += f', {day.year}'
+    h = heading_level
     parts = [
-        '<article class="home-episode-card">',
-        f'<time class="home-episode-date" datetime="{ep["date"]}">'
-        f'{day.strftime("%a")} &middot; {day.strftime("%b %-d")}</time>',
-        f'<h3><a href="/episodes/{ep["date"]}/">'
-        f'{esc_text(ep["top_story_full"]["headline"])}</a></h3>',
+        '<article class="episode-card">',
+        f'<time class="episode-date" datetime="{ep["date"]}">{slug}</time>',
+        f'<h{h}><a href="/episodes/{ep["date"]}/">'
+        f'{esc_text(ep["top_story_full"]["headline"])}</a></h{h}>',
     ]
     news = [s["headline"] for s in ep["local_stories"] + ep["us_stories"]
             if s.get("headline")]
     if news:
-        parts.append('<p class="home-roundup">'
-                     + " • ".join(esc_text(h) for h in news) + '</p>')
+        parts.append('<p class="episode-roundup">'
+                     + " • ".join(esc_text(x) for x in news) + '</p>')
     feature = ep["feature"] or {}
     if feature.get("name") and feature.get("headline"):
         parts.append(
-            '<div class="home-episode-feature">'
-            f'<p class="home-label">{esc_text(feature["name"])}</p>'
-            f'<h4>{esc_text(feature["headline"])}</h4></div>')
+            '<div class="episode-feature">'
+            f'<p class="episode-feature-label">{esc_text(feature["name"])}</p>'
+            f'<h{h + 1}>{esc_text(feature["headline"])}</h{h + 1}></div>')
     parts.append('</article>')
     return "\n".join(parts)
-
 
 def render_home(episodes):
     latest = episodes[0]
@@ -1010,7 +899,7 @@ def render_home(episodes):
           </section>""")
     world = "\n".join(f'<li>{esc_text(t)}</li>'
                       for t in latest["world_stories"])
-    recent = "\n".join(_home_recent_card(ep) for ep in episodes[1:5])
+    recent = "\n".join(short_episode_card(ep) for ep in episodes[1:5])
     top_credit = _home_source(top.get("source"))
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
@@ -1054,7 +943,7 @@ def render_home(episodes):
         </div>
         <section class="home-recent" id="episodes" aria-labelledby="recent-title">
           <h2 id="recent-title">Recent episodes</h2>
-          <div class="home-episode-list">
+          <div class="episode-list">
 {recent}
           </div>
           <p class="home-all"><a href="/episodes/">All episodes</a></p>
@@ -1070,7 +959,8 @@ def render_home(episodes):
 
 
 def render_archive(episodes):
-    items = "\n".join(list_entry(ep) for ep in episodes)
+    items = "\n".join(short_episode_card(ep, heading_level=2, include_year=True)
+                    for ep in episodes)
     return f"""{head("Episodes | South Whidbey Sunrise", "Every episode of South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("episodes")}
   <main id="main" class="wrap" tabindex="-1">
@@ -1078,9 +968,11 @@ def render_archive(episodes):
       <p class="kicker">Archive</p>
       <h1 id="archive-title">Episodes</h1>
     </div>
-    <ol class="edition-list archive-list" role="list">
+    <div class="archive-listing">
+      <div class="episode-list">
 {items}
-    </ol>
+      </div>
+    </div>
   </main>
 
   <footer class="footer"><div class="wrap">Langley &middot; Clinton &middot; Freeland &middot; Coupeville</div></footer>

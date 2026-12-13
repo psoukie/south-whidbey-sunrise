@@ -1,5 +1,5 @@
 {
- "schema": 3,
+ "schema": 4,
  "date": "2026-12-11",
  "episode": 13,
  "title": "South Whidbey Sunrise — Friday, December 11, 2026",
@@ -11,7 +11,6 @@
   "length": 5359525,
   "durationSeconds": 634
  },
- "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Senate expected to vote today on the House spending bill funding the federal government through March 19, hours before the midnight shutdown deadline\nWeather: 50% chance of rain mainly before 2 PM today, high near 44, low around 35 tonight; Saturday mostly cloudy, high near 43; Sunday rain, high near 48\nLocal: Whidbey power outages fell sharply late Thursday, Coupeville down from 911 affected accounts in the evening to 21 by 11:44 PM\nLocal: Legislative staff put Washington's maintenance shortfall at $1.53 billion against Governor Ferguson's roughly $4 billion, with his budget due next week\nLocal: Oak Harbor man accused of kidnapping his pregnant girlfriend arrested after a Thursday pursuit into Snohomish County\nU.S.: House votes 213–208 to end the unauthorized Iran war, its fourth war powers measure since February\nWorld: Gadi Eisenkot becomes Israel's prime minister after his government is approved 58–50\nWorld: Russian strikes kill six in Ukraine and hit a Kyiv bridge, officials say\nWorld: China says Xi Jinping will attend the G20 summit in Miami December 13–16\nTravel: No ferry or Sounder N Line disruptions posted just before 6 AM, Salish passenger elevator out; I-5 express lanes close 11 PM tonight to 10 AM Sunday and SR 520 closes overnight\nThe Whidbey Weekend: Cowboy Christmas Market in Langley and Dancing Fish artisan market in Freeland Saturday, Greenbank Farm market all weekend, candlelight gathering in Clinton Sunday\nAlmanac: Thin waxing crescent moon, about 5% lit, setting about 6:29 PM",
  "topStory": {
   "summary": "Senate expected to vote today on the House spending bill funding the federal government through March 19, hours before the midnight shutdown deadline",
   "headline": "Senate votes today ahead of shutdown deadline",

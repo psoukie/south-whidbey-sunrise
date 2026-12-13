@@ -1,5 +1,5 @@
 {
- "schema": 3,
+ "schema": 4,
  "date": "2026-11-30",
  "episode": 4,
  "title": "South Whidbey Sunrise — Monday, November 30, 2026",
@@ -11,7 +11,6 @@
   "length": 3992735,
   "durationSeconds": 463
  },
- "description": "A morning newscast for South Whidbey Island. Created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.\n\nTop Story: Coastal Flood Warning for Island County until 1 PM today — inundation of 2.5 to 3 feet possible along shorelines and low-lying areas, road closures possible\nWeather: Rain all day, high near 52, a half to three quarters of an inch; tonight rain, low around 48, gusts to 36 mph; Wind Advisory 1–10 PM; Tuesday rain likely, high near 50; Wednesday mostly cloudy, high near 49\nLocal: Langley looks to hire a city administrator using revenue from the levy lid lift voters approved this month; the lift was left out of the 2027 budget, so amendments are being considered\nU.S.: Thanksgiving travel weekend closed Sunday with foul weather in some areas and lingering worries after recent airline technology failures\nU.S.: Claiming Age Clarity Act gives Social Security claiming ages new plain-language names; benefits and eligibility unchanged\nWorld: Spain's conservative People's Party and far-right Vox win Sunday's election, ending Prime Minister Sánchez's tenure; deaths in Congo's Ebola outbreak reach 6,000; China manufacturing contracts in November\nTravel: Both Whidbey ferry routes on normal schedule with no WSF alert this morning; Sounder N Line on its normal weekday schedule; northbound I-5 express lanes at the Ship Canal Bridge close at 9 PM tonight for drainage work\nSports: Seahawks lose 20–17 at San Francisco after leading 17–3 at halftime, fall to 6–5; Kraken split the Edmonton home-and-home, winning 4–2 Friday and losing 3–2 in overtime Saturday; Washington Huskies beat No. 14 Oregon 33–27 in double overtime\nAlmanac: Sunset 4:18 PM in Langley — eight hours and forty-one minutes of daylight\n\n00:00:00 Top Story\n00:01:02 Weather\n00:01:48 News\n00:04:13 Travel\n00:05:11 Sports\n00:06:46 Closing",
  "topStory": {
   "headline": "Coastal flood warning until 1 PM, road closures possible",
   "summary": "Coastal Flood Warning for Island County until 1 PM today — inundation of 2.5 to 3 feet possible along shorelines and low-lying areas, road closures possible",

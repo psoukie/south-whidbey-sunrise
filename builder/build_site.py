@@ -5,9 +5,9 @@ Renders the static site into the repository root (the published surface)
 from:
 
   episodes/<date>/episode.json   the per-episode manifest — the show's
-                                 content store (identity, description,
-                                 chapters with starts and paragraphs)
-  builder/site-config.json       channel-level constants
+                                 content store (identity, structured
+                                 stories and segments, chapters)
+  builder/site-config.json       show-level constants
 
 This is the website's own code and lives in the repo (Stage B of the
 publish-automation build, Dec 2026): the publish Action runs it over the
@@ -26,7 +26,9 @@ import sys
 from datetime import date as date_cls
 from html import escape
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+ROOT = os.path.dirname(HERE)
 OUT = ROOT
 EP_ROOT = os.path.join(ROOT, "episodes")
 
@@ -41,6 +43,8 @@ ABOUT_TEXT = (
 )
 
 WARNINGS = []
+with open(os.path.join(HERE, "site-config.json"), encoding="utf-8") as _fh:
+    EPISODE_CREDITS = json.load(_fh)["episode_credits"]
 
 
 def warn(msg):
@@ -50,78 +54,11 @@ def warn(msg):
 
 # ---------------------------------------------------------------- data
 
-def _story_summary(story):
-    """A v3 story ({headline, summary, source}) renders as its summary; a v2
-    bare string is already the summary."""
-    return story["summary"] if isinstance(story, dict) else story
-
-
-def _story_source(story):
-    """A v3 story's source credit ({name, url}), carried through
-    untouched for the page hierarchy redesign; v2 stories and bare
-    strings have none."""
-    return story.get("source") if isinstance(story, dict) else None
-
-
-def _section_summaries(value):
-    """A headlines section in either schema's shape, as the list of
-    its stories' summaries: v3 stores a list of stories; v2 stored a
-    list of strings (local) or one joined string (us / world)."""
-    if value is None:
-        return []
-    if isinstance(value, list):
-        return [_story_summary(s) for s in value]
-    return [value]
-
-
-def _story_dict(story):
-    """A manifest story normalized to {headline, summary, source}:
-    v3 dicts pass their fields through; a v2 bare string becomes a
-    summary-only story (no headline, no source credit)."""
-    if isinstance(story, dict):
-        return {"headline": story.get("headline"),
-                "summary": story.get("summary", ""),
-                "source": story.get("source")}
-    return {"headline": None, "summary": story, "source": None}
-
-
-def _section_stories(value):
-    """A headlines section as its list of normalized story dicts:
-    v3 stores a list of stories; v2 stored a list of strings (local)
-    or one joined string (us) — a joined string is one story here,
-    exactly as the summary normalization has always treated it."""
-    if value is None:
-        return []
-    if isinstance(value, list):
-        return [_story_dict(s) for s in value]
-    return [_story_dict(value)]
-
-
-def _world_items(value):
-    """The world section as its individual items: v3 stores a list
-    of plain summary strings; v2 stored one "; "-joined string,
-    which splits back into its items."""
-    if value is None:
-        return []
-    if isinstance(value, list):
-        return [str(s) for s in value]
-    return [part.strip() for part in str(value).split("; ")
-            if part.strip()]
-
-
 def load_episodes():
-    """Every episode's manifest, newest first, in the shape the page
-    renderers consume: chapters as {name, start (seconds), paragraphs}.
-
-    Schema v3 manifests carry {headline, summary, source} stories.
-    The summary normalization below still runs (the U.S. / world
-    sections re-join with "; ", exactly the v2 string), and alongside
-    it the structured stories themselves are carried through —
-    "top_story_full", "local_stories", "us_stories", "world_stories",
-    and the feature dict whole — for the page hierarchy rendering
-    (slug / headline / summary / source credit) that the archive and
-    episode pages now share. v2 manifests pass through unchanged;
-    their bare-string stories normalize to summary-only stories."""
+    """Every schema v4 manifest, newest first, in the shape the page
+    renderers consume.  Structured stories and segment fields are
+    carried through directly; there is no stored flat description to
+    reparse and no earlier-schema normalization."""
     episodes = []
     for name in sorted(os.listdir(EP_ROOT)):
         path = os.path.join(EP_ROOT, name, "episode.json")
@@ -129,80 +66,34 @@ def load_episodes():
             continue
         with open(path, encoding="utf-8") as fh:
             doc = json.load(fh)
-        chapters = [{"name": c["title"], "start": float(c["startSeconds"]),
-                     "paragraphs": c["paragraphs"]}
-                    for c in doc["chapters"]]
-        top_story = doc.get("topStory")
-        headlines = doc.get("headlines") or {}
+        if doc.get("schema") != 4:
+            raise SystemExit(
+                f"{path}: schema {doc.get('schema')!r}, expected 4")
+        headlines = doc["headlines"]
         episodes.append({
             "date": doc["date"],
             "episode": doc["episode"],
             "title": doc["title"],
-            "description": doc["description"],
+            "meta_summary": f"Top Story: {doc['topStory']['summary']}",
             "duration": doc["audio"]["durationSeconds"],
             "file": doc["audio"]["file"],
             "audio_url": doc["audio"]["url"],
-            "chapters": chapters,
-            "top_story": (_story_summary(top_story)
-                          if top_story else None),
-            "top_story_source": (_story_source(top_story)
-                                 if top_story else None),
-            "feature": doc.get("feature"),
-            "headlines": {
-                "local": _section_summaries(headlines.get("local")),
-                "us": "; ".join(_section_summaries(headlines.get("us")))
-                      or None,
-                "world": "; ".join(_section_summaries(
-                    headlines.get("world"))) or None,
-            },
-            "headline_sources": {
-                "local": [_story_source(s)
-                          for s in headlines.get("local") or []],
-                "us": [_story_source(s)
-                       for s in headlines.get("us") or []],
-            },
-            "top_story_full": (_story_dict(top_story)
-                               if top_story else None),
-            "local_stories": _section_stories(headlines.get("local")),
-            "us_stories": _section_stories(headlines.get("us")),
-            "world_stories": _world_items(headlines.get("world")),
+            "chapters": [{"name": c["title"],
+                          "start": float(c["startSeconds"]),
+                          "paragraphs": c["paragraphs"]}
+                         for c in doc["chapters"]],
+            "weather": doc["weather"],
+            "coming_up": doc["comingUp"],
+            "travel": doc["travel"],
+            "almanac": doc["almanac"],
+            "feature": doc["feature"],
+            "top_story_full": doc["topStory"],
+            "local_stories": headlines["local"],
+            "us_stories": headlines["us"],
+            "world_stories": headlines["world"],
         })
     episodes.sort(key=lambda e: e["date"], reverse=True)  # newest first
     return episodes
-
-
-# ------------------------------------------------------- description bits
-
-CHAPTER_LINE = re.compile(r"^\d{2}:\d{2}:\d{2} ")
-
-
-def description_paragraphs(desc):
-    """The full feed description as paragraphs: the credits block, then
-    each segment line as its own paragraph. The trailing chapter block is
-    omitted here — it is rendered as the chapter rail."""
-    paras = []
-    for block in desc.split("\n\n"):
-        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
-        if lines and all(CHAPTER_LINE.match(ln) for ln in lines):
-            continue
-        paras.extend(lines)
-    return paras
-
-
-def description_first_content_line(desc):
-    blocks = desc.split("\n\n")
-    for block in blocks[1:]:
-        for ln in block.split("\n"):
-            if ln.strip() and not CHAPTER_LINE.match(ln.strip()):
-                return ln.strip()
-    return ""
-
-
-def description_segment_line(desc, prefix):
-    for ln in desc.split("\n"):
-        if ln.startswith(prefix):
-            return ln[len(prefix):].strip()
-    return None
 
 
 # ------------------------------------------------------------- formatting
@@ -720,8 +611,7 @@ def _credit_html(source):
 
 def _story_html(slug_label, story, indent):
     """One story: slug, headline heading, summary with its credit.
-    A summary-only story (a v2 string, or a description line the
-    manifest never captured) renders as slug + summary alone."""
+    Schema v4 stories always carry headline, summary, and source."""
     lines = [f'{indent}<div class="story">',
              f'{indent}  <p class="story-slug">{esc_text(slug_label)}</p>']
     if story.get("headline"):
@@ -772,88 +662,12 @@ def story_sections_html(top_story, local, us, world, feature, indent):
     return "\n".join(parts)
 
 
-def _merge_section(desc_texts, stories):
-    """Interleave a section's description lines with its manifest
-    stories, matching on summary text: a matched line takes the
-    manifest story (headline, source credit); an unmatched line —
-    a story the v2-era manifest harvest never captured — becomes a
-    summary-only story in its spoken place, so the episode page
-    loses nothing it used to show. Manifest stories the description
-    never mentions are appended in manifest order (defensive; the
-    current catalog has none)."""
-    pool = list(stories)
-    merged = []
-    for text in desc_texts:
-        hit = next((s for s in pool if s["summary"] == text), None)
-        if hit is not None:
-            pool.remove(hit)
-            merged.append(hit)
-        else:
-            merged.append({"headline": None, "summary": text,
-                           "source": None})
-    merged.extend(pool)
-    return merged
-
-
-def _desc_story_lines(ep):
-    """The episode description's story lines, grouped by section in
-    description order: (top, local, us, world, feature) — texts with
-    their labels stripped. The earliest episodes label the top story
-    "Open:" rather than "Top Story:"."""
-    feature = ep["feature"] or {}
-    fname = feature.get("name")
-    top, local, us, world, feat = [], [], [], None, None
-    for p in description_paragraphs(ep["description"]):
-        if p.startswith("Top Story:"):
-            top.append(p[len("Top Story:"):].strip())
-        elif p.startswith("Open:"):
-            top.append(p[len("Open:"):].strip())
-        elif p.startswith("Local:"):
-            local.append(p[len("Local:"):].strip())
-        elif p.startswith("U.S.:"):
-            us.append(p[len("U.S.:"):].strip())
-        elif p.startswith("World:"):
-            world = p[len("World:"):].strip()
-        elif fname and p.startswith(fname + ":"):
-            feat = p[len(fname) + 1:].strip()
-    return top, local, us, world, feat
-
-
-def _is_story_line(ep, p):
-    """True when a description paragraph is one of the story lines
-    the hierarchy block replaces (see _desc_story_lines)."""
-    feature = ep["feature"] or {}
-    prefixes = ["Top Story:", "Open:", "Local:", "U.S.:", "World:"]
-    if feature.get("name"):
-        prefixes.append(feature["name"] + ":")
-    return any(p.startswith(pre) for pre in prefixes)
-
-
-# Description segments omitted from the episode page's summary
-# (Pavel, Dec 9, 2026): Weather, Travel and Coming up on Whidbey
-# do not appear there. They remain in the feed description and in
-# the episode's chapter sections, which render in full.
-EPISODE_PAGE_OMITTED_PREFIXES = ("Weather:", "Travel:",
-                                 "Coming up on Whidbey:")
-
 
 def episode_sections_html(ep, indent):
-    """The hierarchy block for an episode page: the manifest's
-    stories enriched, in spoken order, by any story lines the
-    description carries that the manifest never captured."""
-    top_t, local_t, us_t, world_t, _feat_t = _desc_story_lines(ep)
-    top = _merge_section(
-        top_t, [ep["top_story_full"]] if ep["top_story_full"] else [])
-    world = ep["world_stories"]
-    if not world and world_t:
-        world = [part.strip() for part in world_t.split("; ")
-                 if part.strip()]
+    """The hierarchy block, directly from the manifest's stories."""
     return story_sections_html(
-        top[0] if top else None,
-        _merge_section(local_t, ep["local_stories"]),
-        _merge_section(us_t, ep["us_stories"]),
-        world, ep["feature"], indent)
-
+        ep["top_story_full"], ep["local_stories"], ep["us_stories"],
+        ep["world_stories"], ep["feature"], indent)
 
 def list_entry(ep):
     """One episode in the compact list design (Pavel, Dec 9, 2026),
@@ -929,25 +743,16 @@ def render_home(episodes):
     # is replaced by the shared hierarchy block rendered from the
     # manifest — News block and feature — above the Weather &
     # travel section, which keeps its own presentation below,
-    # untouched. An episode with no stories at all falls back to
-    # the flat summary line. The Recent episodes list below takes
+    # untouched. The Recent episodes list below takes
     # the compact list design (list_entry), capped at the four most
     # recent past episodes and closed by an "All episodes" link.
     lead_block = story_sections_html(
         latest["top_story_full"], latest["local_stories"],
         latest["us_stories"], latest["world_stories"],
         latest["feature"], "      ")
-    if lead_block:
-        lead_summary = lead_block
-    else:
-        warn(f"home lead: no stories for {latest['date']}; "
-             f"falling back to the flat summary line")
-        lead_summary = (
-            f'      <p class="summary">'
-            f'{esc_text(description_first_content_line(latest["description"]))}'
-            f'</p>')
-    weather = description_segment_line(latest["description"], "Weather:")
-    travel = description_segment_line(latest["description"], "Travel:")
+    lead_summary = lead_block
+    weather = latest["weather"]
+    travel = latest["travel"]
     cond = ""
     if weather is not None:
         cond += f"""
@@ -962,8 +767,8 @@ def render_home(episodes):
           <dd>{esc_text(travel)}</dd>
         </div>"""
     if weather is None or travel is None:
-        warn(f"home conditions panel: missing Weather/Travel line in "
-             f"{latest['date']} description")
+        warn(f"home conditions panel: missing Weather/Travel field in "
+             f"{latest['date']} manifest")
     recent = "\n".join(list_entry(ep) for ep in episodes[1:5])
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
@@ -1028,29 +833,15 @@ def render_archive(episodes):
 
 
 def render_episode_page(ep, newer, older):
-    # The header's summary section takes the hierarchy form: the
-    # description's story lines are replaced, at the first story
-    # line's position, by the shared hierarchy block; the Weather,
-    # Travel and Coming up on Whidbey paragraphs are omitted (see
-    # EPISODE_PAGE_OMITTED_PREFIXES); every other description
-    # paragraph (credits, Almanac) renders exactly as before.
+    # Credits from show configuration, the manifest hierarchy, then
+    # the Almanac. Weather, Travel and Coming up on Whidbey remain in
+    # the feed description and chapter sections, not this summary.
     block = episode_sections_html(ep, "          ")
-    header_parts = []
-    inserted = False
-    for p in description_paragraphs(ep["description"]):
-        if p.startswith(EPISODE_PAGE_OMITTED_PREFIXES):
-            continue
-        if _is_story_line(ep, p):
-            if not inserted and block:
-                header_parts.append(
-                    f'<div class="story-sections">\n{block}\n'
-                    f'        </div>')
-                inserted = True
-            continue
-        header_parts.append(f'<p class="ep-desc">{esc_text(p)}</p>')
-    if not inserted and block:
+    header_parts = [f'<p class="ep-desc">{esc_text(EPISODE_CREDITS)}</p>',
+                    f'<div class="story-sections">\n{block}\n        </div>']
+    if ep["almanac"]:
         header_parts.append(
-            f'<div class="story-sections">\n{block}\n        </div>')
+            f'<p class="ep-desc">Almanac: {esc_text(ep["almanac"])}</p>')
     desc_paras = "\n        ".join(header_parts)
     rail = ""
     sections = ""
@@ -1079,7 +870,7 @@ def render_episode_page(ep, newer, older):
     if nav_links:
         nav = ('\n      <nav class="episode-nav" aria-label="More episodes">\n        '
                + "\n        ".join(nav_links) + "\n      </nav>")
-    summary = description_first_content_line(ep["description"])
+    summary = ep["meta_summary"]
     if len(summary) > 200:
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
     return f"""{head(ep["title"], summary)}

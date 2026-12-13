@@ -298,23 +298,21 @@ html {
 .home-source { color: var(--home-muted); font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
-.home-listen {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 7px 14px; font-size: 13px; margin-top: 13px;
+/* One quiet text line under the player: transcript first, then
+   the podcast services as plain links. No pills or icons. */
+.home-listen { font-size: 13px; margin-top: 13px; color: var(--home-ink); }
+.home-listen a {
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: var(--home-rule); text-underline-offset: .18em;
 }
-.home-transcript { font-weight: 750; margin-right: 3px; }
-.home-transcript:hover { color: #205d91; }
-.home-platforms {
-  display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline;
-  color: var(--home-ink);
+.home-listen a:hover, .home-listen a:focus-visible {
+  color: var(--navy); text-decoration-color: currentColor;
 }
-.home-platforms strong { font-size: 12px; margin-right: 2px; }
-.home-platforms a {
-  padding: 3px 8px; background: var(--mist); color: var(--navy);
-  border-radius: 4px; font-weight: 650; white-space: nowrap;
-  text-decoration: none;
-}
-.home-platforms a:hover { background: #d1e5f6; color: #174e7a; }
+.home-transcript { font-weight: 700; color: var(--navy); }
+.home-also { color: var(--home-muted); margin-left: 14px; }
+.home-also a { color: var(--home-ink); }
+.home-service { white-space: nowrap; }
+.home-service .home-sep { color: var(--home-muted); }
 /* A newspaper department, not a callout: thick-thin double rule,
    then slug, headline, and text. */
 .home-feature {
@@ -339,7 +337,6 @@ html {
 .home-secondary h3 {
   font-size: 1.1875rem; border-top: 1px solid var(--home-rule); padding-top: 9px;
 }
-.home-secondary > div > .home-source { display: inline-block; margin-top: 4px; }
 .home-secondary p { margin-top: 5px; }
 .home-weather {
   background: color-mix(in srgb, var(--gold) 14%, var(--paper));

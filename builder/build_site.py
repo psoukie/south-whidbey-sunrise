@@ -510,6 +510,167 @@ html {
   color: color-mix(in srgb, var(--navy) 72%, var(--paper));
 }
 .all-episodes { margin-block-start: 1rem; }
+
+/* Homepage redesign (Dec 13, 2026): visual language adapted from
+   Pavel's ChatGPT mockup, scoped entirely to .home so archive and
+   episode pages keep their established presentation. */
+.home {
+  --home-ink: #344963;
+  --home-rule: #bdcad6;
+  --home-green: #e7ede3;
+  --home-green-rule: #a3b59d;
+  line-height: 1.5;
+}
+.home-label {
+  font: 750 11px/1.4 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.home-edition {
+  display: flex; gap: 11px; flex-wrap: wrap; align-items: baseline;
+  padding: 23px 0 13px; border-bottom: 1px solid var(--home-rule);
+  font-size: 13px;
+}
+.home-edition .home-label { margin-right: 5px; }
+.home-edition .home-sep { color: #52667c; }
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.85fr) minmax(0,1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 36px; padding: 23px 0 27px;
+}
+.home-lead { grid-column: 1; grid-row: 1; min-width: 0; }
+.home-more { grid-column: 1; grid-row: 2; min-width: 0; }
+.home-sidebar {
+  grid-column: 2; grid-row: 1 / 3; min-width: 0;
+  border-left: 1px solid var(--home-rule); padding-left: 24px;
+}
+.home h1 {
+  font-size: clamp(2.25rem,5vw,4.5rem); line-height: 1.01;
+  letter-spacing: -.042em; max-width: 20ch; text-wrap: balance;
+  margin: 11px 0 13px;
+}
+.home h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.018em; }
+.home h3 { font-size: 24px; line-height: 1.14; letter-spacing: -.012em; }
+.home-dek { max-width: 56ch; font-size: 17px; line-height: 1.53; color: var(--home-ink); }
+.home-source { color: #52667c; font: 500 12px/1.4 var(--sans); }
+.home-source-inline { font: inherit; }
+.home-source:hover, .home-source:focus-visible { color: #174e7a; }
+.home-player {
+  margin: 28px 0 13px; background: var(--navy); color: var(--paper);
+  padding: 11px 14px 14px; max-width: 580px;
+}
+.home-player-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 8px;
+}
+.home-player strong { font-size: 14px; }
+.home-duration { font: 650 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.home-player audio { margin: 0; inline-size: 100%; }
+.home-listen {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 7px 14px; font-size: 13px;
+}
+.home-transcript { font-weight: 750; margin-right: 3px; }
+.home-transcript:hover { color: #205d91; }
+.home-platforms {
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline;
+  color: var(--home-ink);
+}
+.home-platforms strong { font-size: 12px; margin-right: 2px; }
+.home-platforms a {
+  padding: 3px 8px; background: var(--mist); color: var(--navy);
+  border-radius: 4px; font-weight: 650; white-space: nowrap;
+  text-decoration: none;
+}
+.home-platforms a:hover { background: #d1e5f6; color: #174e7a; }
+.home-feature {
+  margin-top: 34px; padding: 15px 17px 17px;
+  border-left: 4px solid var(--home-green-rule); background: var(--home-green);
+}
+.home-feature .home-label { margin-bottom: 5px; }
+.home-feature h2 { font-size: 27px; margin-bottom: 5px; }
+.home-feature p { font-size: 14px; color: var(--home-ink); }
+.home-section { margin-top: 29px; padding-top: 10px; border-top: 2px solid var(--navy); }
+.home-section h2 { margin-bottom: 13px; }
+.home-section p, .home-digest p, .home-digest li { font-size: 14px; color: var(--home-ink); }
+.home-local h3 { font-size: 26px; }
+.home-local p { margin-top: 6px; max-width: 64ch; }
+.home-secondary {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px;
+}
+.home-secondary h3 {
+  font-size: 19px; border-top: 1px solid var(--home-rule); padding-top: 9px;
+}
+.home-secondary .home-source { display: inline-block; margin-top: 4px; }
+.home-secondary p { margin-top: 5px; }
+.home-weather {
+  background: var(--mist); padding: 15px 19px 13px;
+  border-top: 3px solid var(--water);
+}
+.home-weather h2, .home-travel h2, .home-sidebar-note h2, .home-about h2 { font-size: 26px; }
+.home-weather p, .home-travel p, .home-sidebar-note p, .home-about p {
+  font-size: 13px; color: var(--home-ink); margin-top: 8px;
+}
+.home-travel { margin-top: 17px; }
+.home-travel h2 { margin-bottom: 1px; }
+.home .home-asof { color: var(--home-ink); font-size: 11px; margin: 0 0 6px; }
+.home-travel .home-prose { border-top: 1px solid var(--home-rule); padding-top: 8px; }
+.home-sidebar-note { margin-top: 22px; border-top: 1px solid var(--home-rule); padding-top: 10px; }
+.home-about { margin-top: 25px; border-top: 2px solid var(--navy); padding-top: 12px; }
+.home-about h2 { margin-bottom: 8px; }
+.home-lower {
+  margin-top: 25px; border-top: 2px solid var(--navy);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
+  padding: 17px 0 23px;
+}
+.home-lower > section + section { border-left: 1px solid var(--home-rule); padding-left: 20px; }
+.home-lower h2, .home-recent h2 { font-size: 25px; margin-bottom: 8px; }
+.home-lower h3 { font-size: 20px; margin-bottom: 5px; }
+.home-lower ul { margin: 0; padding-left: 17px; }
+.home-lower li + li { margin-top: 4px; }
+.home-digest .home-secondary { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+.home-digest .home-secondary h3 { font-size: 18px; }
+.home-recent { container-type: inline-size; padding-top: 13px; border-top: 1px solid var(--home-rule); }
+.home-episode-list { display: grid; gap: 18px; }
+@container (min-width:560px) {
+  .home-episode-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (width < 560px) {
+  .home-episode-card + .home-episode-card {
+    padding-top: 11px; border-top: 1px solid var(--home-rule);
+  }
+}
+.home-episode-card { position: relative; min-width: 0; }
+.home-episode-date {
+  display: block; margin-bottom: 3px;
+  font: 600 11px var(--sans); text-transform: uppercase;
+}
+.home-episode-card h3 { font: 700 16px/1.4 var(--serif); letter-spacing: normal; }
+.home-episode-card h3 a { text-decoration: none; }
+.home-episode-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.home-episode-card:hover h3 { text-decoration: underline; text-underline-offset: .21em; }
+.home-episode-card:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
+.home-episode-card h3 a:focus-visible { outline: none; }
+.home-roundup { margin-top: 4px; font: 13px/1.45 var(--serif); color: var(--home-ink); }
+.home-episode-feature {
+  margin-top: 9px; border-left: 3px solid var(--home-green-rule); padding-left: 10px;
+}
+.home-episode-feature .home-label { margin-bottom: 3px; font-size: 10px; color: var(--home-ink); }
+.home-episode-feature h4 { margin: 0; font: 700 14px/1.3 var(--serif); }
+.home-all { margin-top: 16px; font-size: 13px; font-weight: 700; }
+@media(max-width:760px) {
+  .home-edition { padding-top: 15px; }
+  .home-grid { display: block; padding: 0 0 27px; }
+  .home-lead { padding: 19px 0 23px; }
+  .home h1 { max-width: 18ch; }
+  .home-sidebar { border: 0; padding: 0; }
+  .home-more { padding-bottom: 23px; }
+  .home-secondary { grid-template-columns: 1fr; gap: 10px; }
+  .home-lower { grid-template-columns: 1fr; gap: 15px; }
+  .home-lower > section + section { border: 0; padding: 0; }
+  .home-about { margin-top: 22px; }
+}
 """
 
 
@@ -736,73 +897,181 @@ def follow_block():
 
 # ------------------------------------------------------------------ pages
 
+# Homepage redesign (Dec 13, 2026), adapted from Pavel's ChatGPT
+# mockup. The mockup is a layout and visual-language reference only:
+# every editorial string below comes verbatim from a schema v4
+# manifest. Weather and travel are still prose, so no temperatures,
+# routes, statuses, icons, or check times are parsed or invented.
+# About occupies the future calendar's sidebar space. Secondary
+# Local/U.S. stories are heading-only in this first preview, as in
+# the mockup; flipping this one switch adds their summaries.
+HOME_SECONDARY_SUMMARIES = False
+
+
+def _home_source(source, inline=False):
+    if not source or not source.get("url"):
+        return ""
+    cls = "home-source home-source-inline" if inline else "home-source"
+    label = f'({source["name"]})' if inline else source["name"]
+    return f'<a class="{cls}" href="{esc(source["url"])}">{esc_text(label)}</a>'
+
+
+def _home_story(story, summary=True):
+    parts = [f'<h3>{esc_text(story["headline"])}</h3>']
+    if summary:
+        credit = _home_source(story.get("source"), inline=True)
+        parts.append(f'<p>{esc_text(story["summary"])}'
+                     + (f' {credit}' if credit else '') + '</p>')
+    else:
+        credit = _home_source(story.get("source"))
+        if credit:
+            parts.append(credit)
+    return "\n".join(parts)
+
+
+def _home_stories(stories):
+    """Every manifest story: the first with its summary, the rest in
+    the mockup's secondary grid (heading-only unless the switch above
+    is flipped)."""
+    if not stories:
+        return ""
+    parts = [_home_story(stories[0], summary=True)]
+    if len(stories) > 1:
+        cards = "\n".join(
+            '<div>\n' + _home_story(s, HOME_SECONDARY_SUMMARIES) + '\n</div>'
+            for s in stories[1:])
+        parts.append(f'<div class="home-secondary">\n{cards}\n</div>')
+    return "\n".join(parts)
+
+
+def _home_recent_card(ep):
+    day = date_cls.fromisoformat(ep["date"])
+    parts = [
+        '<article class="home-episode-card">',
+        f'<time class="home-episode-date" datetime="{ep["date"]}">'
+        f'{day.strftime("%a")} &middot; {day.strftime("%b %-d")}</time>',
+        f'<h3><a href="/episodes/{ep["date"]}/">'
+        f'{esc_text(ep["top_story_full"]["headline"])}</a></h3>',
+    ]
+    news = [s["headline"] for s in ep["local_stories"] + ep["us_stories"]
+            if s.get("headline")]
+    if news:
+        parts.append('<p class="home-roundup">'
+                     + " • ".join(esc_text(h) for h in news) + '</p>')
+    feature = ep["feature"] or {}
+    if feature.get("name") and feature.get("headline"):
+        parts.append(
+            '<div class="home-episode-feature">'
+            f'<p class="home-label">{esc_text(feature["name"])}</p>'
+            f'<h4>{esc_text(feature["headline"])}</h4></div>')
+    parts.append('</article>')
+    return "\n".join(parts)
+
+
 def render_home(episodes):
     latest = episodes[0]
-    # The lead edition's news takes the hierarchy treatment
-    # (Pavel, Dec 9, 2026): the flat first-line summary paragraph
-    # is replaced by the shared hierarchy block rendered from the
-    # manifest — News block and feature — above the Weather &
-    # travel section, which keeps its own presentation below,
-    # untouched. The Recent episodes list below takes
-    # the compact list design (list_entry), capped at the four most
-    # recent past episodes and closed by an "All episodes" link.
-    lead_block = story_sections_html(
-        latest["top_story_full"], latest["local_stories"],
-        latest["us_stories"], latest["world_stories"],
-        latest["feature"], "      ")
-    lead_summary = lead_block
-    weather = latest["weather"]
-    travel = latest["travel"]
-    cond = ""
-    if weather is not None:
-        cond += f"""
-        <div>
-          <dt><a href="/episodes/{latest["date"]}/#weather">Weather</a></dt>
-          <dd>{esc_text(weather)}</dd>
-        </div>"""
-    if travel is not None:
-        cond += f"""
-        <div>
-          <dt><a href="/episodes/{latest["date"]}/#travel">Travel</a></dt>
-          <dd>{esc_text(travel)}</dd>
-        </div>"""
-    if weather is None or travel is None:
-        warn(f"home conditions panel: missing Weather/Travel field in "
+    top = latest["top_story_full"]
+    feature = latest["feature"] or {}
+    feature_html = ""
+    if feature.get("name") and feature.get("text"):
+        credit = _home_source(feature.get("source"), inline=True)
+        feature_html = f"""
+          <section class="home-feature" aria-labelledby="home-feature-title">
+            <p class="home-label">{esc_text(feature["name"])}</p>
+            <h2 id="home-feature-title">{esc_text(feature.get("headline") or feature["name"])}</h2>
+            <p>{esc_text(feature["text"])}{' ' + credit if credit else ''}</p>
+          </section>"""
+    sidebar = []
+    if latest["weather"]:
+        sidebar.append(f"""
+          <section class="home-weather" aria-labelledby="home-weather-title">
+            <h2 id="home-weather-title">Island weather</h2>
+            <p>{esc_text(latest["weather"])}</p>
+          </section>""")
+    if latest["travel"]:
+        day = date_cls.fromisoformat(latest["date"])
+        sidebar.append(f"""
+          <section class="home-travel" aria-labelledby="home-travel-title">
+            <h2 id="home-travel-title">Travel</h2>
+            <p class="home-asof">From the {day.strftime("%b %-d")} morning briefing</p>
+            <p class="home-prose">{esc_text(latest["travel"])}</p>
+          </section>""")
+    if latest["weather"] is None or latest["travel"] is None:
+        warn(f"home conditions: missing Weather/Travel field in "
              f"{latest['date']} manifest")
-    recent = "\n".join(list_entry(ep) for ep in episodes[1:5])
+    # The Friday mockup has neither segment; both stay on the page.
+    if latest["coming_up"]:
+        sidebar.append(f"""
+          <section class="home-sidebar-note" aria-labelledby="home-coming-title">
+            <h2 id="home-coming-title">Coming up on Whidbey</h2>
+            <p>{esc_text(latest["coming_up"])}</p>
+          </section>""")
+    if latest["almanac"]:
+        sidebar.append(f"""
+          <section class="home-sidebar-note" aria-labelledby="home-almanac-title">
+            <h2 id="home-almanac-title">Almanac</h2>
+            <p>{esc_text(latest["almanac"])}</p>
+          </section>""")
+    sidebar.append(f"""
+          <section class="home-about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            <p>{esc_text(ABOUT_TEXT)}</p>
+          </section>""")
+    world = "\n".join(f'<li>{esc_text(t)}</li>'
+                      for t in latest["world_stories"])
+    recent = "\n".join(_home_recent_card(ep) for ep in episodes[1:5])
+    top_credit = _home_source(top.get("source"))
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
-  <main id="main" class="wrap" tabindex="-1">
-    <article class="lead" aria-labelledby="latest-title">
-      <p class="kicker">Latest edition &middot; Episode {latest["episode"]}</p>
-      {meta_line(latest)}
-      <h1 id="latest-title">{esc_text(latest["title"])}</h1>
-{lead_summary}
+  <main id="main" class="wrap home" tabindex="-1">
+    <div class="home-edition"><span class="home-label">Latest edition</span><time datetime="{latest["date"]}">{long_date(latest["date"])}</time><span class="home-sep">&middot;</span><span>Episode {latest["episode"]}</span></div>
+    <div class="home-grid">
+      <section class="home-lead" aria-labelledby="latest-title">
+        <p class="home-label">Top story</p>
+        <h1 id="latest-title">{esc_text(top["headline"])}</h1>
+        <p class="home-dek">{esc_text(top["summary"])}{' ' + top_credit if top_credit else ''}</p>
+        <div class="home-player">
+          <div class="home-player-head"><strong>Listen to the briefing</strong><span class="home-duration">{mmss(latest["duration"])}</span></div>
 {audio_element(latest)}
-{listen_actions(latest, include_episode_link=True)}
-    </article>
-
-    <section class="conditions" aria-labelledby="conditions-title">
-      <h2 id="conditions-title">Weather &amp; travel</h2>
-      <p>Conditions from the <time datetime="{latest["date"]}">{long_date(latest["date"])}</time> briefing.</p>
-      <dl>{cond}
-      </dl>
-    </section>
-
-    <div class="home-sections">
-      <section id="episodes" aria-labelledby="recent-title">
-        <h2 id="recent-title">Recent episodes</h2>
-        <ol class="edition-list" role="list">
+        </div>
+        <div class="home-listen">
+          <a class="home-transcript" href="/episodes/{latest["date"]}/">Read the transcript</a>
+          <div class="home-platforms" aria-label="Follow the podcast">
+            <strong>Follow</strong>
+            <a href="{APPLE}">Apple Podcasts</a>
+            <a href="{SPOTIFY}">Spotify</a>
+            <a href="{AMAZON}">Amazon Music</a>
+            <a href="{RSS}">RSS</a>
+          </div>
+        </div>{feature_html}
+      </section>
+      <div class="home-sidebar">{''.join(sidebar)}
+      </div>
+      <div class="home-more">
+        <section class="home-section home-local" aria-labelledby="home-local-title">
+          <h2 id="home-local-title">Around Whidbey</h2>
+{_home_stories(latest["local_stories"])}
+        </section>
+        <div class="home-lower">
+          <section class="home-digest" aria-labelledby="home-us-title">
+            <h2 id="home-us-title">U.S. News</h2>
+{_home_stories(latest["us_stories"])}
+          </section>
+          <section class="home-digest" aria-labelledby="home-world-title">
+            <h2 id="home-world-title">World News</h2>
+            <ul>
+{world}
+            </ul>
+          </section>
+        </div>
+        <section class="home-recent" id="episodes" aria-labelledby="recent-title">
+          <h2 id="recent-title">Recent episodes</h2>
+          <div class="home-episode-list">
 {recent}
-        </ol>
-        <p class="all-episodes"><a href="/episodes/">All episodes</a></p>
-      </section>
-
-      <section id="about" class="about" aria-labelledby="about-title">
-        <h2 id="about-title">About the show</h2>
-        <p>{esc_text(ABOUT_TEXT)}</p>
-{follow_block()}
-      </section>
+          </div>
+          <p class="home-all"><a href="/episodes/">All episodes</a></p>
+        </section>
+      </div>
     </div>
   </main>
 

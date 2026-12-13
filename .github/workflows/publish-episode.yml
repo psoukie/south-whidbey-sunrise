@@ -1,18 +1,16 @@
 name: publish-episode
 
-# Publish automation, build mode (Stage B, Dec 2026). Replaces the
-# placement-mode workflow committed Dec 7, 2026. Inert until dispatched:
-# no schedule trigger; dispatch requires the scoped PAT.
-# Triggered only by workflow_dispatch (an event, never a schedule).
+# Publish automation. Inert until dispatched: no schedule trigger;
+# dispatch requires the scoped PAT. Triggered only by workflow_dispatch
+# (an event, never a schedule).
 #
-# The staged package is now the episode package — episode.json (the
-# manifest) plus transcript.vtt and transcript.txt; the MP3 is already
-# in R2 under its final key. This job files the manifest into the
-# repo's content store (episodes/<date>/episode.json) and runs the repo
-# builder (builder/), which regenerates feed.xml and the whole site
-# from the accumulated manifests. A guard then checks the builder's
-# rendered transcripts for the episode against the staged package
-# copies; a mismatch fails the run before anything is committed.
+# Publication freezes an episode. The staged package is episode.json,
+# the VM-rendered rss-item.xml for that one episode, and its transcripts;
+# the MP3 is already in R2 under its final key. This job files the
+# manifest, inserts the item at the top of the existing feed.xml without
+# re-rendering published episodes, and builds the website from the
+# accumulated manifests. A guard checks the builder's rendered
+# transcripts against the staged copies before anything is committed.
 on:
   workflow_dispatch:
     inputs:
@@ -53,6 +51,7 @@ jobs:
           test -f /tmp/staging/manifest.json
           grep -q "\"date\": \"$EP_DATE\"" /tmp/staging/manifest.json
           test -f /tmp/staging/package/episode.json
+          test -f /tmp/staging/package/rss-item.xml
           test -f /tmp/staging/package/transcript.vtt
           test -f /tmp/staging/package/transcript.txt
 
@@ -64,10 +63,10 @@ jobs:
           mkdir -p "episodes/$EP_DATE"
           cp /tmp/staging/package/episode.json "episodes/$EP_DATE/episode.json"
 
-      - name: Build feed and site from the manifests
+      - name: Insert the new feed item and build the site
         run: |
           set -euo pipefail
-          python3 builder/build_feed.py feed.xml
+          python3 builder/insert_feed_item.py /tmp/staging/package/rss-item.xml /tmp/staging/package/episode.json feed.xml
           python3 builder/build_site.py
 
       - name: Guard — builder transcripts match the staged package

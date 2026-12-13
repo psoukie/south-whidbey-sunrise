@@ -357,18 +357,30 @@ html {
 .home-sidebar-note { margin-top: 22px; border-top: 1px solid var(--home-rule); padding-top: 10px; }
 .home-about { margin-top: 25px; border-top: 2px solid var(--navy); padding-top: 12px; }
 .home-about h2 { margin-bottom: 8px; }
+/* U.S. and World are one newspaper block, not two independent
+   columns: the stories flow in reading order and the browser
+   balances the two columns, so a four-story U.S. day does not
+   leave World stranded over white space. */
 .home-lower {
   margin-top: 25px; border-top: 2px solid var(--navy);
-  display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
+  columns: 2; column-gap: 26px;
+  column-rule: 1px solid var(--home-rule);
   padding: 17px 0 23px;
 }
-.home-lower > section + section { border-left: 1px solid var(--home-rule); padding-left: 20px; }
+.home-lower > section + section { margin-top: 22px; }
 .home-lower h2, .home-recent h2 { font-size: 1.5625rem; margin-bottom: 8px; }
+.home-lower h2 { break-after: avoid; }
 .home-lower h3 { font-size: 1.25rem; margin-bottom: 5px; }
+.home-digest-story { break-inside: avoid; }
+.home-digest-story + .home-digest-story {
+  margin-top: 14px; border-top: 1px solid var(--home-rule);
+  padding-top: 9px;
+}
+.home-digest-story + .home-digest-story h3 { font-size: 1.125rem; }
+.home-world { break-inside: avoid; }
 .home-lower ul { margin: 0; padding-left: 17px; }
+.home-lower li { break-inside: avoid; }
 .home-lower li + li { margin-top: 4px; }
-.home-digest .home-secondary { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
-.home-digest .home-secondary h3 { font-size: 1.125rem; }
 /* Short episode listing, shared by Recent episodes and the
    archive: date slug, linked top headline (the whole card is the
    target), bullet-joined roundup, then the feature slug and
@@ -425,8 +437,7 @@ html {
   .home-more { order: 3; padding-bottom: 23px; }
   .home-sidebar > .home-about { order: 4; }
   .home-secondary { grid-template-columns: 1fr; gap: 10px; }
-  .home-lower { grid-template-columns: 1fr; gap: 15px; }
-  .home-lower > section + section { border: 0; padding: 0; }
+  .home-lower { columns: 1; }
   .home-about { margin-top: 22px; }
   .home h1 { font-size: 2rem; }
   .home h2 { font-size: 1.44rem; }
@@ -438,7 +449,7 @@ html {
   .home-lower h2, .home-recent h2 { font-size: 1.25rem; }
   .home-lower h3 { font-size: 1.1875rem; }
   .home-secondary h3 { font-size: 1.1875rem; }
-  .home-digest .home-secondary h3 { font-size: 1.125rem; }
+  .home-digest-story + .home-digest-story h3 { font-size: 1.125rem; }
   .home .chapter-nav h2, .home .transcript h2 { font-size: 1.25rem; }
   .home .transcript h3 { font-size: 1.125rem; }
 }

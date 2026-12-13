@@ -36,10 +36,14 @@ APPLE = "https://podcasts.apple.com/us/podcast/south-whidbey-sunrise/id683939089
 SPOTIFY = "https://open.spotify.com/show/2NDxscDAvsZ0L2NNaIwzkB"
 AMAZON = "https://music.amazon.com/podcasts/58d64354-d76d-48ee-adb2-8b4102a3e04a/south-whidbey-sunrise"
 RSS = "https://southwhidbeysunrise.com/feed.xml"
-ABOUT_TEXT = (
+ABOUT_PARAGRAPHS = (
     "South Whidbey Sunrise is a weekday morning newscast with the day's "
     "essential briefing in under ten minutes, focused on the south end of "
-    "Whidbey Island, Washington."
+    "Whidbey Island, Washington.",
+    "The website content and newscast audio are created and produced by "
+    "Parker, a Muse AI, from credited public sources; the voices are "
+    "synthetic. Program format, website design direction, music, and "
+    "episode reviews by Pavel Soukenik.",
 )
 
 WARNINGS = []
@@ -795,10 +799,12 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
             <p>{esc_text(ep["almanac"])}</p>
           </section>""")
     if latest:
+        about = "\n            ".join(
+            f"<p>{esc_text(p)}</p>" for p in ABOUT_PARAGRAPHS)
         sidebar.append(f"""
           <section class="home-about" id="about" aria-labelledby="about-title">
             <h2 id="about-title">About</h2>
-            <p>{esc_text(ABOUT_TEXT)}</p>
+            {about}
           </section>""")
     world = "\n".join(f'<li>{esc_text(t)}</li>'
                       for t in ep["world_stories"])

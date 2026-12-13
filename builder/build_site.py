@@ -514,18 +514,30 @@ html {
 .home-sidebar-note { margin-top: 22px; border-top: 1px solid var(--home-rule); padding-top: 10px; }
 .home-about { margin-top: 25px; border-top: 2px solid var(--navy); padding-top: 12px; }
 .home-about h2 { margin-bottom: 8px; }
+/* U.S. and World are one newspaper block, not two independent
+   columns: the stories flow in reading order and the browser
+   balances the two columns, so a four-story U.S. day does not
+   leave World stranded over white space. */
 .home-lower {
   margin-top: 25px; border-top: 2px solid var(--navy);
-  display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
+  columns: 2; column-gap: 26px;
+  column-rule: 1px solid var(--home-rule);
   padding: 17px 0 23px;
 }
-.home-lower > section + section { border-left: 1px solid var(--home-rule); padding-left: 20px; }
+.home-lower > section + section { margin-top: 22px; }
 .home-lower h2, .home-recent h2 { font-size: 1.5625rem; margin-bottom: 8px; }
+.home-lower h2 { break-after: avoid; }
 .home-lower h3 { font-size: 1.25rem; margin-bottom: 5px; }
+.home-digest-story { break-inside: avoid; }
+.home-digest-story + .home-digest-story {
+  margin-top: 14px; border-top: 1px solid var(--home-rule);
+  padding-top: 9px;
+}
+.home-digest-story + .home-digest-story h3 { font-size: 1.125rem; }
+.home-world { break-inside: avoid; }
 .home-lower ul { margin: 0; padding-left: 17px; }
+.home-lower li { break-inside: avoid; }
 .home-lower li + li { margin-top: 4px; }
-.home-digest .home-secondary { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
-.home-digest .home-secondary h3 { font-size: 1.125rem; }
 /* Short episode listing, shared by Recent episodes and the
    archive: date slug, linked top headline (the whole card is the
    target), bullet-joined roundup, then the feature slug and
@@ -582,8 +594,7 @@ html {
   .home-more { order: 3; padding-bottom: 23px; }
   .home-sidebar > .home-about { order: 4; }
   .home-secondary { grid-template-columns: 1fr; gap: 10px; }
-  .home-lower { grid-template-columns: 1fr; gap: 15px; }
-  .home-lower > section + section { border: 0; padding: 0; }
+  .home-lower { columns: 1; }
   .home-about { margin-top: 22px; }
   .home h1 { font-size: 2rem; }
   .home h2 { font-size: 1.44rem; }
@@ -595,7 +606,7 @@ html {
   .home-lower h2, .home-recent h2 { font-size: 1.25rem; }
   .home-lower h3 { font-size: 1.1875rem; }
   .home-secondary h3 { font-size: 1.1875rem; }
-  .home-digest .home-secondary h3 { font-size: 1.125rem; }
+  .home-digest-story + .home-digest-story h3 { font-size: 1.125rem; }
   .home .chapter-nav h2, .home .transcript h2 { font-size: 1.25rem; }
   .home .transcript h3 { font-size: 1.125rem; }
 }
@@ -701,6 +712,14 @@ def _home_stories(stories):
     return "\n".join(parts)
 
 
+def _home_digest_stories(stories):
+    """U.S. stories as unbreakable units for the shared U.S./World
+    multi-column block."""
+    return "\n".join(
+        '<div class="home-digest-story">\n' + _home_story(s) + '\n</div>'
+        for s in stories)
+
+
 def short_episode_card(ep, heading_level=3, include_year=False):
     """The short episode listing shared by Recent episodes and the
     archive. The archive adds the year to its date slug."""
@@ -730,10 +749,10 @@ def short_episode_card(ep, heading_level=3, include_year=False):
     return "\n".join(parts)
 
 def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
-    """One edition in the redesign layout, shared by the homepage
-    (the latest edition, with About and Recent episodes) and the
-    episode pages (previous editions, with the Almanac, every U.S.
-    summary, and the credits at the end)."""
+    """One edition in the redesign layout, at full parity on the
+    homepage (the latest edition, plus About and Recent episodes)
+    and the episode pages (previous editions, plus the credits at
+    the end, chapters, and transcript)."""
     top = ep["top_story_full"]
     feature = ep["feature"] or {}
     feature_html = ""
@@ -769,18 +788,17 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
             <h2 id="home-coming-title">Coming up on Whidbey</h2>
             <p>{esc_text(ep["coming_up"])}</p>
           </section>""")
-    if latest:
-        # Coming up stays on the homepage; the Almanac does not.
-        sidebar.append(f"""
-          <section class="home-about" id="about" aria-labelledby="about-title">
-            <h2 id="about-title">About</h2>
-            <p>{esc_text(ABOUT_TEXT)}</p>
-          </section>""")
-    elif ep["almanac"]:
+    if ep["almanac"]:
         sidebar.append(f"""
           <section class="home-sidebar-note" aria-labelledby="home-almanac-title">
             <h2 id="home-almanac-title">Almanac</h2>
             <p>{esc_text(ep["almanac"])}</p>
+          </section>""")
+    if latest:
+        sidebar.append(f"""
+          <section class="home-about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            <p>{esc_text(ABOUT_TEXT)}</p>
           </section>""")
     world = "\n".join(f'<li>{esc_text(t)}</li>'
                       for t in ep["world_stories"])
@@ -809,9 +827,9 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
         <div class="home-lower">
           <section class="home-digest" aria-labelledby="home-us-title">
             <h2 id="home-us-title">U.S. News</h2>
-{_home_stories(ep["us_stories"])}
+{_home_digest_stories(ep["us_stories"])}
           </section>
-          <section class="home-digest" aria-labelledby="home-world-title">
+          <section class="home-digest home-world" aria-labelledby="home-world-title">
             <h2 id="home-world-title">World News</h2>
             <ul>
 {world}

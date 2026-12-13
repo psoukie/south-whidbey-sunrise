@@ -547,14 +547,14 @@ html {
 }
 .home h1 {
   font-size: clamp(2.25rem,5vw,4.5rem); line-height: 1.01;
-  letter-spacing: -.042em; max-width: 20ch; text-wrap: balance;
+  letter-spacing: -.042em; max-inline-size: none; text-wrap: wrap;
   margin: 11px 0 13px;
 }
 .home h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.018em; }
 .home h3 { font-size: 24px; line-height: 1.14; letter-spacing: -.012em; }
 .home-dek { max-width: 56ch; font-size: 17px; line-height: 1.53; color: var(--home-ink); }
 .home-source { color: #52667c; font: 500 12px/1.4 var(--sans); }
-.home-source-inline { font: inherit; }
+.home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
 .home-player {
   margin: 28px 0 13px; background: var(--navy); color: var(--paper);
@@ -602,7 +602,7 @@ html {
 .home-secondary h3 {
   font-size: 19px; border-top: 1px solid var(--home-rule); padding-top: 9px;
 }
-.home-secondary .home-source { display: inline-block; margin-top: 4px; }
+.home-secondary > div > .home-source { display: inline-block; margin-top: 4px; }
 .home-secondary p { margin-top: 5px; }
 .home-weather {
   background: var(--mist); padding: 15px 19px 13px;
@@ -663,7 +663,6 @@ html {
   .home-edition { padding-top: 15px; }
   .home-grid { display: block; padding: 0 0 27px; }
   .home-lead { padding: 19px 0 23px; }
-  .home h1 { max-width: 18ch; }
   .home-sidebar { border: 0; padding: 0; }
   .home-more { padding-bottom: 23px; }
   .home-secondary { grid-template-columns: 1fr; gap: 10px; }
@@ -902,10 +901,9 @@ def follow_block():
 # every editorial string below comes verbatim from a schema v4
 # manifest. Weather and travel are still prose, so no temperatures,
 # routes, statuses, icons, or check times are parsed or invented.
-# About occupies the future calendar's sidebar space. Secondary
-# Local/U.S. stories are heading-only in this first preview, as in
-# the mockup; flipping this one switch adds their summaries.
-HOME_SECONDARY_SUMMARIES = False
+# About occupies the future calendar's sidebar space. Every Local
+# story carries its manifest summary; secondary U.S. stories remain
+# heading-only for now.
 
 
 def _home_source(source, inline=False):
@@ -929,16 +927,16 @@ def _home_story(story, summary=True):
     return "\n".join(parts)
 
 
-def _home_stories(stories):
+def _home_stories(stories, secondary_summaries=False):
     """Every manifest story: the first with its summary, the rest in
-    the mockup's secondary grid (heading-only unless the switch above
-    is flipped)."""
+    the mockup's secondary grid, with summaries where the section
+    calls for them."""
     if not stories:
         return ""
     parts = [_home_story(stories[0], summary=True)]
     if len(stories) > 1:
         cards = "\n".join(
-            '<div>\n' + _home_story(s, HOME_SECONDARY_SUMMARIES) + '\n</div>'
+            '<div>\n' + _home_story(s, secondary_summaries) + '\n</div>'
             for s in stories[1:])
         parts.append(f'<div class="home-secondary">\n{cards}\n</div>')
     return "\n".join(parts)
@@ -1050,7 +1048,7 @@ def render_home(episodes):
       <div class="home-more">
         <section class="home-section home-local" aria-labelledby="home-local-title">
           <h2 id="home-local-title">Around Whidbey</h2>
-{_home_stories(latest["local_stories"])}
+{_home_stories(latest["local_stories"], secondary_summaries=True)}
         </section>
         <div class="home-lower">
           <section class="home-digest" aria-labelledby="home-us-title">

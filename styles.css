@@ -393,20 +393,9 @@ html {
 .home-source { color: #52667c; font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
-.home-player {
-  margin: 28px 0 13px; background: var(--navy); color: var(--paper);
-  padding: 11px 14px 14px; max-width: 580px;
-}
-.home-player-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 12px; margin-bottom: 8px;
-}
-.home-player strong { font-size: 14px; }
-.home-duration { font: 650 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
-.home-player audio { margin: 0; inline-size: 100%; }
 .home-listen {
   display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 7px 14px; font-size: 13px;
+  gap: 7px 14px; font-size: 13px; margin-top: 13px;
 }
 .home-transcript { font-weight: 750; margin-right: 3px; }
 .home-transcript:hover { color: #205d91; }

@@ -455,23 +455,21 @@ html {
 .home-source { color: var(--home-muted); font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
-.home-listen {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 7px 14px; font-size: 13px; margin-top: 13px;
+/* One quiet text line under the player: transcript first, then
+   the podcast services as plain links. No pills or icons. */
+.home-listen { font-size: 13px; margin-top: 13px; color: var(--home-ink); }
+.home-listen a {
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: var(--home-rule); text-underline-offset: .18em;
 }
-.home-transcript { font-weight: 750; margin-right: 3px; }
-.home-transcript:hover { color: #205d91; }
-.home-platforms {
-  display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline;
-  color: var(--home-ink);
+.home-listen a:hover, .home-listen a:focus-visible {
+  color: var(--navy); text-decoration-color: currentColor;
 }
-.home-platforms strong { font-size: 12px; margin-right: 2px; }
-.home-platforms a {
-  padding: 3px 8px; background: var(--mist); color: var(--navy);
-  border-radius: 4px; font-weight: 650; white-space: nowrap;
-  text-decoration: none;
-}
-.home-platforms a:hover { background: #d1e5f6; color: #174e7a; }
+.home-transcript { font-weight: 700; color: var(--navy); }
+.home-also { color: var(--home-muted); margin-left: 14px; }
+.home-also a { color: var(--home-ink); }
+.home-service { white-space: nowrap; }
+.home-service .home-sep { color: var(--home-muted); }
 /* A newspaper department, not a callout: thick-thin double rule,
    then slug, headline, and text. */
 .home-feature {
@@ -496,7 +494,6 @@ html {
 .home-secondary h3 {
   font-size: 1.1875rem; border-top: 1px solid var(--home-rule); padding-top: 9px;
 }
-.home-secondary > div > .home-source { display: inline-block; margin-top: 4px; }
 .home-secondary p { margin-top: 5px; }
 .home-weather {
   background: color-mix(in srgb, var(--gold) 14%, var(--paper));
@@ -674,43 +671,32 @@ def audio_element(ep):
 # manifest. Weather and travel are still prose, so no temperatures,
 # routes, statuses, icons, or check times are parsed or invented.
 # About occupies the future calendar's sidebar space. Every Local
-# story carries its manifest summary; secondary U.S. stories remain
-# heading-only on the homepage for now; episode pages show
-# every summary.
+# story, Local and U.S. alike, carries its manifest summary.
 
 
-def _home_source(source, inline=False):
+def _home_source(source):
     if not source or not source.get("url"):
         return ""
-    cls = "home-source home-source-inline" if inline else "home-source"
-    label = f'({source["name"]})' if inline else source["name"]
-    return f'<a class="{cls}" href="{esc(source["url"])}">{esc_text(label)}</a>'
+    return (f'<a class="home-source home-source-inline" '
+            f'href="{esc(source["url"])}">({esc_text(source["name"])})</a>')
 
 
-def _home_story(story, summary=True):
-    parts = [f'<h3>{esc_text(story["headline"])}</h3>']
-    if summary:
-        credit = _home_source(story.get("source"), inline=True)
-        parts.append(f'<p>{esc_text(story["summary"])}'
-                     + (f' {credit}' if credit else '') + '</p>')
-    else:
-        credit = _home_source(story.get("source"))
-        if credit:
-            parts.append(credit)
-    return "\n".join(parts)
+def _home_story(story):
+    credit = _home_source(story.get("source"))
+    return (f'<h3>{esc_text(story["headline"])}</h3>\n'
+            f'<p>{esc_text(story["summary"])}'
+            + (f' {credit}' if credit else '') + '</p>')
 
 
-def _home_stories(stories, secondary_summaries=False):
-    """Every manifest story: the first with its summary, the rest in
-    the mockup's secondary grid, with summaries where the section
-    calls for them."""
+def _home_stories(stories):
+    """Every manifest story with its summary: the first in full,
+    the rest in the mockup's secondary grid."""
     if not stories:
         return ""
-    parts = [_home_story(stories[0], summary=True)]
+    parts = [_home_story(stories[0])]
     if len(stories) > 1:
         cards = "\n".join(
-            '<div>\n' + _home_story(s, secondary_summaries) + '\n</div>'
-            for s in stories[1:])
+            '<div>\n' + _home_story(s) + '\n</div>' for s in stories[1:])
         parts.append(f'<div class="home-secondary">\n{cards}\n</div>')
     return "\n".join(parts)
 
@@ -752,7 +738,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
     feature = ep["feature"] or {}
     feature_html = ""
     if feature.get("name") and feature.get("text"):
-        credit = _home_source(feature.get("source"), inline=True)
+        credit = _home_source(feature.get("source"))
         feature_html = f"""
           <section class="home-feature" aria-labelledby="home-feature-title">
             <p class="home-label">{esc_text(feature["name"])}</p>
@@ -798,7 +784,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
           </section>""")
     world = "\n".join(f'<li>{esc_text(t)}</li>'
                       for t in ep["world_stories"])
-    top_credit = _home_source(top.get("source"), inline=True)
+    top_credit = _home_source(top.get("source"))
     label = ('<span class="home-label">Latest edition</span>'
              if latest else "")
     runtime = ("" if latest else
@@ -811,28 +797,19 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
         <h1 id="edition-title">{esc_text(top["headline"])}</h1>
         <p class="home-dek">{esc_text(top["summary"])}{' ' + top_credit if top_credit else ''}</p>
 {audio_element(ep)}
-        <div class="home-listen">
-          <a class="home-transcript" href="{transcript_href}">Read the transcript</a>
-          <div class="home-platforms" aria-label="Follow the podcast">
-            <strong>Follow</strong>
-            <a href="{APPLE}">Apple Podcasts</a>
-            <a href="{SPOTIFY}">Spotify</a>
-            <a href="{AMAZON}">Amazon Music</a>
-            <a href="{RSS}">RSS</a>
-          </div>
-        </div>{feature_html}
+        <p class="home-listen"><a class="home-transcript" href="{transcript_href}">Read the transcript</a><span class="home-also">Also on <span class="home-service"><a href="{APPLE}">Apple Podcasts</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{SPOTIFY}">Spotify</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{AMAZON}">Amazon Music</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{RSS}">RSS</a></span></span></p>{feature_html}
       </section>
       <div class="home-sidebar">{''.join(sidebar)}
       </div>
       <div class="home-more">
         <section class="home-section home-local" aria-labelledby="home-local-title">
           <h2 id="home-local-title">Around Whidbey</h2>
-{_home_stories(ep["local_stories"], secondary_summaries=True)}
+{_home_stories(ep["local_stories"])}
         </section>
         <div class="home-lower">
           <section class="home-digest" aria-labelledby="home-us-title">
             <h2 id="home-us-title">U.S. News</h2>
-{_home_stories(ep["us_stories"], secondary_summaries=not latest)}
+{_home_stories(ep["us_stories"])}
           </section>
           <section class="home-digest" aria-labelledby="home-world-title">
             <h2 id="home-world-title">World News</h2>

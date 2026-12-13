@@ -661,10 +661,15 @@ html {
 .home-all { margin-top: 16px; font-size: 13px; font-weight: 700; }
 @media(max-width:760px) {
   .home-edition { padding-top: 15px; }
-  .home-grid { display: block; padding: 0 0 27px; }
-  .home-lead { padding: 19px 0 23px; }
-  .home-sidebar { border: 0; padding: 0; }
-  .home-more { padding-bottom: 23px; }
+  /* About lives in the desktop sidebar; on mobile the sidebar's
+     plain wrapper dissolves so its sections can be ordered, with
+     About last. No duplicated content, no JavaScript. */
+  .home-grid { display: flex; flex-direction: column; padding: 0 0 27px; }
+  .home-lead { order: 1; padding: 19px 0 23px; }
+  .home-sidebar { display: contents; }
+  .home-sidebar > * { order: 2; }
+  .home-more { order: 3; padding-bottom: 23px; }
+  .home-sidebar > .home-about { order: 4; }
   .home-secondary { grid-template-columns: 1fr; gap: 10px; }
   .home-lower { grid-template-columns: 1fr; gap: 15px; }
   .home-lower > section + section { border: 0; padding: 0; }

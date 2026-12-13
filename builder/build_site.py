@@ -151,12 +151,6 @@ def runtime_text(duration):
     return f"{round(duration / 60)} min"
 
 
-def meta_line(ep):
-    return (f'<p class="meta"><time datetime="{ep["date"]}">'
-            f'{long_date(ep["date"])}</time>'
-            f'<time datetime="{iso_dur(ep["duration"])}">'
-            f'{runtime_text(ep["duration"])}</time></p>')
-
 
 # --------------------------------------------------------------- templates
 
@@ -297,7 +291,6 @@ APPEND_CSS = """
 /* Build-out additions: audio player, episode description measure,
    archive spacing, previous/next navigation. */
 audio { display: block; inline-size: 100%; margin-block-start: 1.25rem; }
-.ep-desc { max-inline-size: 68ch; }
 .episode-nav {
   display: flex;
   flex-wrap: wrap;
@@ -415,29 +408,12 @@ html {
 /* Anchors land below the pinned mini bar, not under it. */
 [id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }
 
-/* Episode hierarchy (Dec 9, 2026): the slug / headline / summary /
-   source-credit story blocks on the episode pages' summary
-   sections. Every rule is scoped to the new
-   component classes, which the home page never carries, so nothing
-   here reaches it. The slug is body size — a label, not a heading —
-   set in caps by text-transform; the headline takes the serif at
-   h4 size; stories breathe at the archive's established rhythm. */
-.story-sections { margin-block-start: 1rem; }
-.episode-head .story-sections { max-inline-size: 68ch; margin-block-end: 0.85rem; }
-.story + .story, .news-block + .story { margin-block-start: 1.15rem; }
-.story-slug { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.story-headline {
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  line-height: 1.2;
-  margin-block: 0.2rem 0.35rem;
-}
-.world-list { margin: 0; padding-inline-start: 1.25rem; }
-.world-list li + li { margin-block-start: 0.3rem; }
-
 /* Homepage redesign (Dec 13, 2026): visual language adapted from
-   Pavel's ChatGPT mockup, scoped to .home; the short episode
-   listing below is shared with the archive page. */
+   Pavel's ChatGPT mockup, scoped to .home. Episode pages reuse the
+   same .home edition layout as previous editions, and the short
+   episode listing below is shared with the archive page. Headline
+   sizes are in rem and no root font size is set, so they
+   intentionally follow the reader's browser/root preference. */
 :root {
   --home-ink: #344963;
   --home-muted: #6b7f94;
@@ -469,12 +445,12 @@ html {
   border-left: 1px solid var(--home-rule); padding-left: 24px;
 }
 .home h1 {
-  font-size: clamp(2.25rem,5vw,4.5rem); line-height: 1.01;
-  letter-spacing: -.042em; max-inline-size: none; text-wrap: wrap;
+  font-size: 2.5rem; line-height: 1.08;
+  letter-spacing: -.03em; max-inline-size: none; text-wrap: wrap;
   margin: 11px 0 13px;
 }
-.home h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.018em; }
-.home h3 { font-size: 24px; line-height: 1.14; letter-spacing: -.012em; }
+.home h2 { font-size: 1.8rem; line-height: 1.12; letter-spacing: -.018em; }
+.home h3 { font-size: 1.5rem; line-height: 1.14; letter-spacing: -.012em; }
 .home-dek { max-width: 56ch; font-size: 17px; line-height: 1.53; color: var(--home-ink); }
 .home-source { color: var(--home-muted); font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
@@ -507,18 +483,18 @@ html {
   border-top: 1px solid var(--navy);
 }
 .home-feature .home-label { margin-bottom: 5px; }
-.home-feature h2 { font-size: 27px; margin-bottom: 5px; }
+.home-feature h2 { font-size: 1.7rem; margin-bottom: 5px; }
 .home-feature p { font-size: 14px; color: var(--home-ink); }
 .home-section { margin-top: 29px; padding-top: 10px; border-top: 2px solid var(--navy); }
 .home-section h2 { margin-bottom: 13px; }
 .home-section p, .home-digest p, .home-digest li { font-size: 14px; color: var(--home-ink); }
-.home-local h3 { font-size: 26px; }
+.home-local h3 { font-size: 1.625rem; }
 .home-local p { margin-top: 6px; max-width: 64ch; }
 .home-secondary {
   display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px;
 }
 .home-secondary h3 {
-  font-size: 19px; border-top: 1px solid var(--home-rule); padding-top: 9px;
+  font-size: 1.1875rem; border-top: 1px solid var(--home-rule); padding-top: 9px;
 }
 .home-secondary > div > .home-source { display: inline-block; margin-top: 4px; }
 .home-secondary p { margin-top: 5px; }
@@ -527,7 +503,7 @@ html {
   padding: 15px 19px 13px;
   border-top: 3px solid color-mix(in srgb, var(--gold) 58%, var(--home-rule));
 }
-.home-weather h2, .home-travel h2, .home-sidebar-note h2, .home-about h2 { font-size: 26px; }
+.home-weather h2, .home-travel h2, .home-sidebar-note h2, .home-about h2 { font-size: 1.625rem; }
 .home-weather p, .home-travel p, .home-sidebar-note p, .home-about p {
   font-size: 13px; color: var(--home-ink); margin-top: 8px;
 }
@@ -547,12 +523,12 @@ html {
   padding: 17px 0 23px;
 }
 .home-lower > section + section { border-left: 1px solid var(--home-rule); padding-left: 20px; }
-.home-lower h2, .home-recent h2 { font-size: 25px; margin-bottom: 8px; }
-.home-lower h3 { font-size: 20px; margin-bottom: 5px; }
+.home-lower h2, .home-recent h2 { font-size: 1.5625rem; margin-bottom: 8px; }
+.home-lower h3 { font-size: 1.25rem; margin-bottom: 5px; }
 .home-lower ul { margin: 0; padding-left: 17px; }
 .home-lower li + li { margin-top: 4px; }
 .home-digest .home-secondary { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
-.home-digest .home-secondary h3 { font-size: 18px; }
+.home-digest .home-secondary h3 { font-size: 1.125rem; }
 /* Short episode listing, shared by Recent episodes and the
    archive: date slug, linked top headline (the whole card is the
    target), bullet-joined roundup, then the feature slug and
@@ -575,7 +551,7 @@ html {
   font: 600 11px var(--sans); text-transform: uppercase;
 }
 .episode-card > h2, .episode-card > h3 {
-  font: 700 16px/1.4 var(--serif); letter-spacing: normal;
+  font: 700 1rem/1.4 var(--serif); letter-spacing: normal;
 }
 .episode-card > :is(h2, h3) a { text-decoration: none; }
 .episode-card > :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; }
@@ -588,8 +564,15 @@ html {
   margin-bottom: 3px; font: 750 10px/1.4 var(--sans);
   letter-spacing: .13em; text-transform: uppercase; color: var(--home-ink);
 }
-.episode-feature :is(h3, h4) { margin: 0; font: 700 14px/1.3 var(--serif); }
+.episode-feature :is(h3, h4) { margin: 0; font: 700 .875rem/1.3 var(--serif); }
 .home-all { margin-top: 16px; font-size: 13px; font-weight: 700; }
+.edition-credits {
+  margin-top: 25px; padding-top: 12px;
+  border-top: 1px solid var(--home-rule);
+  font-size: 13px; color: var(--home-ink);
+}
+.home .chapter-nav h2, .home .transcript h2 { font-size: 1.5625rem; }
+.home .transcript h3 { font-size: 1.25rem; }
 @media(max-width:760px) {
   .home-edition { padding-top: 15px; }
   /* About lives in the desktop sidebar; on mobile the sidebar's
@@ -605,6 +588,19 @@ html {
   .home-lower { grid-template-columns: 1fr; gap: 15px; }
   .home-lower > section + section { border: 0; padding: 0; }
   .home-about { margin-top: 22px; }
+  .home h1 { font-size: 2rem; }
+  .home h2 { font-size: 1.44rem; }
+  .home h3 { font-size: 1.25rem; }
+  .home-feature h2 { font-size: 1.36rem; }
+  .home-local h3 { font-size: 1.3rem; }
+  .home-weather h2, .home-travel h2, .home-sidebar-note h2,
+  .home-about h2 { font-size: 1.3rem; }
+  .home-lower h2, .home-recent h2 { font-size: 1.25rem; }
+  .home-lower h3 { font-size: 1.1875rem; }
+  .home-secondary h3 { font-size: 1.1875rem; }
+  .home-digest .home-secondary h3 { font-size: 1.125rem; }
+  .home .chapter-nav h2, .home .transcript h2 { font-size: 1.25rem; }
+  .home .transcript h3 { font-size: 1.125rem; }
 }
 """
 
@@ -664,118 +660,10 @@ def masthead(current):
 """
 
 
-def listen_actions(ep, include_episode_link):
-    links = [
-        f'<a href="{APPLE}">Apple Podcasts</a>',
-        f'<a href="{SPOTIFY}">Spotify</a>',
-        f'<a href="{AMAZON}">Amazon Music</a>',
-        f'<a href="{RSS}">RSS</a>',
-    ]
-    if include_episode_link:
-        links.append(
-            f'<a href="/episodes/{ep["date"]}/">Summary &amp; transcript</a>')
-    return ('      <div class="actions">\n        '
-            + "\n        ".join(links) + "\n      </div>")
-
-
 def audio_element(ep):
     return (f'      <audio controls preload="none" src="{esc(ep["audio_url"])}">'
             f'<a href="{esc(ep["audio_url"])}">Download the episode audio (MP3)</a>'
             f'</audio>')
-
-
-# ------------------------------------------------------ story hierarchy
-# The hierarchy presentation (Pavel, Dec 9, 2026), shared by the
-# episode pages' summary sections and the home page's lead edition: a News
-# block in which the Top Story and each Local and U.S. story renders
-# as a body-size slug (TOP STORY / LOCAL NEWS / U.S. NEWS — the slug
-# repeats per story), its newspaper headline as a heading, its
-# summary, and its source credit as a parenthetical linked name
-# right after the summary. World News is the exception: one heading,
-# then the world items as a bullet list — no per-story headings, no
-# credits. The day's feature follows the News block in the same form,
-# captioned by its name.
-
-def _credit_html(source):
-    """A story's source credit: the parenthetical linked publication
-    name, e.g. (<a href="…">South Whidbey Record</a>)."""
-    if not source:
-        return ""
-    return (f' (<a href="{esc(source["url"])}">'
-            f'{esc_text(source["name"])}</a>)')
-
-
-def _story_html(slug_label, story, indent):
-    """One story: slug, headline heading, summary with its credit.
-    Schema v4 stories always carry headline, summary, and source."""
-    lines = [f'{indent}<div class="story">',
-             f'{indent}  <p class="story-slug">{esc_text(slug_label)}</p>']
-    if story.get("headline"):
-        lines.append(
-            f'{indent}  <h4 class="story-headline">'
-            f'{esc_text(story["headline"])}</h4>')
-    lines.append(
-        f'{indent}  <p>{esc_text(story["summary"])}'
-        f'{_credit_html(story.get("source"))}</p>')
-    lines.append(f'{indent}</div>')
-    return "\n".join(lines)
-
-
-def _world_html(items, indent):
-    lis = "".join(f'\n{indent}    <li>{esc_text(text)}</li>'
-                  for text in items)
-    return (f'{indent}<div class="story story-world">\n'
-            f'{indent}  <h4 class="story-headline">World News</h4>\n'
-            f'{indent}  <ul class="world-list">{lis}\n'
-            f'{indent}  </ul>\n'
-            f'{indent}</div>')
-
-
-def story_sections_html(top_story, local, us, world, feature, indent):
-    """The full hierarchy block for one episode: the News block
-    (Top Story, Local stories, U.S. stories, World News) followed by
-    the feature. Empty sections are omitted; returns "" when the
-    episode carries nothing at all."""
-    stories = []
-    if top_story:
-        stories.append(_story_html("Top Story", top_story, indent + "  "))
-    for story in local:
-        stories.append(_story_html("Local News", story, indent + "  "))
-    for story in us:
-        stories.append(_story_html("U.S. News", story, indent + "  "))
-    if world:
-        stories.append(_world_html(world, indent + "  "))
-    parts = []
-    if stories:
-        parts.append(f'{indent}<div class="news-block">\n'
-                     + "\n".join(stories)
-                     + f'\n{indent}</div>')
-    if feature and feature.get("name") and feature.get("text"):
-        feat = {"headline": feature.get("headline"),
-                "summary": feature["text"],
-                "source": feature.get("source")}
-        parts.append(_story_html(feature["name"], feat, indent))
-    return "\n".join(parts)
-
-
-
-def episode_sections_html(ep, indent):
-    """The hierarchy block, directly from the manifest's stories."""
-    return story_sections_html(
-        ep["top_story_full"], ep["local_stories"], ep["us_stories"],
-        ep["world_stories"], ep["feature"], indent)
-
-
-def follow_block():
-    return f"""        <nav class="follow" aria-labelledby="follow-title">
-          <h3 id="follow-title">Listen &amp; follow</h3>
-          <ul class="link-list" role="list">
-            <li><a href="{APPLE}">Apple Podcasts</a></li>
-            <li><a href="{SPOTIFY}">Spotify</a></li>
-            <li><a href="{AMAZON}">Amazon Music</a></li>
-            <li><a href="{RSS}">RSS</a></li>
-          </ul>
-        </nav>"""
 
 
 # ------------------------------------------------------------------ pages
@@ -787,7 +675,8 @@ def follow_block():
 # routes, statuses, icons, or check times are parsed or invented.
 # About occupies the future calendar's sidebar space. Every Local
 # story carries its manifest summary; secondary U.S. stories remain
-# heading-only for now.
+# heading-only on the homepage for now; episode pages show
+# every summary.
 
 
 def _home_source(source, inline=False):
@@ -854,10 +743,13 @@ def short_episode_card(ep, heading_level=3, include_year=False):
     parts.append('</article>')
     return "\n".join(parts)
 
-def render_home(episodes):
-    latest = episodes[0]
-    top = latest["top_story_full"]
-    feature = latest["feature"] or {}
+def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
+    """One edition in the redesign layout, shared by the homepage
+    (the latest edition, with About and Recent episodes) and the
+    episode pages (previous editions, with the Almanac, every U.S.
+    summary, and the credits at the end)."""
+    top = ep["top_story_full"]
+    feature = ep["feature"] or {}
     feature_html = ""
     if feature.get("name") and feature.get("text"):
         credit = _home_source(feature.get("source"), inline=True)
@@ -868,51 +760,59 @@ def render_home(episodes):
             <p>{esc_text(feature["text"])}{' ' + credit if credit else ''}</p>
           </section>"""
     sidebar = []
-    if latest["weather"]:
+    if ep["weather"]:
         sidebar.append(f"""
           <section class="home-weather" aria-labelledby="home-weather-title">
             <h2 id="home-weather-title">Island weather</h2>
-            <p>{esc_text(latest["weather"])}</p>
+            <p>{esc_text(ep["weather"])}</p>
           </section>""")
-    if latest["travel"]:
-        day = date_cls.fromisoformat(latest["date"])
+    if ep["travel"]:
+        day = date_cls.fromisoformat(ep["date"])
         sidebar.append(f"""
           <section class="home-travel" aria-labelledby="home-travel-title">
             <h2 id="home-travel-title">Travel</h2>
             <p class="home-asof">From the {day.strftime("%b %-d")} morning briefing</p>
-            <p class="home-prose">{esc_text(latest["travel"])}</p>
+            <p class="home-prose">{esc_text(ep["travel"])}</p>
           </section>""")
-    if latest["weather"] is None or latest["travel"] is None:
-        warn(f"home conditions: missing Weather/Travel field in "
-             f"{latest['date']} manifest")
-    # Coming up stays on the homepage; the Almanac does not.
-    if latest["coming_up"]:
+    if ep["weather"] is None or ep["travel"] is None:
+        warn(f"edition conditions: missing Weather/Travel field in "
+             f"{ep['date']} manifest")
+    if ep["coming_up"]:
         sidebar.append(f"""
           <section class="home-sidebar-note" aria-labelledby="home-coming-title">
             <h2 id="home-coming-title">Coming up on Whidbey</h2>
-            <p>{esc_text(latest["coming_up"])}</p>
+            <p>{esc_text(ep["coming_up"])}</p>
           </section>""")
-    sidebar.append(f"""
+    if latest:
+        # Coming up stays on the homepage; the Almanac does not.
+        sidebar.append(f"""
           <section class="home-about" id="about" aria-labelledby="about-title">
             <h2 id="about-title">About</h2>
             <p>{esc_text(ABOUT_TEXT)}</p>
           </section>""")
+    elif ep["almanac"]:
+        sidebar.append(f"""
+          <section class="home-sidebar-note" aria-labelledby="home-almanac-title">
+            <h2 id="home-almanac-title">Almanac</h2>
+            <p>{esc_text(ep["almanac"])}</p>
+          </section>""")
     world = "\n".join(f'<li>{esc_text(t)}</li>'
-                      for t in latest["world_stories"])
-    recent = "\n".join(short_episode_card(ep) for ep in episodes[1:5])
-    top_credit = _home_source(top.get("source"))
-    return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
-{masthead("home")}
-  <main id="main" class="wrap home" tabindex="-1">
-    <div class="home-edition"><span class="home-label">Latest edition</span><time datetime="{latest["date"]}">{long_date(latest["date"])}</time><span class="home-sep">&middot;</span><span>Episode {latest["episode"]}</span></div>
+                      for t in ep["world_stories"])
+    top_credit = _home_source(top.get("source"), inline=True)
+    label = ('<span class="home-label">Latest edition</span>'
+             if latest else "")
+    runtime = ("" if latest else
+               f'<span class="home-sep">&middot;</span>'
+               f'<span>{runtime_text(ep["duration"])}</span>')
+    return f"""    <div class="home-edition">{label}<time datetime="{ep["date"]}">{long_date(ep["date"])}</time><span class="home-sep">&middot;</span><span>Episode {ep["episode"]}</span>{runtime}</div>
     <div class="home-grid">
-      <section class="home-lead" aria-labelledby="latest-title">
+      <section class="home-lead" aria-labelledby="edition-title">
         <p class="home-label">Top story</p>
-        <h1 id="latest-title">{esc_text(top["headline"])}</h1>
+        <h1 id="edition-title">{esc_text(top["headline"])}</h1>
         <p class="home-dek">{esc_text(top["summary"])}{' ' + top_credit if top_credit else ''}</p>
-{audio_element(latest)}
+{audio_element(ep)}
         <div class="home-listen">
-          <a class="home-transcript" href="/episodes/{latest["date"]}/">Read the transcript</a>
+          <a class="home-transcript" href="{transcript_href}">Read the transcript</a>
           <div class="home-platforms" aria-label="Follow the podcast">
             <strong>Follow</strong>
             <a href="{APPLE}">Apple Podcasts</a>
@@ -927,12 +827,12 @@ def render_home(episodes):
       <div class="home-more">
         <section class="home-section home-local" aria-labelledby="home-local-title">
           <h2 id="home-local-title">Around Whidbey</h2>
-{_home_stories(latest["local_stories"], secondary_summaries=True)}
+{_home_stories(ep["local_stories"], secondary_summaries=True)}
         </section>
         <div class="home-lower">
           <section class="home-digest" aria-labelledby="home-us-title">
             <h2 id="home-us-title">U.S. News</h2>
-{_home_stories(latest["us_stories"])}
+{_home_stories(ep["us_stories"], secondary_summaries=not latest)}
           </section>
           <section class="home-digest" aria-labelledby="home-world-title">
             <h2 id="home-world-title">World News</h2>
@@ -940,16 +840,29 @@ def render_home(episodes):
 {world}
             </ul>
           </section>
-        </div>
+        </div>{tail_html}
+      </div>
+    </div>"""
+
+
+def render_home(episodes):
+    latest = episodes[0]
+    recent = "\n".join(short_episode_card(ep) for ep in episodes[1:5])
+    tail = f"""
         <section class="home-recent" id="episodes" aria-labelledby="recent-title">
           <h2 id="recent-title">Recent episodes</h2>
           <div class="episode-list">
 {recent}
           </div>
           <p class="home-all"><a href="/episodes/">All episodes</a></p>
-        </section>
-      </div>
-    </div>
+        </section>"""
+    edition = render_edition(
+        latest, latest=True,
+        transcript_href=f"/episodes/{latest['date']}/", tail_html=tail)
+    return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
+{masthead("home")}
+  <main id="main" class="wrap home" tabindex="-1">
+{edition}
   </main>
 
   <footer class="footer"><div class="wrap">Langley &middot; Clinton &middot; Freeland &middot; Coupeville</div></footer>
@@ -982,16 +895,13 @@ def render_archive(episodes):
 
 
 def render_episode_page(ep, newer, older):
-    # Credits from show configuration, the manifest hierarchy, then
-    # the Almanac. Weather, Travel and Coming up on Whidbey remain in
-    # the feed description and chapter sections, not this summary.
-    block = episode_sections_html(ep, "          ")
-    header_parts = [f'<p class="ep-desc">{esc_text(EPISODE_CREDITS)}</p>',
-                    f'<div class="story-sections">\n{block}\n        </div>']
-    if ep["almanac"]:
-        header_parts.append(
-            f'<p class="ep-desc">Almanac: {esc_text(ep["almanac"])}</p>')
-    desc_paras = "\n        ".join(header_parts)
+    # A previous edition in the homepage layout: weather, travel,
+    # Coming up and the Almanac reinstated, every summary, and the
+    # standing credits quietly at the end of the edition summary.
+    credits = (f'\n        <p class="edition-credits">'
+               f'{esc_text(EPISODE_CREDITS)}</p>')
+    edition = render_edition(
+        ep, transcript_href="#transcript-title", tail_html=credits)
     rail = ""
     sections = ""
     for c in ep["chapters"]:
@@ -1024,16 +934,9 @@ def render_episode_page(ep, newer, older):
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
     return f"""{head(ep["title"], summary)}
 {masthead("episode")}
-  <main id="main" class="wrap" tabindex="-1">
-    <article aria-labelledby="episode-title">
-      <header class="lead episode-head">
-        <p class="kicker">Episode {ep["episode"]}</p>
-        {meta_line(ep)}
-        <h1 id="episode-title">{esc_text(ep["title"])}</h1>
-        {desc_paras}
-{audio_element(ep)}
-{listen_actions(ep, include_episode_link=False)}
-      </header>
+  <main id="main" class="wrap home" tabindex="-1">
+    <article aria-labelledby="edition-title">
+{edition}
 
       <div class="episode-layout">
         <nav class="chapter-nav" aria-labelledby="chapters-title">

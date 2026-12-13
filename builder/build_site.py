@@ -517,7 +517,6 @@ html {
 .home {
   --home-ink: #344963;
   --home-rule: #bdcad6;
-  --home-green: #e7ede3;
   --home-green-rule: #a3b59d;
   line-height: 1.5;
 }
@@ -556,20 +555,9 @@ html {
 .home-source { color: #52667c; font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
-.home-player {
-  margin: 28px 0 13px; background: var(--navy); color: var(--paper);
-  padding: 11px 14px 14px; max-width: 580px;
-}
-.home-player-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 12px; margin-bottom: 8px;
-}
-.home-player strong { font-size: 14px; }
-.home-duration { font: 650 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
-.home-player audio { margin: 0; inline-size: 100%; }
 .home-listen {
   display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 7px 14px; font-size: 13px;
+  gap: 7px 14px; font-size: 13px; margin-top: 13px;
 }
 .home-transcript { font-weight: 750; margin-right: 3px; }
 .home-transcript:hover { color: #205d91; }
@@ -584,9 +572,15 @@ html {
   text-decoration: none;
 }
 .home-platforms a:hover { background: #d1e5f6; color: #174e7a; }
+/* A newspaper department, not a callout: thick-thin double rule,
+   then slug, headline, and text. */
 .home-feature {
-  margin-top: 34px; padding: 15px 17px 17px;
-  border-left: 4px solid var(--home-green-rule); background: var(--home-green);
+  position: relative; margin-top: 34px; padding-top: 13px;
+  border-top: 3px solid var(--navy);
+}
+.home-feature::before {
+  content: ""; position: absolute; top: 2px; left: 0; right: 0;
+  border-top: 1px solid var(--navy);
 }
 .home-feature .home-label { margin-bottom: 5px; }
 .home-feature h2 { font-size: 27px; margin-bottom: 5px; }
@@ -1002,18 +996,12 @@ def render_home(episodes):
     if latest["weather"] is None or latest["travel"] is None:
         warn(f"home conditions: missing Weather/Travel field in "
              f"{latest['date']} manifest")
-    # The Friday mockup has neither segment; both stay on the page.
+    # Coming up stays on the homepage; the Almanac does not.
     if latest["coming_up"]:
         sidebar.append(f"""
           <section class="home-sidebar-note" aria-labelledby="home-coming-title">
             <h2 id="home-coming-title">Coming up on Whidbey</h2>
             <p>{esc_text(latest["coming_up"])}</p>
-          </section>""")
-    if latest["almanac"]:
-        sidebar.append(f"""
-          <section class="home-sidebar-note" aria-labelledby="home-almanac-title">
-            <h2 id="home-almanac-title">Almanac</h2>
-            <p>{esc_text(latest["almanac"])}</p>
           </section>""")
     sidebar.append(f"""
           <section class="home-about" id="about" aria-labelledby="about-title">
@@ -1033,10 +1021,7 @@ def render_home(episodes):
         <p class="home-label">Top story</p>
         <h1 id="latest-title">{esc_text(top["headline"])}</h1>
         <p class="home-dek">{esc_text(top["summary"])}{' ' + top_credit if top_credit else ''}</p>
-        <div class="home-player">
-          <div class="home-player-head"><strong>Listen to the briefing</strong><span class="home-duration">{mmss(latest["duration"])}</span></div>
 {audio_element(latest)}
-        </div>
         <div class="home-listen">
           <a class="home-transcript" href="/episodes/{latest["date"]}/">Read the transcript</a>
           <div class="home-platforms" aria-label="Follow the podcast">

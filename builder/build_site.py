@@ -862,7 +862,8 @@ def render_home(episodes):
         </section>"""
     edition = render_edition(
         latest, latest=True,
-        transcript_href=f"/episodes/{latest['date']}/", tail_html=tail)
+        transcript_href=f"/episodes/{latest['date']}/#transcript-title",
+        tail_html=tail)
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
   <main id="main" class="wrap home" tabindex="-1">

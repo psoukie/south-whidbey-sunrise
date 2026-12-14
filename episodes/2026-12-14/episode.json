@@ -1,0 +1,172 @@
+{
+ "schema": 4,
+ "date": "2026-12-14",
+ "episode": 14,
+ "title": "South Whidbey Sunrise — Monday, December 14, 2026",
+ "guid": "bb0f4ee9-bd71-4a43-bfa2-23ba1a7b50ed",
+ "pubDate": "Mon, 14 Dec 2026 14:12:17 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-14.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-14.mp3",
+  "length": 4825147,
+  "durationSeconds": 567
+ },
+ "topStory": {
+  "summary": "Wind advisory for Island County 4 to 11 PM today, south winds 20 to 30 mph with gusts up to 50, rain following tonight",
+  "headline": "Gusts to 50 mph expected this evening",
+  "source": {
+   "name": "JustAbouts",
+   "url": "https://justabouts.com/camano-stanwood-arlington-wind-advisory-december-14-2026/"
+  }
+ },
+ "weather": "Mostly dry today, high near 53; rain tonight, a quarter to half an inch, low around 42; Tuesday mostly sunny, high 49; Wednesday rain likely late, high 47",
+ "headlines": {
+  "local": [
+   {
+    "summary": "Port of South Whidbey fairgrounds housing zoning resurfaces in Langley, no specific development proposed, $150,000 feasibility grant runs to October 2027",
+    "headline": "Fairgrounds housing question returns to Langley",
+    "source": {
+     "name": "Voter Interests",
+     "url": "https://voterinterests.com/langley-shelved-fairgrounds-housing-proposal-resurfaces/"
+    }
+   },
+   {
+    "summary": "County jail site validation Wednesday, Oak Harbor scoring highest at $120.6 million to $149.9 million, no decision made",
+    "headline": "Oak Harbor leads jail site scoring",
+    "source": {
+     "name": "OpenWashington",
+     "url": "https://islandcounty.openwashington.org/meetings/2026-12-16-board-of-county-commissioners-work-sessions-work-dec-16-2026-0cc6739b-d526-4ed2-8d08-e965f8258eb0"
+    }
+   },
+   {
+    "summary": "County Public Works seeks authority Wednesday to apply for a state grant for an elevated Mutiny Bay boat ramp",
+    "headline": "County seeks Mutiny Bay ramp grant",
+    "source": {
+     "name": "JustAbouts",
+     "url": "https://justabouts.com/mutiny-bay-boat-ramp-island-county-grant-application-december-2026/"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "Senate passes stopgap spending 82–14 and Trump signs it, funding most federal agencies through March 19",
+    "headline": "Shutdown averted through March 19",
+    "source": {
+     "name": "USA TODAY",
+     "url": "https://www.usatoday.com/story/news/politics/2026/12/11/congress-avert-shutdown-governmetn-funding/93191093007/"
+    }
+   },
+   {
+    "summary": "Social Security cuts connections with state unemployment systems after cyberattacks affecting more than a dozen states",
+    "headline": "Cyberattacks sever unemployment system links",
+    "source": {
+     "name": "CNN",
+     "url": "https://www.cnn.com/2026/12/12/politics/cyberattacks-social-security-administration-cuts-off-states?cid=external-feeds_iluminar_meta"
+    }
+   }
+  ],
+  "world": [
+   "Earthquake in northwestern China kills at least 62 people, dozens believed trapped",
+   "Two day G20 summit opens in the Miami area with Xi Jinping attending",
+   "Serbia crews work through rubble after munitions plant blasts near Belgrade kill 14"
+  ]
+ },
+ "comingUp": "Quilled cards at Freeland Library Wednesday; Wizard of Oz in Freeland Friday; Bayview Holiday Market and Whidbey Island Orchestra Saturday; Meerkerk solstice stroll Sunday",
+ "travel": "No ferry or Sounder N Line disruption posted just after 6 AM, Salish elevator out; no I-5 or 405 crashes listed; southbound 405 in Bellevue closes around midnight tonight",
+ "feature": {
+  "name": "Sports",
+  "text": "Seahawks beat the Giants 38–10 and hold the NFC final wild card spot; Kraken lose in overtime and head on the road; Washington draws Arizona State in the Independence Bowl",
+  "headline": "Seahawks hold final wild card spot",
+  "source": {
+   "name": "Reuters",
+   "url": "https://www.reuters.com/sports/nfl/seahawks-down-giants-improve-position-nfc-playoff-race--flm-2026-12-14/"
+  }
+ },
+ "almanac": "Sunset at 4:16 PM in Langley, eight hours and twenty-four minutes of daylight, a week from the solstice",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Monday, December 14th. I'm Clara Bennett. Welcome to South Whidbey Sunrise.",
+    "A wind advisory takes effect for Island County at four o'clock this afternoon until eleven tonight. The National Weather Service expects south winds of twenty to thirty miles an hour, with gusts up to fifty. The advisory covers Langley and Freeland, along with the rest of the county. Gusts that strong can bring down tree limbs, cause a few power outages, and blow unsecured objects around. Driving may also be difficult, especially for taller vehicles. The wind arrives late in the day, and rain follows tonight, so this morning is the time to secure anything loose outside and charge phones and flashlights, just in case. Marina will have the full forecast, and we will check the ferries and roads later in the program.",
+    "Here's Marina Solberg with the weather."
+   ]
+  },
+  {
+   "start": "00:00:58",
+   "startSeconds": 58,
+   "title": "Weather",
+   "paragraphs": [
+    "In the forecast as of about six o'clock this morning, most of today stays dry. There's only a slight chance of rain, skies stay mostly cloudy, and the high reaches near fifty-three. The south wind builds through the afternoon, and that wind advisory runs from four until eleven tonight, with gusts up to fifty miles an hour.",
+    "Tonight the rain arrives in earnest, mainly before four in the morning. A quarter to half an inch is possible, and the low falls to around forty-two as the wind turns westerly after midnight.",
+    "Tuesday is the calm day of the week: mostly sunny, with a high near forty-nine, and a cold night down to around thirty-seven. Wednesday clouds back over, and rain is likely again by late afternoon, with a high near forty-seven.",
+    "Over to Daniel for the local news."
+   ]
+  },
+  {
+   "start": "00:01:46",
+   "startSeconds": 106,
+   "title": "News",
+   "paragraphs": [
+    "In local news, a proposal to allow multifamily housing at the Whidbey Island Fairgrounds in Langley is back before the city, two years after it was shelved. Voter Interests reports that Community Planning Director Meredith Penny told the City Council last week that no specific development is under consideration. A zoning amendment would simply let the Port of South Whidbey apply for one later. Port Executive Director Jim Pivarnik says the zoning has to allow housing before the port can spend the rest of a one hundred fifty thousand dollar county feasibility grant, which runs until October 2027. He cited workforce housing needs and said the port does not intend to displace the fair. Housing, if it ever comes, could sit south of Fairgrounds Road or as a second story on an existing building. The city will now examine how the change interacts with Langley's income limits for housing on public land.",
+    "Island County commissioners get a progress report Wednesday on a site for a new county jail. The work session takes no votes, and no decision has been made. An Oak Harbor site is currently scoring highest, with conceptual construction costs between about one hundred twenty-one million and one hundred fifty million dollars. Open questions include sewer extension and annexation, industrial zoning restrictions on jail occupancy, and possible soil contamination. Consultants want more validation work before commissioners choose a site.",
+    "Also Wednesday, Island County Public Works asks commissioners for authority to apply for a state boating facilities grant for Mutiny Bay. The money would go toward an elevated ramp to restore boat launch access on South Whidbey, where sand has accumulated up to eight feet at the existing ramp. This is an application only. There is no grant award, construction date, or reopening yet.",
+    "In national news, the federal government stays open. The Senate passed the House stopgap spending bill eighty-two to fourteen on Friday, hours before the midnight shutdown deadline, and President Trump said Saturday that he had signed it. USA TODAY reports the measure funds most federal agencies through March 19th. A larger year end package was abandoned, so Congress faces another funding deadline in March.",
+    "The Social Security Administration has temporarily cut its computer connections with state unemployment insurance systems after a wave of cyberattacks. CNN reports the attacks began December 4th, that more than a dozen states had at least one portal affected, and that unemployment systems were still offline Saturday in at least Kansas, Maryland, Missouri, and Texas. A former Labor Department official says the cutoff is most likely to slow verification of new claims, and less likely to affect continuing payments. The federal government has opened a criminal investigation, and Social Security has not said how long the suspension will last.",
+    "In world news headlines. An earthquake in northwestern China early Monday killed at least sixty-two people, with dozens believed trapped.",
+    "The two day G20 summit opens today in the Miami area, with China's Xi Jinping attending.",
+    "Crews in Serbia are working through rubble after Saturday blasts at a munitions plant near Belgrade killed fourteen people.",
+    "Tom Erickson has what's coming up on Whidbey."
+   ]
+  },
+  {
+   "start": "00:05:18",
+   "startSeconds": 318,
+   "title": "Coming up on Whidbey",
+   "paragraphs": [
+    "On Wednesday morning, Freeland Library hosts Connecting Through Crafts from ten to eleven thirty. This week it's paper quilled greeting cards, with supplies, coffee, and tea provided.",
+    "Friday at one, Whidbey Telecom's business offices on Main Street in Freeland screen the 1939 Wizard of Oz, with Island Senior Resources. Popcorn and refreshments are free, and no ticket is required.",
+    "Saturday is a full one. The Bayview Farmers Holiday Market runs from ten to three, with local crafts, seasonal treats, and farm goods. Then at three, the Whidbey Island Orchestra plays its holiday concert at Island Church in Langley, including Tchaikovsky's Nutcracker Suite and Sleigh Ride.",
+    "And Sunday, Meerkerk Gardens in Greenbank offers a guided solstice stroll from one to two thirty. It's fifteen dollars, children under thirteen are free, and leashed dogs are welcome. Also Sunday, Hierophant Meadery in Freeland holds a winter solstice gathering from two to eight, with live music, a Yule log, and wood fired pizza.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:06:27",
+   "startSeconds": 387,
+   "title": "Travel",
+   "paragraphs": [
+    "Here's travel as of just after six o'clock this morning. Both Whidbey ferries are running without a posted disruption. No alert is listed for the Clinton Mukilteo route, and no tidal cancellation was found in today's Coupeville Port Townsend alerts. One note on that route: the Salish passenger elevator is out of service, though crew can assist passengers by a small freight elevator.",
+    "The Sounder N Line shows no delay or service change this morning. No crashes or closures were listed on Interstate 5 between Everett and the airport, or on 405, at check time.",
+    "One closure to plan around tonight: southbound 405 closes from Interstate 90 to Coal Creek Parkway in Bellevue around midnight until four Tuesday morning, with lanes starting to close at nine. And with this evening's wind, check ferry alerts again before a late sailing.",
+    "Molly Hoyle has the sports."
+   ]
+  },
+  {
+   "start": "00:07:23",
+   "startSeconds": 443,
+   "title": "Sports",
+   "paragraphs": [
+    "The Seahawks are in the playoff picture. Seattle beat the New York Giants thirty-eight to ten on Sunday, a week after routing Dallas thirty-six to ten. Sam Darnold threw five touchdown passes, three of them to Jaxon Smith Njigba, who caught seven passes for one hundred seventy-one yards, including an eighty-nine yard score in the fourth quarter. Seattle is eight and five, and Buffalo's late forty to thirty-seven win at Green Bay Sunday night left the Seahawks holding the NFC's final wild card spot, a game ahead of the Packers with four to play. Next, Seattle is at Philadelphia on Saturday, at two o'clock Pacific.",
+    "The Kraken's winless skid reached three games Saturday. Nashville won three to two in overtime at Climate Pledge Arena, with former Kraken Shane Wright tying the game late in the third. Seattle now heads out on the road, starting Tuesday at Nashville, then Columbus Thursday and Pittsburgh Friday.",
+    "Baseball is frozen. The major league lockout that began December 2nd has stopped free agency and trades, Mariners included, and the league and the players' union meet again Thursday.",
+    "In college sports, Ohio State receiver Jeremiah Smith won the Heisman Trophy Saturday. Closer to home, twenty-second ranked Washington will play Arizona State in the Independence Bowl on Tuesday, December 22nd, in Shreveport. And in men's basketball, Washington lost to twelfth ranked UCLA ninety-one to seventy-eight on Sunday. The Huskies face Baylor Saturday evening at Climate Pledge Arena."
+   ]
+  },
+  {
+   "start": "00:08:57",
+   "startSeconds": 537,
+   "title": "Closing",
+   "paragraphs": [
+    "Sunset in Langley today is at four sixteen this afternoon. That gives us just eight hours and twenty-four minutes of daylight, one week from the winter solstice.",
+    "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at money and markets. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-14/transcript.vtt",
+  "txt": "episodes/2026-12-14/transcript.txt"
+ }
+}

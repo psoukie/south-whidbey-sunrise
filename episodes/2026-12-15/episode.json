@@ -1,0 +1,173 @@
+{
+ "schema": 4,
+ "date": "2026-12-15",
+ "episode": 15,
+ "title": "South Whidbey Sunrise — Tuesday, December 15, 2026",
+ "guid": "93edf96b-67fc-4de8-afa0-856943a74262",
+ "pubDate": "Tue, 15 Dec 2026 14:12:40 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-15.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-15.mp3",
+  "length": 5304647,
+  "durationSeconds": 627
+ },
+ "topStory": {
+  "summary": "Monday night wind gusts to 56 mph at Whidbey Island Naval Air Station, Island County outages about 900 customers by 3 AM, mostly Oak Harbor and Langley",
+  "headline": "Wind leaves about 900 without power",
+  "source": {
+   "name": "Outage Desk",
+   "url": "https://theoutagedesk.com/live/pse-outage-island-wa-2026-12-14/"
+  }
+ },
+ "weather": "Partly cloudy today, high near 49, low around 40 tonight; rain Wednesday, high 45; showers Thursday, high 49, rain and wind Thursday night",
+ "headlines": {
+  "local": [
+   {
+    "summary": "Board of Health votes today on 2027 policy docket, scoping kratom and concentrated 7-OH retail restrictions with 2028 adoption target",
+    "headline": "Health board scopes kratom restrictions",
+    "source": {
+     "name": "AgendaTrace",
+     "url": "https://agendatrace.com/reports/island-county-wa-2026-12-15-whfx"
+    }
+   },
+   {
+    "summary": "Commissioners meet today in Janet St. Clair's last week, legislative priorities and tourism contracts on consent, offices closed December 21 to January 4",
+    "headline": "St. Clair's last week on the board",
+    "source": {
+     "name": "Island County",
+     "url": "https://content.govdelivery.com/accounts/WACOISLAND/bulletins/4361a1f"
+    }
+   },
+   {
+    "summary": "Governor Ferguson's proposed budget expected Friday, addressing an expected $4 billion gap concentrated in 2028",
+    "headline": "Ferguson budget expected Friday",
+    "source": {
+     "name": "Association of Washington Cities",
+     "url": "https://wacities.org/advocacy/News/advocacy-news/2026/12/11/governor-s-proposed-budget-expected-this-week"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "Federal judge strikes immigration and election conditions from roughly $2 billion in FEMA grants, Washington among 25 plaintiff states",
+    "headline": "Judge strikes conditions from FEMA grants",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/legal/government/us-judge-blocks-trump-administrations-election-immigration-conditions-2026-12-14/"
+    }
+   },
+   {
+    "summary": "United States signs G20 trade agreements with India and Vietnam, India expecting 17% tariff and Vietnam eliminating nearly all tariffs",
+    "headline": "Trade deals signed with India, Vietnam",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/world/india/india-says-us-trade-deal-will-benefit-textiles-drugs-farm-exports-2026-12-15/"
+    }
+   }
+  ],
+  "world": [
+   "Russia and Ukraine agree to a Christmas ceasefire December 24 to 26, Trump announces and Zelenskyy confirms",
+   "Russia and Ukraine to hold a major prisoner of war exchange in Belarus Tuesday and Wednesday, Belta reports",
+   "Trump meets Xi Jinping today as the trade truce nears its January 10 deadline"
+  ]
+ },
+ "comingUp": "Langley Library early release Wednesday; Starry Eyed Christmas at the Clyde Thursday; Clinton piano concert Friday; dollhouse tour and Celtic Christmas Saturday",
+ "travel": "No ferry alerts posted just after 6 AM, both Mukilteo Clinton boats listed despite Monday crew warning, Salish elevator back; Sounder N Line clear of alerts; I-5 not fully verified, disabled vehicle on 405 ramp in Renton",
+ "feature": {
+  "name": "Money and Markets",
+  "text": "S&P 500 closes Monday at 6,984.58, below 7,000 and in correction territory after the Fed hike, 3.7% inflation and AI financing worries; mortgages at 7.23%",
+  "headline": "S&P 500 slips into correction",
+  "source": {
+   "name": "Associated Press",
+   "url": "https://www.barchart.com/story/news/9268358/sp-500-drops-1-2-after-an-early-gain-for-us-stocks-quickly-evaporates"
+  }
+ },
+ "almanac": "Eleven foot tide rise at Sandy Point, from 0.8 feet at 2:08 AM to 11.8 feet at 9:36 AM",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Tuesday, December fifteenth. I'm Daniel Reyes. Welcome to South Whidbey Sunrise.",
+    "Monday night's wind left hundreds of Island County customers without power this morning. The National Weather Service in Seattle recorded a gust of fifty six miles an hour at Whidbey Island Naval Air Station, and its wind advisory for Island County ran until eleven last night. Outage Desk, tracking Puget Sound Energy reports, put the county count at one thousand three hundred ninety one customers just before ten p.m., and about nine hundred by just after three this morning. Most of those were in Oak Harbor and Langley. Trees and vegetation were among the causes the utility listed, alongside outages still under investigation. The restoration estimate listed overnight was seven this evening, though individual outages may come back sooner, and Puget Sound Energy's outage map has the current picture for each address. The wind itself has eased, and today looks considerably calmer.",
+    "Marina Solberg has the weather."
+   ]
+  },
+  {
+   "start": "00:01:14",
+   "startSeconds": 74,
+   "title": "Weather",
+   "paragraphs": [
+    "Good morning. This is the forecast as of about six o'clock this morning.",
+    "For South Whidbey, rain is unlikely today. Expect a partly cloudy Tuesday, with sunny breaks late in the morning and more cloud building later, and a high near forty nine. It will still feel breezy at times, but nothing like last night. Tonight turns cloudy, again with only a small chance of rain, and a low around forty.",
+    "Wednesday is the wet day. Rain is likely through much of the day, around two tenths of an inch, with a high near forty five, so it will feel colder as well as damp. Showers linger into Wednesday night. Thursday brings more showers and a high near forty nine, with rain and wind returning Thursday night.",
+    "One hazard, away from the island: the National Weather Service has a winter weather advisory for the Cascades until one this afternoon, with additional snow and slippery roads, heaviest around Stevens Pass this morning. On Whidbey, no weather alerts are in effect.",
+    "Over to Clara Bennett for the local news."
+   ]
+  },
+  {
+   "start": "00:02:15",
+   "startSeconds": 135,
+   "title": "News",
+   "paragraphs": [
+    "In local news, the Island County Board of Health meets at one this afternoon to vote on its policy docket for twenty twenty seven. The leading item is scoping possible restrictions on the retail sale of kratom and concentrated seven O H products. The county would work with Oak Harbor, Coupeville and Langley on shared model language and enforcement, with adoption targeted in twenty twenty eight. Today's vote is on the docket, not on immediate retail restrictions. The docket also carries forward the first substantial modernization of the county's on site sewage code in nearly twenty years, and a roadmap for updating the coordinated water system plan.",
+    "County commissioners meet in regular session at ten this morning at the county annex in Coupeville. There are no public hearings, and none remain this year. Consent items include the county's legislative priorities for twenty twenty seven and annual operating and tourism contracts, among them thirty five thousand one hundred dollars for the Whidbey Island Center for the Arts and fifty thousand for the historical society. It is Commissioner Janet St. Clair's last week attending board meetings, and a goodbye for her follows today's meeting, until twelve forty five. County offices will be closed to the public, except by appointment, from December twenty first until January fourth.",
+    "In Olympia, Governor Bob Ferguson's proposed state budget is expected on Friday. The Association of Washington Cities says the proposal for twenty twenty seven through twenty nine will address an expected four billion dollar gap, concentrated in twenty twenty eight, and state law requires it by December twentieth. For Langley and Island County, the lines to watch are the Public Works Assistance Account, housing programs and state shared revenues. House and Senate proposals follow after the March revenue forecast, with a final budget due before the legislature adjourns at the end of April.",
+    "In national news, a federal judge in Rhode Island has struck down immigration and election conditions attached to roughly two billion dollars in FEMA emergency preparedness and counterterrorism grants. Chief Judge Mary McElroy ruled Monday for twenty five states and the District of Columbia, Washington among them, calling the immigration conditions unduly coercive. The election conditions could have held back twenty percent of homeland security funds until states proved compliance with requirements including citizenship verification and hand marked ballots. FEMA must send new award letters without the conditions within seven days.",
+    "At the G twenty summit in Florida, the United States signed trade agreements with India and Vietnam on Monday. Reuters reports India expects a seventeen percent American tariff on eligible goods, on top of standard duties, in an interim deal tied to five hundred billion dollars in purchases of American goods. Final signatures and domestic approvals are still required. President Trump said Vietnam will eliminate tariffs on almost all American exports, that Vietnamese firms agreed to buy more than two point six billion dollars of American farm goods, and that a major Vietnamese airline will buy more than twenty Boeing seven seventy sevens.",
+    "In world news headlines, President Trump says Russia and Ukraine have agreed to a Christmas ceasefire on December twenty fourth, twenty fifth and twenty sixth, and President Zelenskyy has confirmed it.",
+    "Belarusian state news agency Belta reports Russia and Ukraine will hold a major prisoner of war exchange in Belarus today and tomorrow.",
+    "And President Trump meets China's Xi Jinping today, with the American and Chinese trade truce nearing its January tenth deadline.",
+    "Tom Erickson has what is coming up on Whidbey."
+   ]
+  },
+  {
+   "start": "00:06:13",
+   "startSeconds": 373,
+   "title": "Coming up on Whidbey",
+   "paragraphs": [
+    "Tomorrow afternoon, Langley Library holds its early release activities from two to three, with drop in crafts, board games, homework space and snacks.",
+    "Thursday evening at seven thirty, the Clyde Theatre in Langley screens Starry Eyed Christmas, a holiday romantic comedy shot in Langley last July. Co writer and co producer Kim Hornsby joins a question and answer session after the film. Tickets are ten dollars, and it is the only Whidbey showing planned.",
+    "Friday from six to seven, St. Peter's Lutheran Church in Clinton hosts the Peace of Christmas piano concert.",
+    "Saturday, the Dreaming of a Mini Christmas dollhouse tour runs from ten to two at Clinton Community Hall, with thirteen decorated dollhouses benefiting a farm sanctuary. At three on both Saturday and Sunday, the Beggar Boys bring A Celtic Christmas to St. Augustine's in the Woods in Freeland, with traditional music from Ireland, Scotland and Wales, storytelling and Irish step dancing.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:07:20",
+   "startSeconds": 440,
+   "title": "Travel",
+   "paragraphs": [
+    "Here is the travel picture as of just after six this morning.",
+    "On the Mukilteo Clinton route, the terminal page fed by Washington State Ferries showed no alerts, with both Suquamish and Tokitae on the schedule. That follows a warning Monday night that Suquamish might tie up early today for lack of crew, so it is worth rechecking before you leave. No cancellation alert was posted for the Coupeville Port Townsend route, and the passenger elevator on Salish is back in service.",
+    "Sound Transit listed no disruption on the Sounder N Line. Live conditions on I five between Everett, Seattle and the airport could not be fully verified this morning. On four oh five, the one incident reported was a disabled vehicle partly blocking the northbound on ramp from State Route one sixty seven in the Renton area, at about five thirty. No full freeway closure was verified.",
+    "Grant Hollis has Money and Markets."
+   ]
+  },
+  {
+   "start": "00:08:17",
+   "startSeconds": 497,
+   "title": "Money and Markets",
+   "paragraphs": [
+    "A week ago the question was whether the Federal Reserve would raise rates. It did, on Wednesday, and the market's answer has taken several days to arrive.",
+    "Stocks ended Wednesday almost flat. Thursday they broke: the S and P five hundred fell nearly three percent, as November inflation came in at three point seven percent over the year and investors questioned the financing behind the artificial intelligence build out. Friday brought a partial bounce. Monday took it away. The S and P closed at six thousand nine hundred eighty four, down one point two percent, below seven thousand and more than ten percent under its October record. That is correction territory. The Dow and the Nasdaq each fell about one percent, with banks and chip stocks leading the decline, and Nvidia at its lowest close since May of last year.",
+    "Borrowing has not eased with the stocks. The ten year Treasury yield is about four point eight six percent, and Freddie Mac put the average thirty year mortgage at seven point two three percent last week, a full point above a year ago.",
+    "Oracle, reporting after Monday's close, showed both sides of the argument. Revenue rose thirty eight percent, and cloud infrastructure more than doubled. Free cash flow was negative twenty four point four billion dollars. The demand is real. So is the bill."
+   ]
+  },
+  {
+   "start": "00:09:47",
+   "startSeconds": 587,
+   "title": "Closing",
+   "paragraphs": [
+    "The tide does most of its work this morning. At Sandy Point, the station used for Langley, the water rises from a low of zero point eight feet at eight minutes past two to a high of eleven point eight feet at nine thirty six. That is an eleven foot rise before mid morning, followed by a much smaller cycle this afternoon and evening.",
+    "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at science and technology. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-15/transcript.vtt",
+  "txt": "episodes/2026-12-15/transcript.txt"
+ }
+}

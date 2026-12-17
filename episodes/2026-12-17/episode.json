@@ -1,0 +1,161 @@
+{
+ "schema": 4,
+ "date": "2026-12-17",
+ "episode": 17,
+ "title": "South Whidbey Sunrise — Thursday, December 17, 2026",
+ "guid": "360dbd35-4d7f-4549-9147-d40e3c86f519",
+ "pubDate": "Thu, 17 Dec 2026 14:10:07 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-17.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-17.mp3",
+  "length": 4812609,
+  "durationSeconds": 566
+ },
+ "topStory": {
+  "summary": "Wind advisory for Island County 10 AM to 10 PM today, gusts up to 50 mph, gale warning on Admiralty Inlet and Puget Sound until midnight",
+  "headline": "Gusts to 50 mph expected again today",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://tgftp.nws.noaa.gov/data/raw/fp/fpus56.ksew.zfp.sew.txt"
+  }
+ },
+ "weather": "Rain chance building today, high near 50, windy tonight with rain likely; calmer Friday, rain at times Saturday",
+ "headlines": {
+  "local": [
+   {
+    "summary": "Commissioners adopt legislative priorities seeking more than $13 million for jail, Coupeville Transfer Station and Cornet Bay Dock",
+    "headline": "County seeks $13 million from state",
+    "source": {
+     "name": "Whidbey News-Times",
+     "url": "https://www.newslibrary.com/newspapers/usa/washington/coupeville/whidbey-news-times?sort=dsc&formType=basic&alltext=%22&lname=&fname=&kwinc=&page=-1"
+    }
+   },
+   {
+    "summary": "New 25 foot South Whidbey Fire and EMS rescue boat, more than $577,000, arrives at Langley Marina",
+    "headline": "New rescue boat reaches Langley Marina",
+    "source": {
+     "name": "South Whidbey Record",
+     "url": "https://www.newslibrary.com/newspapers/usa/washington/coupeville?sort=dsc&formType=basic&alltext=%22&lname=&fname=&kwinc=&page=-1"
+    }
+   },
+   {
+    "summary": "County website gets new design today, most offices appointment only from December 21 to January 4",
+    "headline": "County offices appointment only from Monday",
+    "source": {
+     "name": "Island County",
+     "url": "https://www.islandcountywa.gov/m/newsflash?cat=12%2C11%2C1%2C8%2C16"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "President Trump vetoes bill forcing release of more Epstein records minutes before midnight deadline",
+    "headline": "Trump vetoes Epstein files bill",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/legal/government/trump-vetoes-new-bill-requiring-release-epstein-files-2026-12-17/"
+    }
+   },
+   {
+    "summary": "House rejects $1.15 trillion defense policy bill 216–205, risking first failure since 1961",
+    "headline": "House rejects defense bill 216–205",
+    "source": {
+     "name": "BusinessWorld Online",
+     "url": "https://bworldonline.com/world/2026/12/17/801941/us-house-rejects-defense-policy-bill/"
+    }
+   }
+  ],
+  "world": [
+   "Philippine Vice President Sara Duterte removed from office after impeachment conviction",
+   "Nepal calls for investigation after four peacekeepers killed in southern Syria",
+   "European Union and India sign free trade agreement"
+  ]
+ },
+ "comingUp": null,
+ "travel": "No ferry or Sounder N Line alerts posted just before 6 AM, I-5 and 405 conditions not verified, gale warning from 10 AM",
+ "feature": {
+  "name": "Arts and Entertainment",
+  "text": "Thirteen holiday dollhouses by Sarah Santosa at Clinton Community Hall Saturday for Ballydidean Farm Sanctuary, plus Winter Fantasia, Storytellers and The Nutcracker",
+  "headline": "Thirteen dollhouses come to Clinton",
+  "source": {
+   "name": "Langley Chamber of Commerce",
+   "url": "https://visitlangley.com/events/dollhouse-tour-clinton-hall"
+  }
+ },
+ "almanac": "Langley daylight eight hours twenty-two minutes today, sunrise 7:54 AM and sunset 4:16 PM, solstice Monday",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Thursday, December 17th. I'm Daniel Reyes. Welcome to South Whidbey Sunrise.",
+    "The wind is back for another day on Whidbey Island. The National Weather Service has a wind advisory in effect for Island County from ten this morning until ten tonight, with southeast winds of fifteen to twenty-five miles an hour and gusts up to fifty. Forecasters say gusts of forty to fifty miles an hour are expected from Whidbey Island northwards, with localized tree damage and power outages possible. The advisory warns that gusty winds could blow down tree limbs and cause a few outages.",
+    "On the water, a gale warning runs from ten this morning to midnight for Admiralty Inlet, the northern inland waters, and Puget Sound and Hood Canal. Rain increases late this morning into the afternoon, and the steadiest rainfall arrives this evening and tonight. This follows Wednesday's system, when Q13 FOX reported gusts between forty and fifty miles an hour on Whidbey Island. The advisory ends at ten tonight, though the gale warning on the waters runs to midnight.",
+    "Marina Solberg has the forecast."
+   ]
+  },
+  {
+   "start": "00:01:18",
+   "startSeconds": 78,
+   "title": "Weather",
+   "paragraphs": [
+    "This is the forecast issued at about one thirty this morning. We start cloudy, with a slight chance of rain late in the morning and a better chance of rain this afternoon. The high is near fifty, but the wind is the story: southeast winds this morning become south this afternoon, fifteen to thirty miles an hour with gusts to forty, and the advisory allows for gusts up to fifty in Island County until ten tonight.",
+    "Tonight stays windy, with rain likely, though amounts should stay under a tenth of an inch. Lows are in the forties, with south winds gusting to forty-five. Friday is calmer and cloudy, with a chance of rain and highs near fifty. Rain becomes likely Friday night, and Saturday brings rain at times, with highs in the forties. So the wind eases after tonight, but the wet pattern carries through the weekend.",
+    "Over to Clara Bennett for the local news."
+   ]
+  },
+  {
+   "start": "00:02:08",
+   "startSeconds": 128,
+   "title": "News",
+   "paragraphs": [
+    "In local news, Island County is taking a funding list of more than thirteen million dollars to the state. The Whidbey News Times reports commissioners adopted the county's legislative priorities on Tuesday, seeking state help to replace the county jail and the Coupeville Transfer Station and to repair the deteriorating Cornet Bay Dock. The list includes four million dollars toward engineering and designing a new jail, work estimated at six to nine million dollars. The document sets out the county's funding requests and policy priorities for the upcoming legislative session. No state award has been reported; the requests now go to Olympia with the session ahead.",
+    "A new emergency rescue boat has arrived on South Whidbey. The South Whidbey Record reports the twenty-five foot vessel, purchased by South Whidbey Fire and EMS for more than five hundred seventy-seven thousand dollars, reached Langley Marina on December 10th. A Bremerton based manufacturer delivered it after a trip of roughly two hours, according to Fire Chief Nick Walsh.",
+    "Island County's public website gets a new design today. The county says the content stays the same, with a different look and feel. And a note for the holidays: most county offices will be closed to the public, except by appointment, beginning December 21st. They reopen January 4th.",
+    "In national news, President Donald Trump vetoed a bill late Wednesday, minutes before a midnight deadline, that would have forced the release of more Jeffrey Epstein records. Reuters reports the bill had passed the House overwhelmingly and the Senate unanimously this month. It would have allowed state attorneys general, Epstein victims and members of Congress to challenge Justice Department decisions to withhold records, and given victims access to full, unredacted records concerning themselves. The Justice Department says it has already released more than three and a half million pages and complied with the earlier law, and it criticized the new bill as requiring violations of court orders. The Associated Press reports the House was to turn immediately this morning to an override, which would need two thirds of both chambers.",
+    "The House has rejected the annual defense policy bill. Reuters reports the one point one five trillion dollar measure failed Wednesday, two hundred sixteen to two hundred five, with only four Democrats voting for it and fifteen Republicans against. Congress now risks failing to pass the bill for the first time since 1961. Democrats largely objected to additional spending on the Iran war, while some fiscal conservatives objected to increased military spending amid large deficits. The Pentagon would not shut down, but troop pay increases, new construction projects and new policy provisions would be put on hold. The paths ahead include a Senate vote on its version, or a more limited bill supported Wednesday by Representative Adam Smith of Washington.",
+    "In world news headlines, Philippine Vice President Sara Duterte has been removed from office and disqualified from future political posts after her impeachment conviction, Reuters reports.",
+    "Nepal has called for an investigation after four of its United Nations peacekeepers were killed when an Israeli military shell struck a United Nations facility in southern Syria.",
+    "The European Union and India have signed a free trade agreement to liberalise a market of nearly two billion people.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:05:45",
+   "startSeconds": 345,
+   "title": "Travel",
+   "paragraphs": [
+    "Here is the travel picture as of just before six this morning. Washington State Ferries listed no disruption alerts for the Clinton Mukilteo route or the Coupeville Port Townsend route, in either direction. Sound Transit listed no alert for the Sounder N Line. Current conditions on I-5 between Everett, Seattle and the airport, and on I-405 from Lynnwood through the Eastside to Tukwila, could not be verified this morning. Remember the gale warning on Admiralty Inlet and Puget Sound from ten this morning to midnight, and check your sailing before you leave if the wind builds.",
+    "Now Tessa Marrow, with Arts and Entertainment."
+   ]
+  },
+  {
+   "start": "00:06:24",
+   "startSeconds": 384,
+   "title": "Arts and Entertainment",
+   "paragraphs": [
+    "This Saturday in Clinton, the Christmas display rewards close looking rather than scale. Ballydidean Farm Sanctuary has gathered thirteen elaborate dollhouses, decorated for the holidays, at Clinton Community Hall, at State Route 525 and Humphrey Road. The tour runs Saturday from ten in the morning until two in the afternoon.",
+    "The scenes are complete little worlds: a bridal store, a children's boutique inside a train car, a lake house with a boat garage, an urban bar above an apartment, a yoga studio beneath a house, and a 1950s farmhouse, among other vignettes. According to the Langley Chamber of Commerce, these pieces have won international contests, an HGTV mini challenge, and fair ribbons from People's Choice to Best in Show.",
+    "They were handcrafted by Sarah Santosa, whose work has been featured by Miniatures.com, World of Miniatures Magazine, and HGTV's The Biggest Little Christmas Showdown. There is a local thread, too. Santosa accepts commissions, and the Chamber names miniatures for three Langley businesses: Grayhorse Mercantile, The Commons, and Sweet Mona's. So the same hand that has been featured nationally has also been at work on familiar South Whidbey places, at a scale you could carry through a door.",
+    "The event is kid friendly, with a separate dollhouse children may play with, which should spare the bridal store any small weather. Admission is twenty dollars for adults and ten dollars for children, and all proceeds go to Ballydidean Farm Sanctuary to help rescue animals. The sanctuary also plans to bring special guest ambassador animals. Thirteen houses, one hall, and four hours on Saturday: that is the dollhouse tour at Clinton Community Hall.",
+    "Also this weekend: the Whidbey Island Orchestra's Winter Fantasia, Saturday at three in Langley and Sunday at three in Freeland.",
+    "Saturday evening at seven in Langley, Storytellers, with Andre Feriante and Swil Kanim at the Ott and Hunter Winery tasting room.",
+    "And Whidbey Island Dance Theatre's The Nutcracker continues at Whidbey Island Center for the Arts in Langley through Sunday."
+   ]
+  },
+  {
+   "start": "00:08:50",
+   "startSeconds": 530,
+   "title": "Closing",
+   "paragraphs": [
+    "Four days before the solstice, Langley gets eight hours and twenty-two minutes between sunrise and sunset today: sunrise at seven fifty-four this morning, sunset at four sixteen this afternoon. The December solstice itself falls on Monday.",
+    "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at The Whidbey Weekend. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-17/transcript.vtt",
+  "txt": "episodes/2026-12-17/transcript.txt"
+ }
+}

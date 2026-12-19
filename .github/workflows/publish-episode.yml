@@ -8,9 +8,15 @@ name: publish-episode
 # the VM-rendered rss-item.xml for that one episode, and its transcripts;
 # the MP3 is already in R2 under its final key. This job files the
 # manifest, inserts the item at the top of the existing feed.xml without
-# re-rendering published episodes, and builds the website from the
-# accumulated manifests. A guard checks the builder's rendered
-# transcripts against the staged copies before anything is committed.
+# manifest and rss-item.xml, inserts the item at the top of the
+# existing feed.xml, renders that one episode's saved web outputs
+# (page, homepage fragment, listing record, transcripts), and
+# assembles homepage, archive, and episode links from the saved
+# outputs. Published episodes are never re-rendered. A guard checks
+# the rendered transcripts against the staged copies before anything
+# is committed.
+
+
 on:
   workflow_dispatch:
     inputs:
@@ -62,11 +68,15 @@ jobs:
           set -euo pipefail
           mkdir -p "episodes/$EP_DATE"
           cp /tmp/staging/package/episode.json "episodes/$EP_DATE/episode.json"
+          cp /tmp/staging/package/rss-item.xml "episodes/$EP_DATE/rss-item.xml"
 
-      - name: Insert the new feed item and build the site
+      - name: Insert the new feed item, render the episode, assemble the site
+        env:
+          EP_DATE: ${{ inputs.date }}
         run: |
           set -euo pipefail
           python3 builder/insert_feed_item.py /tmp/staging/package/rss-item.xml /tmp/staging/package/episode.json feed.xml
+          python3 builder/build_site.py --render "$EP_DATE"
           python3 builder/build_site.py
 
       - name: Guard — builder transcripts match the staged package

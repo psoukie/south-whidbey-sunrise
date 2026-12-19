@@ -1,21 +1,33 @@
 #!/usr/bin/env python3
-"""Build the South Whidbey Sunrise website from the episode manifests.
+"""South Whidbey Sunrise website: render one episode, assemble the site.
 
-Renders the static site into the repository root (the published surface)
-from:
+An episode is a printed newspaper. At publish, its assembled outputs
+are rendered once and saved in episodes/<date>/:
 
-  episodes/<date>/episode.json   the per-episode manifest — the show's
-                                 content store (identity, structured
-                                 stories and segments, chapters)
+  index.html      the episode page
+  edition.html    the homepage edition fragment
+  listing.json    the few facts listings need (date, number,
+                  headlines, feature)
+  rss-item.xml    the feed item (rendered on the production machine)
+  transcript.txt / transcript.vtt
+  episode.json    the manifest, kept as the episode's record
 
-This is the website's own code and lives in the repo (Stage B of the
-publish-automation build, Dec 2026): the publish Action runs it over the
-accumulated manifests, so the site can be rebuilt from the manifests
-alone. Production machinery (script, voices, the manifest emitter) stays
-on the production machine; nothing here reads turn files, audio, or
-feed-data.json.
+Assembly never reads a manifest and knows no episode schema. It
+builds the homepage from the newest saved edition fragment, the
+archive and recent listings from listing.json records, updates the
+previous/next links between the episode-nav markers in saved pages,
+and writes the shared stylesheet. Everything else in a saved page is
+left byte-for-byte alone: a retroactive change is a direct edit to
+the saved HTML or XML.
 
-Usage: python3 builder/build_site.py
+Usage:
+  python3 builder/build_site.py --render YYYY-MM-DD
+      Render and save that one episode's outputs from its manifest.
+      The manifest must declare the schema this renderer knows;
+      anything else is refused.
+  python3 builder/build_site.py
+      Assemble homepage, archive, episode links, and stylesheet
+      from the saved outputs.
 """
 
 import json
@@ -61,46 +73,76 @@ def warn(msg):
 
 # ---------------------------------------------------------------- data
 
-def load_episodes():
-    """Every schema v4 manifest, newest first, in the shape the page
-    renderers consume.  Structured stories and segment fields are
-    carried through directly; there is no stored flat description to
-    reparse and no earlier-schema normalization."""
-    episodes = []
+CURRENT_SCHEMA = 4
+NAV_START = "<!-- episode-nav -->"
+NAV_END = "<!-- /episode-nav -->"
+RECENT_PLACEHOLDER = "<!-- recent-episodes -->"
+
+
+def load_episode(date):
+    """One manifest, in the shape the page renderers consume. Only
+    the episode being published is ever loaded; a manifest declaring
+    any other schema is refused."""
+    path = os.path.join(EP_ROOT, date, "episode.json")
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    if doc.get("schema") != CURRENT_SCHEMA:
+        raise SystemExit(
+            f"{path}: schema {doc.get('schema')!r}, "
+            f"this renderer knows {CURRENT_SCHEMA}")
+    headlines = doc["headlines"]
+    return {
+        "date": doc["date"],
+        "episode": doc["episode"],
+        "title": doc["title"],
+        "meta_summary": f"Top Story: {doc['topStory']['summary']}",
+        "duration": doc["audio"]["durationSeconds"],
+        "file": doc["audio"]["file"],
+        "audio_url": doc["audio"]["url"],
+        "chapters": [{"name": c["title"],
+                      "start": float(c["startSeconds"]),
+                      "paragraphs": c["paragraphs"]}
+                     for c in doc["chapters"]],
+        "weather": doc["weather"],
+        "coming_up": doc["comingUp"],
+        "travel": doc["travel"],
+        "almanac": doc["almanac"],
+        "feature": doc["feature"],
+        "top_story_full": doc["topStory"],
+        "local_stories": headlines["local"],
+        "us_stories": headlines["us"],
+        "world_stories": headlines["world"],
+    }
+
+
+def listing_record(ep):
+    """The frozen listing facts for one episode. Deliberately tiny
+    and editorial, not structural: listings need a date, a number,
+    headlines, and the feature, whatever segments an edition had."""
+    feature = ep["feature"] or {}
+    return {
+        "date": ep["date"],
+        "episode": ep["episode"],
+        "headline": ep["top_story_full"]["headline"],
+        "roundup": [x["headline"]
+                    for x in ep["local_stories"] + ep["us_stories"]
+                    if x.get("headline")],
+        "feature": ({"name": feature["name"],
+                     "headline": feature["headline"]}
+                    if feature.get("name") and feature.get("headline")
+                    else None),
+    }
+
+
+def load_listings():
+    listings = []
     for name in sorted(os.listdir(EP_ROOT)):
-        path = os.path.join(EP_ROOT, name, "episode.json")
-        if not os.path.isfile(path):
-            continue
-        with open(path, encoding="utf-8") as fh:
-            doc = json.load(fh)
-        if doc.get("schema") != 4:
-            raise SystemExit(
-                f"{path}: schema {doc.get('schema')!r}, expected 4")
-        headlines = doc["headlines"]
-        episodes.append({
-            "date": doc["date"],
-            "episode": doc["episode"],
-            "title": doc["title"],
-            "meta_summary": f"Top Story: {doc['topStory']['summary']}",
-            "duration": doc["audio"]["durationSeconds"],
-            "file": doc["audio"]["file"],
-            "audio_url": doc["audio"]["url"],
-            "chapters": [{"name": c["title"],
-                          "start": float(c["startSeconds"]),
-                          "paragraphs": c["paragraphs"]}
-                         for c in doc["chapters"]],
-            "weather": doc["weather"],
-            "coming_up": doc["comingUp"],
-            "travel": doc["travel"],
-            "almanac": doc["almanac"],
-            "feature": doc["feature"],
-            "top_story_full": doc["topStory"],
-            "local_stories": headlines["local"],
-            "us_stories": headlines["us"],
-            "world_stories": headlines["world"],
-        })
-    episodes.sort(key=lambda e: e["date"], reverse=True)  # newest first
-    return episodes
+        path = os.path.join(EP_ROOT, name, "listing.json")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                listings.append(json.load(fh))
+    listings.sort(key=lambda e: e["date"], reverse=True)  # newest first
+    return listings
 
 
 # ------------------------------------------------------------- formatting
@@ -739,10 +781,9 @@ def short_episode_card(ep, heading_level=3, include_year=False):
         '<article class="episode-card">',
         f'<time class="episode-date" datetime="{ep["date"]}">{slug}</time>',
         f'<h{h}><a href="/episodes/{ep["date"]}/">'
-        f'{esc_text(ep["top_story_full"]["headline"])}</a></h{h}>',
+        f'{esc_text(ep["headline"])}</a></h{h}>',
     ]
-    news = [s["headline"] for s in ep["local_stories"] + ep["us_stories"]
-            if s.get("headline")]
+    news = ep.get("roundup") or []
     if news:
         parts.append('<p class="episode-roundup">'
                      + " • ".join(esc_text(x) for x in news) + '</p>')
@@ -849,9 +890,9 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
     </div>"""
 
 
-def render_home(episodes):
-    latest = episodes[0]
-    recent = "\n".join(short_episode_card(ep) for ep in episodes[1:5])
+def render_home(listings):
+    latest = listings[0]
+    recent = "\n".join(short_episode_card(ep) for ep in listings[1:5])
     tail = f"""
         <section class="home-recent" id="episodes" aria-labelledby="recent-title">
           <h2 id="recent-title">Recent episodes</h2>
@@ -860,15 +901,16 @@ def render_home(episodes):
           </div>
           <p class="home-all"><a href="/episodes/">All episodes</a></p>
         </section>"""
-    edition = render_edition(
-        latest, latest=True,
-        transcript_href=f"/episodes/{latest['date']}/#transcript-title",
-        tail_html=tail)
+    path = os.path.join(EP_ROOT, latest["date"], "edition.html")
+    with open(path, encoding="utf-8") as fh:
+        edition = fh.read()
+    if edition.count(RECENT_PLACEHOLDER) != 1:
+        raise SystemExit(f"{path}: expected one {RECENT_PLACEHOLDER}")
+    edition = edition.replace(RECENT_PLACEHOLDER, tail.lstrip("\n "), 1)
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
   <main id="main" class="wrap home" tabindex="-1">
-{edition}
-  </main>
+{edition}  </main>
 
   <footer class="footer"><div class="wrap">Langley &middot; Clinton &middot; Freeland &middot; Coupeville</div></footer>
 </body>
@@ -876,9 +918,9 @@ def render_home(episodes):
 """
 
 
-def render_archive(episodes):
+def render_archive(listings):
     items = "\n".join(short_episode_card(ep, heading_level=2, include_year=True)
-                    for ep in episodes)
+                    for ep in listings)
     return f"""{head("Episodes | South Whidbey Sunrise", "Every episode of South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("episodes")}
   <main id="main" class="wrap" tabindex="-1">
@@ -899,7 +941,25 @@ def render_archive(episodes):
 """
 
 
-def render_episode_page(ep, newer, older):
+def episode_nav(newer, older):
+    """Previous/next links, the one part of a saved page assembly
+    owns: a page cannot know its successor on the day it is printed."""
+    links = []
+    if older is not None:
+        links.append(
+            f'<a href="/episodes/{older["date"]}/">&larr; Episode '
+            f'{older["episode"]} &middot; {long_date(older["date"])}</a>')
+    if newer is not None:
+        links.append(
+            f'<a href="/episodes/{newer["date"]}/">Episode '
+            f'{newer["episode"]} &middot; {long_date(newer["date"])} &rarr;</a>')
+    if not links:
+        return ""
+    return ('\n      <nav class="episode-nav" aria-label="More episodes">\n        '
+            + "\n        ".join(links) + "\n      </nav>")
+
+
+def render_episode_page(ep):
     # A previous edition in the homepage layout: weather, travel,
     # Coming up and the Almanac reinstated, every summary, and the
     # standing credits quietly at the end of the edition summary.
@@ -921,19 +981,7 @@ def render_episode_page(ep, newer, older):
             <h3 id="{slug}-title">{esc_text(c["name"])}</h3>
             {paras}
           </section>"""
-    nav_links = []
-    if older is not None:
-        nav_links.append(
-            f'<a href="/episodes/{older["date"]}/">&larr; Episode '
-            f'{older["episode"]} &middot; {long_date(older["date"])}</a>')
-    if newer is not None:
-        nav_links.append(
-            f'<a href="/episodes/{newer["date"]}/">Episode '
-            f'{newer["episode"]} &middot; {long_date(newer["date"])} &rarr;</a>')
-    nav = ""
-    if nav_links:
-        nav = ('\n      <nav class="episode-nav" aria-label="More episodes">\n        '
-               + "\n        ".join(nav_links) + "\n      </nav>")
+    nav = NAV_START + NAV_END
     summary = ep["meta_summary"]
     if len(summary) > 200:
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
@@ -1003,25 +1051,53 @@ def write(rel_path, content):
     print(f"wrote {rel_path} ({len(content.encode('utf-8'))} bytes)")
 
 
-def main():
-    episodes = load_episodes()  # newest first
-    write("index.html", render_home(episodes))
-    write("episodes/index.html", render_archive(episodes))
-    by_date_asc = sorted(episodes, key=lambda e: e["date"])
+def render_episode(date):
+    ep = load_episode(date)
+    write(f"episodes/{date}/index.html", render_episode_page(ep))
+    edition = render_edition(
+        ep, latest=True,
+        transcript_href=f"/episodes/{date}/#transcript-title",
+        tail_html="\n        " + RECENT_PLACEHOLDER)
+    write(f"episodes/{date}/edition.html", edition + "\n")
+    write(f"episodes/{date}/listing.json",
+          json.dumps(listing_record(ep), ensure_ascii=False, indent=2) + "\n")
+    write(f"episodes/{date}/transcript.txt", render_transcript_txt(ep))
+    write(f"episodes/{date}/transcript.vtt", render_transcript_vtt(ep))
+
+
+def assemble():
+    listings = load_listings()  # newest first
+    write("index.html", render_home(listings))
+    write("episodes/index.html", render_archive(listings))
+    by_date_asc = sorted(listings, key=lambda e: e["date"])
     for i, ep in enumerate(by_date_asc):
         older = by_date_asc[i - 1] if i > 0 else None
         newer = by_date_asc[i + 1] if i + 1 < len(by_date_asc) else None
-        write(f"episodes/{ep['date']}/index.html",
-              render_episode_page(ep, newer, older))
-        write(f"episodes/{ep['date']}/transcript.txt",
-              render_transcript_txt(ep))
-        write(f"episodes/{ep['date']}/transcript.vtt",
-              render_transcript_vtt(ep))
+        path = os.path.join(EP_ROOT, ep["date"], "index.html")
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        updated, n = re.subn(
+            re.escape(NAV_START) + ".*?" + re.escape(NAV_END),
+            lambda m: NAV_START + episode_nav(newer, older) + NAV_END,
+            page, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"{path}: episode-nav markers not found")
+        if updated != page:
+            write(f"episodes/{ep['date']}/index.html", updated)
     write("styles.css", PROTO_CSS.rstrip("\n") + "\n" + APPEND_CSS)
-    print(f"episodes built: {len(episodes)}")
+    print(f"episodes assembled: {len(listings)}")
+
+
+def main(argv):
+    if len(argv) == 3 and argv[1] == "--render":
+        render_episode(argv[2])
+    elif len(argv) == 1:
+        assemble()
+    else:
+        raise SystemExit(__doc__)
     if WARNINGS:
         print(f"{len(WARNINGS)} warning(s) — see above")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv)

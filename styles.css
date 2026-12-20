@@ -315,7 +315,17 @@ html {
   .menu-bars::before, .menu-bars::after { content: ""; position: absolute; inset-inline-start: 0; }
   .menu-bars::before { inset-block-start: -7px; }
   .menu-bars::after { inset-block-start: 7px; }
-  .menu[open] .menu-bars, .menu[open] .menu-bars::before, .menu[open] .menu-bars::after { background: var(--gold); }
+  /* Open, the bars become an X: the middle bar fades out and the
+     outer two move to the center and cross. Gold, as before. */
+  .menu[open] .menu-bars::before, .menu[open] .menu-bars::after { background: var(--gold); }
+  .menu[open] .menu-bars { background: transparent; }
+  .menu[open] .menu-bars::before { transform: translateY(7px) rotate(45deg); }
+  .menu[open] .menu-bars::after { transform: translateY(-7px) rotate(-45deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-bars, .menu-bars::before, .menu-bars::after {
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+  }
   .menu-panel {
     position: absolute;
     inset-block-start: 100%;

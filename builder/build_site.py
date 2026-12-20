@@ -402,15 +402,31 @@ html {
    --mini-h is the bar's exact height at every viewport: the icon's
    width clamp times its aspect (80.6/127.5 = 0.6322), plus 0.4rem
    of breathing room above and below. */
-:root { --mini-h: calc(clamp(4rem, 11vw, 6rem) * 0.6322 + 0.8rem); }
+:root {
+  --mini-w: clamp(4rem, 11vw, 6rem);
+  --mini-h: calc(var(--mini-w) * 0.6322 + 0.8rem);
+  /* Horizontal masthead logo, sized off the mini icon so the two
+     scale together: its icon art ends up about a fifth larger than
+     the mini bar's at every viewport. */
+  --logo-w: calc(var(--mini-w) * 3.8);
+}
 /* translateZ(0) promotes the masthead to its own compositing layer:
    WebKit paints a stuck sticky element on a promoted layer above a
    plain positioned sibling regardless of z-index, so without this
    the mini bar stayed on top of the masthead when scrolled back to
    the top. On the same plane, z-index 6 vs 5 resolves as intended. */
-.masthead { position: relative; z-index: 6; transform: translateZ(0); background: var(--navy); }
+.masthead { position: relative; z-index: 6; transform: translateZ(0); background: var(--navy); overflow: hidden; }
 .masthead-inner { padding-block: 0.9rem; }
 .skip-link { z-index: 20; }
+/* The icons differ in size but share a center, so uncovering the
+   mini bar does not jump the sun left or right: the mini icon's
+   center sits at 0.5004 of its file width (63.8/127.5), the
+   horizontal logo's at 0.2052 of its (71.1/346.56). The logo's
+   baked-in navy padding absorbs the negative margin. */
+/* Scoped to the horizontal lockup: frozen episode pages still carry
+   the square .logo-full, which keeps its own size below. */
+.brand-horizontal { margin-inline-start: calc(var(--mini-w) * 0.5004 - var(--logo-w) * 0.2052); }
+.brand-horizontal .logo-horizontal { inline-size: var(--logo-w); }
 .brand .logo-full { inline-size: clamp(6.8rem, 18.7vw, 10.2rem); }
 .mini-bar {
   position: sticky;
@@ -434,7 +450,7 @@ html {
 .mini-brand { flex: none; display: block; }
 .mini-brand img {
   display: block;
-  inline-size: clamp(4rem, 11vw, 6rem);
+  inline-size: var(--mini-w);
   block-size: auto;
 }
 .mini-nav ul {
@@ -453,6 +469,97 @@ html {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.875rem;
+}
+/* Mobile hamburger menus, no JavaScript: a <details> in each
+   masthead, shown only where the inline nav would wrap below the
+   horizontal logo. The breakpoint is derived, not a device width:
+   below about 36rem the mini icon sits at its 4rem floor, so the
+   logo occupies 3.8 * 4rem less its 1.12rem negative margin, about
+   14.1rem; the three links and their gaps take about 10.1rem and
+   the column gap 0.75rem. That needs a 25rem wrap, i.e. a 27rem
+   viewport (the wrap is 100% - 2rem); 28rem leaves a little room
+   for font variation. Above it, logo and nav share the line at
+   every width, because both scale with the viewport.
+   Everything is scoped to .masthead-horizontal and .mini-bar-menu,
+   classes only the builder's current masthead carries: frozen
+   episode pages keep the square logo and their inline nav exactly
+   as published. The mini bar stays an aria-hidden visual duplicate;
+   its summary and links carry tabindex="-1", like its other links,
+   so touch users get the menu without a duplicate tab or
+   assistive-technology path. The accessible menu is the masthead's. */
+.menu { display: none; }
+@media (max-width: 28rem) {
+  .masthead-horizontal .site-nav, .mini-bar-menu .mini-nav { display: none; }
+  .masthead-horizontal .menu, .mini-bar-menu .menu { display: block; flex: none; }
+  .masthead-horizontal .masthead-inner { flex-wrap: nowrap; }
+  /* The panels hang below their bars, so the bars must stop clipping
+     them. The logo's negative margin reaches a fraction of a rem
+     past the left edge; leftward overflow makes no scrollbar. */
+  .masthead-horizontal, .mini-bar-menu { overflow: visible; }
+  /* An open mini menu outranks the masthead (z-index 6): scrolled
+     back to the top with the menu open, the pinned bar and its panel
+     sit over the masthead instead of the panel peeking out below it.
+     Closing the menu restores the usual uncovering. */
+  .mini-bar-menu:has(.menu[open]) { z-index: 7; }
+  .menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu-bars, .menu-bars::before, .menu-bars::after {
+    display: block;
+    inline-size: 22px;
+    block-size: 2px;
+    background: var(--paper);
+  }
+  .menu-bars { position: relative; }
+  .menu-bars::before, .menu-bars::after { content: ""; position: absolute; inset-inline-start: 0; }
+  .menu-bars::before { inset-block-start: -7px; }
+  .menu-bars::after { inset-block-start: 7px; }
+  /* Open, the bars become an X: the middle bar fades out and the
+     outer two move to the center and cross. Gold, as before. */
+  .menu[open] .menu-bars::before, .menu[open] .menu-bars::after { background: var(--gold); }
+  .menu[open] .menu-bars { background: transparent; }
+  .menu[open] .menu-bars::before { transform: translateY(7px) rotate(45deg); }
+  .menu[open] .menu-bars::after { transform: translateY(-7px) rotate(-45deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-bars, .menu-bars::before, .menu-bars::after {
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+  }
+  .menu-panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    background: var(--navy);
+    color: var(--paper);
+    border-block-end: 2px solid var(--gold);
+  }
+  .menu-panel ul {
+    inline-size: min(100% - 2rem, 68rem);
+    margin: 0 auto;
+    padding: 0.4rem 0 0.7rem;
+    list-style: none;
+  }
+  .menu-panel li + li { border-block-start: 1px solid color-mix(in srgb, var(--paper) 18%, var(--navy)); }
+  .menu-panel a {
+    display: flex;
+    align-items: center;
+    min-block-size: 48px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .menu-panel a:hover, .menu-panel a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+  }
 }
 /* Anchors land below the pinned mini bar, not under it. */
 [id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }
@@ -537,9 +644,21 @@ html {
 .home-section p, .home-digest p, .home-digest li { font-size: 14px; color: var(--home-ink); }
 .home-local h3 { font-size: 1.625rem; }
 .home-local p { margin-top: 6px; max-width: 64ch; }
-.home-secondary {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px;
+/* Around Whidbey is one two-column newspaper block, like
+   U.S./World below: the lead story keeps its larger headline but
+   sits in a column with the rest, in reading order, instead of
+   running across the section over half-width dividers. The
+   secondary wrapper dissolves so every story flows in the same
+   columns; a one-story day has no wrapper and stays full width. */
+.home-local:has(.home-secondary) {
+  columns: 2; column-gap: 26px;
+  column-rule: 1px solid var(--home-rule);
 }
+.home-local h2 { column-span: all; }
+.home-secondary { display: contents; }
+.home-local > h3 { break-after: avoid; }
+.home-local > p { break-inside: avoid; }
+.home-secondary > div { break-inside: avoid; margin-top: 14px; }
 .home-secondary h3 {
   font-size: 1.1875rem; border-top: 1px solid var(--home-rule); padding-top: 9px;
 }
@@ -623,7 +742,13 @@ html {
   letter-spacing: .13em; text-transform: uppercase; color: var(--home-ink);
 }
 .episode-feature :is(h3, h4) { margin: 0; font: 700 .875rem/1.3 var(--serif); }
-.home-all { margin-top: 16px; font-size: 13px; font-weight: 700; }
+/* The archive link closes the listing: a hairline and air above
+   it, so it does not sit on the last card (mobile or desktop). */
+.home-all {
+  margin-top: 22px; padding-top: 13px;
+  border-top: 1px solid var(--home-rule);
+  font-size: 13px; font-weight: 700;
+}
 .edition-credits {
   margin-top: 25px; padding-top: 12px;
   border-top: 1px solid var(--home-rule);
@@ -642,7 +767,7 @@ html {
   .home-sidebar > * { order: 2; }
   .home-more { order: 3; padding-bottom: 23px; }
   .home-sidebar > .home-about { order: 4; }
-  .home-secondary { grid-template-columns: 1fr; gap: 10px; }
+  .home-local:has(.home-secondary) { columns: 1; }
   .home-lower { columns: 1; }
   .home-about { margin-top: 22px; }
   .home h1 { font-size: 2rem; }
@@ -689,7 +814,7 @@ def masthead(current):
     ep_cur = {"episodes": "page", "episode": "location"}.get(current)
     return f"""<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="mini-bar" aria-hidden="true">
+  <div class="mini-bar mini-bar-menu" aria-hidden="true">
     <div class="wrap mini-bar-inner">
       <a class="mini-brand" href="/" tabindex="-1"><img src="/south-whidbey-sunrise-logo-icon.svg" width="128" height="81" alt=""></a>
       <nav class="mini-nav">
@@ -699,11 +824,21 @@ def masthead(current):
 {mini_item("/#about", "About")}
         </ul>
       </nav>
+      <details class="menu">
+        <summary tabindex="-1" aria-label="Menu"><span class="menu-bars"></span></summary>
+        <nav class="menu-panel">
+          <ul>
+{mini_item("/", "Home")}
+{mini_item("/episodes/", "Episodes")}
+{mini_item("/#about", "About")}
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
-  <header class="masthead">
+  <header class="masthead masthead-horizontal">
     <div class="wrap masthead-inner">
-      <a class="brand" href="/"><img class="logo-full" src="/south-whidbey-sunrise-logo-web.svg" width="175" height="175" alt="South Whidbey Sunrise home"></a>
+      <a class="brand brand-horizontal" href="/"><img class="logo-horizontal" src="/south-whidbey-sunrise-logo-web-horizontal.svg" width="347" height="102" alt="South Whidbey Sunrise home"></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
 {item("/", "Home", home_cur)}
@@ -712,6 +847,16 @@ def masthead(current):
 {item("/#about", "About")}
         </ul>
       </nav>
+      <details class="menu">
+        <summary aria-label="Menu"><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="Main">
+          <ul>
+{item("/", "Home", home_cur)}
+{item("/episodes/", "Episodes", ep_cur)}
+{item("/#about", "About")}
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
 """
@@ -749,8 +894,9 @@ def _home_story(story):
 
 
 def _home_stories(stories):
-    """Every manifest story with its summary: the first in full,
-    the rest in the mockup's secondary grid."""
+    """Every manifest story with its summary: the lead story, then
+    the rest in the secondary wrapper. The CSS flows them all in
+    one two-column block (see .home-local)."""
     if not stories:
         return ""
     parts = [_home_story(stories[0])]

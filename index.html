@@ -12,7 +12,7 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="mini-bar" aria-hidden="true">
+  <div class="mini-bar mini-bar-menu" aria-hidden="true">
     <div class="wrap mini-bar-inner">
       <a class="mini-brand" href="/" tabindex="-1"><img src="/south-whidbey-sunrise-logo-icon.svg" width="128" height="81" alt=""></a>
       <nav class="mini-nav">
@@ -22,11 +22,21 @@
           <li><a href="/#about" tabindex="-1">About</a></li>
         </ul>
       </nav>
+      <details class="menu">
+        <summary tabindex="-1" aria-label="Menu"><span class="menu-bars"></span></summary>
+        <nav class="menu-panel">
+          <ul>
+          <li><a href="/" tabindex="-1">Home</a></li>
+          <li><a href="/episodes/" tabindex="-1">Episodes</a></li>
+          <li><a href="/#about" tabindex="-1">About</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
-  <header class="masthead">
+  <header class="masthead masthead-horizontal">
     <div class="wrap masthead-inner">
-      <a class="brand" href="/"><img class="logo-full" src="/south-whidbey-sunrise-logo-web.svg" width="175" height="175" alt="South Whidbey Sunrise home"></a>
+      <a class="brand brand-horizontal" href="/"><img class="logo-horizontal" src="/south-whidbey-sunrise-logo-web-horizontal.svg" width="347" height="102" alt="South Whidbey Sunrise home"></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="/" aria-current="page">Home</a></li>
@@ -35,6 +45,16 @@
           <li><a href="/#about">About</a></li>
         </ul>
       </nav>
+      <details class="menu">
+        <summary aria-label="Menu"><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="Main">
+          <ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/episodes/">Episodes</a></li>
+          <li><a href="/#about">About</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
 

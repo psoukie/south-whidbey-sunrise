@@ -715,7 +715,22 @@ html {
 .archive-listing { margin-block: 1.5rem 3.5rem; }
 .episode-list { display: grid; gap: 18px; }
 @container (min-width:560px) {
-  .episode-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  /* Two columns with the newspaper furniture: a hairline down
+     the gutter (drawn by each right-hand card, in the gap, so
+     the clickable card itself is untouched) and a hairline
+     above every row after the first. One column keeps only the
+     between-episode hairlines below. */
+  .episode-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 37px; row-gap: 14px;
+  }
+  .episode-card:nth-child(even)::before {
+    content: ""; position: absolute; left: -19px; top: 0; bottom: 0;
+    border-left: 1px solid var(--home-rule);
+  }
+  .episode-card:nth-child(n+3) {
+    padding-top: 13px; border-top: 1px solid var(--home-rule);
+  }
 }
 @container (width < 560px) {
   .episode-card + .episode-card {

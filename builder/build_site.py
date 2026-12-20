@@ -644,9 +644,21 @@ html {
 .home-section p, .home-digest p, .home-digest li { font-size: 14px; color: var(--home-ink); }
 .home-local h3 { font-size: 1.625rem; }
 .home-local p { margin-top: 6px; max-width: 64ch; }
-.home-secondary {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px;
+/* Around Whidbey is one two-column newspaper block, like
+   U.S./World below: the lead story keeps its larger headline but
+   sits in a column with the rest, in reading order, instead of
+   running across the section over half-width dividers. The
+   secondary wrapper dissolves so every story flows in the same
+   columns; a one-story day has no wrapper and stays full width. */
+.home-local:has(.home-secondary) {
+  columns: 2; column-gap: 26px;
+  column-rule: 1px solid var(--home-rule);
 }
+.home-local h2 { column-span: all; }
+.home-secondary { display: contents; }
+.home-local > h3 { break-after: avoid; }
+.home-local > p { break-inside: avoid; }
+.home-secondary > div { break-inside: avoid; margin-top: 14px; }
 .home-secondary h3 {
   font-size: 1.1875rem; border-top: 1px solid var(--home-rule); padding-top: 9px;
 }
@@ -730,7 +742,13 @@ html {
   letter-spacing: .13em; text-transform: uppercase; color: var(--home-ink);
 }
 .episode-feature :is(h3, h4) { margin: 0; font: 700 .875rem/1.3 var(--serif); }
-.home-all { margin-top: 16px; font-size: 13px; font-weight: 700; }
+/* The archive link closes the listing: a hairline and air above
+   it, so it does not sit on the last card (mobile or desktop). */
+.home-all {
+  margin-top: 22px; padding-top: 13px;
+  border-top: 1px solid var(--home-rule);
+  font-size: 13px; font-weight: 700;
+}
 .edition-credits {
   margin-top: 25px; padding-top: 12px;
   border-top: 1px solid var(--home-rule);
@@ -749,7 +767,7 @@ html {
   .home-sidebar > * { order: 2; }
   .home-more { order: 3; padding-bottom: 23px; }
   .home-sidebar > .home-about { order: 4; }
-  .home-secondary { grid-template-columns: 1fr; gap: 10px; }
+  .home-local:has(.home-secondary) { columns: 1; }
   .home-lower { columns: 1; }
   .home-about { margin-top: 22px; }
   .home h1 { font-size: 2rem; }
@@ -876,8 +894,9 @@ def _home_story(story):
 
 
 def _home_stories(stories):
-    """Every manifest story with its summary: the first in full,
-    the rest in the mockup's secondary grid."""
+    """Every manifest story with its summary: the lead story, then
+    the rest in the secondary wrapper. The CSS flows them all in
+    one two-column block (see .home-local)."""
     if not stories:
         return ""
     parts = [_home_story(stories[0])]

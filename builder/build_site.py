@@ -470,6 +470,87 @@ html {
   font-weight: 600;
   font-size: 0.875rem;
 }
+/* Mobile hamburger menus, no JavaScript: a <details> in each
+   masthead, shown only where the inline nav would wrap below the
+   horizontal logo. The breakpoint is derived, not a device width:
+   below about 36rem the mini icon sits at its 4rem floor, so the
+   logo occupies 3.8 * 4rem less its 1.12rem negative margin, about
+   14.1rem; the three links and their gaps take about 10.1rem and
+   the column gap 0.75rem. That needs a 25rem wrap, i.e. a 27rem
+   viewport (the wrap is 100% - 2rem); 28rem leaves a little room
+   for font variation. Above it, logo and nav share the line at
+   every width, because both scale with the viewport.
+   Everything is scoped to .masthead-horizontal and .mini-bar-menu,
+   classes only the builder's current masthead carries: frozen
+   episode pages keep the square logo and their inline nav exactly
+   as published. The mini bar stays an aria-hidden visual duplicate;
+   its summary and links carry tabindex="-1", like its other links,
+   so touch users get the menu without a duplicate tab or
+   assistive-technology path. The accessible menu is the masthead's. */
+.menu { display: none; }
+@media (max-width: 28rem) {
+  .masthead-horizontal .site-nav, .mini-bar-menu .mini-nav { display: none; }
+  .masthead-horizontal .menu, .mini-bar-menu .menu { display: block; flex: none; }
+  .masthead-horizontal .masthead-inner { flex-wrap: nowrap; }
+  /* The panels hang below their bars, so the bars must stop clipping
+     them. The logo's negative margin reaches a fraction of a rem
+     past the left edge; leftward overflow makes no scrollbar. */
+  .masthead-horizontal, .mini-bar-menu { overflow: visible; }
+  /* An open mini menu outranks the masthead (z-index 6): scrolled
+     back to the top with the menu open, the pinned bar and its panel
+     sit over the masthead instead of the panel peeking out below it.
+     Closing the menu restores the usual uncovering. */
+  .mini-bar-menu:has(.menu[open]) { z-index: 7; }
+  .menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu-bars, .menu-bars::before, .menu-bars::after {
+    display: block;
+    inline-size: 22px;
+    block-size: 2px;
+    background: var(--paper);
+  }
+  .menu-bars { position: relative; }
+  .menu-bars::before, .menu-bars::after { content: ""; position: absolute; inset-inline-start: 0; }
+  .menu-bars::before { inset-block-start: -7px; }
+  .menu-bars::after { inset-block-start: 7px; }
+  .menu[open] .menu-bars, .menu[open] .menu-bars::before, .menu[open] .menu-bars::after { background: var(--gold); }
+  .menu-panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    background: var(--navy);
+    color: var(--paper);
+    border-block-end: 2px solid var(--gold);
+  }
+  .menu-panel ul {
+    inline-size: min(100% - 2rem, 68rem);
+    margin: 0 auto;
+    padding: 0.4rem 0 0.7rem;
+    list-style: none;
+  }
+  .menu-panel li + li { border-block-start: 1px solid color-mix(in srgb, var(--paper) 18%, var(--navy)); }
+  .menu-panel a {
+    display: flex;
+    align-items: center;
+    min-block-size: 48px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .menu-panel a:hover, .menu-panel a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+  }
+}
 /* Anchors land below the pinned mini bar, not under it. */
 [id] { scroll-margin-block-start: calc(var(--mini-h) + 0.5rem); }
 
@@ -705,7 +786,7 @@ def masthead(current):
     ep_cur = {"episodes": "page", "episode": "location"}.get(current)
     return f"""<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="mini-bar" aria-hidden="true">
+  <div class="mini-bar mini-bar-menu" aria-hidden="true">
     <div class="wrap mini-bar-inner">
       <a class="mini-brand" href="/" tabindex="-1"><img src="/south-whidbey-sunrise-logo-icon.svg" width="128" height="81" alt=""></a>
       <nav class="mini-nav">
@@ -715,9 +796,19 @@ def masthead(current):
 {mini_item("/#about", "About")}
         </ul>
       </nav>
+      <details class="menu">
+        <summary tabindex="-1" aria-label="Menu"><span class="menu-bars"></span></summary>
+        <nav class="menu-panel">
+          <ul>
+{mini_item("/", "Home")}
+{mini_item("/episodes/", "Episodes")}
+{mini_item("/#about", "About")}
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
-  <header class="masthead">
+  <header class="masthead masthead-horizontal">
     <div class="wrap masthead-inner">
       <a class="brand brand-horizontal" href="/"><img class="logo-horizontal" src="/south-whidbey-sunrise-logo-web-horizontal.svg" width="347" height="102" alt="South Whidbey Sunrise home"></a>
       <nav class="site-nav" aria-label="Main">
@@ -728,6 +819,16 @@ def masthead(current):
 {item("/#about", "About")}
         </ul>
       </nav>
+      <details class="menu">
+        <summary aria-label="Menu"><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav class="menu-panel" aria-label="Main">
+          <ul>
+{item("/", "Home", home_cur)}
+{item("/episodes/", "Episodes", ep_cur)}
+{item("/#about", "About")}
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
 """

@@ -1,0 +1,74 @@
+South Whidbey Sunrise — Wednesday, December 16, 2026
+Wednesday, December 16, 2026
+
+00:00:00 Top Story
+
+Good morning. It's Wednesday, December 16th. I'm Clara Bennett. Welcome to South Whidbey Sunrise.
+
+Another round of wind is headed for Whidbey Island today. The National Weather Service has a wind advisory in effect for Island County and the Port Townsend area from nine this morning until four this afternoon. Southeast winds of fifteen to twenty-five miles an hour are expected, with gusts up to fifty, strongest right along the water. A gale warning also covers Admiralty Inlet from seven this morning until six this evening.
+
+The Weather Service says unsecured objects could be blown around, tree limbs could come down, and a few power outages are possible. Driving may be difficult at times, especially for high-profile vehicles. This comes two days after Monday night's wind left about nine hundred Island County customers without power. Early this morning, Puget Sound Energy's outage feed showed no customers out in the county, and South Whidbey schools were operating normally. Rain arrives with the front by midday, and the winds should ease by this evening.
+
+Marina Solberg has the forecast.
+
+00:01:11 Weather
+
+Here is the forecast issued a little after two this morning. We start out dry, with high clouds increasing, then rain slides into Puget Sound by midday as a weakening cold front crosses the region. The rain chances are highest around midday and early afternoon, then taper off later in the day, with about two tenths of an inch expected in Langley. The high is near forty-six. The wind advisory runs from nine this morning to four this afternoon, with gusts up to fifty miles an hour around Whidbey Island.
+
+Tonight will be cloudy, with a low around forty-four, and most of the remaining rain confined to the Cascades. Thursday, the next system drifts in during the afternoon: showers, a high near forty-nine, and southerly winds picking up again late Thursday and Thursday night. Friday stays showery, also near forty-nine, with steadier rain at times late Friday into the weekend.
+
+Over to Daniel for the local news.
+
+00:02:06 News
+
+In local news, a state audit has found serious weaknesses at Island Transit. The Washington State Auditor's Office issued two findings in its audit of the agency's 2025 finances, covering its financial reporting practices and its compliance with federal requirements. The audit was released on Monday. Local reporting says a forensic investigation earlier this year led to a restructuring of Island Transit's finance department, along with staffing changes. The findings go to how the agency reports its money and meets the conditions attached to federal funding.
+
+A crew shortage cut the Clinton Mukilteo ferry route to one boat on Tuesday evening. Washington State Ferries tied up the Tokitae early, after the 6:05 sailing from Clinton and the 6:40 from Mukilteo, leaving the Suquamish to run the route alone. Cancelled were the 7:05 and eight o'clock sailings from Clinton, and the 7:35 and 8:35 from Mukilteo. Both boats had already been running fifteen to twenty minutes behind schedule. That alert was no longer listed early this morning.
+
+Island County commissioners meet in work session at 9:30 this morning. No votes are scheduled. The agenda includes residential curbside recycling on Whidbey Island, a progress report from the Water Utility Coordinating Committee, validation work on a site for a new county jail, and a boating facilities grant application for Mutiny Bay. The Oak Harbor jail site is still scoring highest, at a conceptual cost of about one hundred twenty-one to one hundred fifty million dollars, but no site decision has been made. Sewer service, zoning, and soil contamination risks are among the open questions.
+
+In national news, Minnesota prosecutors have charged a United States Border Patrol agent with murder in the January killing of Alex Pretti in Minneapolis. Reuters reports that Jesus Ochoa, who is forty-four, faces two counts of second-degree murder, and a nationwide warrant has been issued for his arrest. Prosecutors allege Ochoa shot Pretti eight times while others restrained the intensive care nurse. He is the only person charged in Pretti's death, and faces up to forty years in prison if convicted. The Justice Department says it is still investigating the shooting.
+
+A federal grand jury declined last Friday to indict former F.B.I. Director James Comey over an alleged 2016 disclosure of classified information. The refusal was revealed in court on Tuesday, and the prosecutor conceded the Justice Department had not disclosed it for days to a judge or to Comey's attorneys. On Monday, a federal judge dismissed the related charging document, saying the department had missed the ten year window for seeking an indictment on the October 2016 allegations. The Justice Department says its investigation into Comey is ongoing.
+
+In world news headlines, Ukraine's Volodymyr Zelenskiy says he is ready to step aside and not contest future elections if Russia agrees to stop its war.
+
+Eighteen people have died after Sunday's explosion at a coal mine in West Bengal, India, which trapped at least fifty workers underground.
+
+North Korea fired several short range ballistic missiles toward the sea off its west coast today, South Korea's military said.
+
+Tom Erickson has what is coming up on Whidbey.
+
+00:05:38 Coming up on Whidbey
+
+Today at 3:30, the Clinton Library book group meets at Clinton Community Hall, and this month it is bring your own book, so bring whatever you have been reading.
+
+Thursday evening at seven, the Cookbook Connection online book group takes on baking bread, led by Langley Library staff member and former chef Karen Achabal. Registration closes Thursday at 6:30.
+
+Friday at seven, A Christmas Carol is on stage at the Whidbey Playhouse in Oak Harbor, with more performances Saturday and Sunday.
+
+Saturday, doors open at 5:30 at Greenbank Farm for the Little Big Fest winter solstice celebration, with live music from six, wood-fired pizza, and local artisans.
+
+And Sunday from two to eight, Hierophant Meadery in Freeland holds its winter solstice Yuletide gathering, with a solstice spiral walk at 4:15, gathering fires, and live music.
+
+Over to Marina for traffic info.
+
+00:06:39 Travel
+
+Here is travel as of just before six this morning. Washington State Ferries listed no alerts for either Whidbey route: nothing posted for Mukilteo Clinton, where the Suquamish and Tokitae are the scheduled boats, and nothing for Coupeville Port Townsend, where the Salish is running and no tidal cancellation was listed for today. That is despite the gale warning on Admiralty Inlet, so it is worth checking again before a midday crossing. Sound Transit listed no alert for the Sounder N Line. Live conditions on I-5 between Everett and the airport, and on 405 from Lynnwood through the Eastside to Tukwila, could not be verified from the state's real time pages this morning.
+
+Chris Nakamura has science and technology.
+
+00:07:21 Science and Technology
+
+Researchers at the University of Washington have built a helicopter that weighs about as much as a paper clip, and it can lift four times its own weight. They call it the Coin Copter. The design, published last week in Science Advances, uses one main rotor driven by a single small motor, a little tail rotor for heading, and a stabilizing flybar folded, along with the rotor mechanism, from a single composite sheet.
+
+At one gram, with a rotor a little over three centimeters across, the prototype lifted off on about a third of a watt and reached a maximum lift to weight ratio of 4.2. In twelve controlled trials it climbed to the limit of its test arena while staying upright. That matters because robots at this scale have usually been too unstable, or had no lift left over for a battery or sensors. The team estimates the one gram version has enough margin to carry about three grams, which could include commercially available batteries.
+
+The limits are real. These flights were tethered, with power and control coming through wires, and the helicopter cannot yet hold a set altitude or fly to a specific spot. The researchers are now testing batteries and miniaturized electronics, aiming for fully untethered flight within the next year. If they get there, machines this cheap and small could one day work in swarms, sensing farm fields or inspecting confined spaces.
+
+00:08:50 Closing
+
+The moon reaches first quarter tonight at 9:42. It rises late this morning, just before noon, and stays up until a little after midnight, though today's clouds and rain may keep it mostly out of sight. The full moon follows on December 23rd.
+
+That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at arts and entertainment. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik.

@@ -196,15 +196,31 @@ html {
    --mini-h is the bar's exact height at every viewport: the icon's
    width clamp times its aspect (80.6/127.5 = 0.6322), plus 0.4rem
    of breathing room above and below. */
-:root { --mini-h: calc(clamp(4rem, 11vw, 6rem) * 0.6322 + 0.8rem); }
+:root {
+  --mini-w: clamp(4rem, 11vw, 6rem);
+  --mini-h: calc(var(--mini-w) * 0.6322 + 0.8rem);
+  /* Horizontal masthead logo, sized off the mini icon so the two
+     scale together: its icon art ends up about a fifth larger than
+     the mini bar's at every viewport. */
+  --logo-w: calc(var(--mini-w) * 3.8);
+}
 /* translateZ(0) promotes the masthead to its own compositing layer:
    WebKit paints a stuck sticky element on a promoted layer above a
    plain positioned sibling regardless of z-index, so without this
    the mini bar stayed on top of the masthead when scrolled back to
    the top. On the same plane, z-index 6 vs 5 resolves as intended. */
-.masthead { position: relative; z-index: 6; transform: translateZ(0); background: var(--navy); }
+.masthead { position: relative; z-index: 6; transform: translateZ(0); background: var(--navy); overflow: hidden; }
 .masthead-inner { padding-block: 0.9rem; }
 .skip-link { z-index: 20; }
+/* The icons differ in size but share a center, so uncovering the
+   mini bar does not jump the sun left or right: the mini icon's
+   center sits at 0.5004 of its file width (63.8/127.5), the
+   horizontal logo's at 0.2052 of its (71.1/346.56). The logo's
+   baked-in navy padding absorbs the negative margin. */
+/* Scoped to the horizontal lockup: frozen episode pages still carry
+   the square .logo-full, which keeps its own size below. */
+.brand-horizontal { margin-inline-start: calc(var(--mini-w) * 0.5004 - var(--logo-w) * 0.2052); }
+.brand-horizontal .logo-horizontal { inline-size: var(--logo-w); }
 .brand .logo-full { inline-size: clamp(6.8rem, 18.7vw, 10.2rem); }
 .mini-bar {
   position: sticky;
@@ -228,7 +244,7 @@ html {
 .mini-brand { flex: none; display: block; }
 .mini-brand img {
   display: block;
-  inline-size: clamp(4rem, 11vw, 6rem);
+  inline-size: var(--mini-w);
   block-size: auto;
 }
 .mini-nav ul {

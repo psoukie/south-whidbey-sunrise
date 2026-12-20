@@ -507,28 +507,25 @@ html {
 .home-recent, .archive-listing { container-type: inline-size; }
 .home-recent { padding-top: 13px; border-top: 1px solid var(--home-rule); }
 .archive-listing { margin-block: 1.5rem 3.5rem; }
-.episode-list { display: grid; gap: 18px; }
+/* White space separates the episodes, in one column and two:
+   no horizontal dividers. The gaps carry the full separation
+   the cards had when padding and a hairline shared the job. */
+.episode-list { position: relative; display: grid; gap: 30px; }
 @container (min-width:560px) {
-  /* Two columns with the newspaper furniture: a hairline down
-     the gutter (drawn by each right-hand card, in the gap, so
-     the clickable card itself is untouched) and a hairline
-     above every row after the first. One column keeps only the
-     between-episode hairlines below. */
+  /* Two columns, with a single unbroken hairline down the
+     gutter: drawn by the list itself, full height, centered
+     in the column gap (the columns are equal, so the gutter's
+     center is the list's), and deaf to the pointer so the
+     clickable cards are untouched. */
   .episode-list {
     grid-template-columns: repeat(2,minmax(0,1fr));
-    column-gap: 37px; row-gap: 14px;
+    column-gap: 37px; row-gap: 28px;
   }
-  .episode-card:nth-child(even)::before {
-    content: ""; position: absolute; left: -19px; top: 0; bottom: 0;
+  .episode-list::before {
+    content: ""; position: absolute; top: 0; bottom: 0;
+    left: calc(50% - .5px);
     border-left: 1px solid var(--home-rule);
-  }
-  .episode-card:nth-child(n+3) {
-    padding-top: 13px; border-top: 1px solid var(--home-rule);
-  }
-}
-@container (width < 560px) {
-  .episode-card + .episode-card {
-    padding-top: 11px; border-top: 1px solid var(--home-rule);
+    pointer-events: none;
   }
 }
 .episode-card { position: relative; min-width: 0; line-height: 1.5; }

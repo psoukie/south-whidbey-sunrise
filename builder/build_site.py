@@ -58,7 +58,7 @@ WEBSITE_CREDITS = (
 )
 ABOUT_PARAGRAPHS = (
     "South Whidbey Sunrise is a weekday morning newscast with the day's "
-    "essential briefing in under ten minutes, focused on the south end of "
+    "essential briefing in ten minutes, focused on the south end of "
     "Whidbey Island, Washington.",
     WEBSITE_CREDITS,
 )

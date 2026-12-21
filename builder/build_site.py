@@ -1143,7 +1143,8 @@ def render_episode_page(ep):
     summary = ep["meta_summary"]
     if len(summary) > 200:
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
-    return f"""{head(ep["title"], summary)}
+    tab_title = f"{long_date(ep['date'])} | South Whidbey Sunrise"
+    return f"""{head(tab_title, summary)}
 {masthead("episode")}
   <main id="main" class="wrap home" tabindex="-1">
     <article aria-labelledby="edition-title">

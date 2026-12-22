@@ -73,7 +73,7 @@ def warn(msg):
 
 # ---------------------------------------------------------------- data
 
-CURRENT_SCHEMA = 4
+CURRENT_SCHEMA = 5
 NAV_START = "<!-- episode-nav -->"
 NAV_END = "<!-- /episode-nav -->"
 RECENT_PLACEHOLDER = "<!-- recent-episodes -->"
@@ -103,6 +103,7 @@ def load_episode(date):
                       "start": float(c["startSeconds"]),
                       "paragraphs": c["paragraphs"]}
                      for c in doc["chapters"]],
+        "cues": doc["cues"],
         "weather": doc["weather"],
         "coming_up": doc["comingUp"],
         "travel": doc["travel"],
@@ -884,7 +885,7 @@ def audio_element(ep):
 
 # Homepage redesign (Dec 13, 2026), adapted from Pavel's ChatGPT
 # mockup. The mockup is a layout and visual-language reference only:
-# every editorial string below comes verbatim from a schema v4
+# every editorial string below comes verbatim from a schema v5
 # manifest. Weather and travel are still prose, so no temperatures,
 # routes, statuses, icons, or check times are parsed or invented.
 # About occupies the future calendar's sidebar space. Every Local
@@ -1186,15 +1187,19 @@ def render_transcript_txt(ep):
 
 
 def render_transcript_vtt(ep):
+    """The VTT formatted from the manifest cues and nothing else: one
+    cue per spoken paragraph, timed on the production machine from the
+    measured turns. The emitter's copy of this function is the same
+    formatting, so the staged and rendered transcripts agree byte for
+    byte."""
     def vtt_escape(text):
         return (text.replace("&", "&amp;").replace("<", "&lt;")
                 .replace(">", "&gt;"))
     out = ["WEBVTT", ""]
-    chapters = ep["chapters"]
-    for i, c in enumerate(chapters):
-        end = chapters[i + 1]["start"] if i + 1 < len(chapters) else ep["duration"]
-        out.append(f"{vtt_ts(c['start'])} --> {vtt_ts(end)}")
-        out.append(vtt_escape(" ".join(c["paragraphs"])))
+    for c in ep["cues"]:
+        out.append(f"{vtt_ts(c['startSeconds'])} --> "
+                   f"{vtt_ts(c['endSeconds'])}")
+        out.append(vtt_escape(c["text"]))
         out.append("")
     return "\n".join(out)
 

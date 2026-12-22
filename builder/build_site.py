@@ -1189,9 +1189,9 @@ def render_transcript_txt(ep):
 def render_transcript_vtt(ep):
     """The VTT formatted from the manifest cues and nothing else: one
     cue per spoken paragraph, timed on the production machine from the
-    measured turns. The emitter's copy of this function is the same
-    formatting, so the staged and rendered transcripts agree byte for
-    byte."""
+    measured turns, a <v Name> voice tag on every cue. The emitter's
+    copy of this function is the same formatting, so the staged and
+    rendered transcripts agree byte for byte."""
     def vtt_escape(text):
         return (text.replace("&", "&amp;").replace("<", "&lt;")
                 .replace(">", "&gt;"))
@@ -1199,7 +1199,8 @@ def render_transcript_vtt(ep):
     for c in ep["cues"]:
         out.append(f"{vtt_ts(c['startSeconds'])} --> "
                    f"{vtt_ts(c['endSeconds'])}")
-        out.append(vtt_escape(c["text"]))
+        out.append(f"<v {vtt_escape(c['speaker'])}>"
+                   f"{vtt_escape(c['text'])}")
         out.append("")
     return "\n".join(out)
 

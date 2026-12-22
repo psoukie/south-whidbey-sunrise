@@ -46,7 +46,7 @@
  "$id": "https://southwhidbeysunrise.com/schema/episode-v5.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builder (builder/build_site.py in the GitHub repo). v5 is v4's structured content plus exact transcript timing: 'cues' carries one timed cue per spoken paragraph, anchored on the measured start and duration of every rendered turn, and each chapter's startSeconds is the exact marker time (inside the silence before the chapter's first turn), not a whole second. The VTT transcript is rendered from the cues alone, identically on the production machine and in the repo builder. Publication freezes an episode: the VM-only tools/episode_description.py renders the description once at production time for the MP3 ID3 Comment and that episode's newly rendered RSS item; GitHub inserts that item into the existing feed without re-rendering published episodes. Chapters and cues are required and non-empty. Stories remain {headline, summary, source}; World remains plain summary strings; the feature remains {name, headline, text, source}. Headlines and sources are web-only and never enter the rendered description. See episode-schema-v5.md for the full spec and the schema/config copy rule.",
+ "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builder (builder/build_site.py in the GitHub repo). v5 is v4's structured content plus exact transcript timing: 'cues' carries one timed cue per spoken paragraph, each naming its speaker, anchored on the measured start and duration of every rendered turn, and each chapter's startSeconds is the exact marker time (inside the silence before the chapter's first turn), not a whole second. The VTT transcript is rendered from the cues alone, identically on the production machine and in the repo builder. Publication freezes an episode: the VM-only tools/episode_description.py renders the description once at production time for the MP3 ID3 Comment and that episode's newly rendered RSS item; GitHub inserts that item into the existing feed without re-rendering published episodes. Chapters and cues are required and non-empty. Stories remain {headline, summary, source}; World remains plain summary strings; the feature remains {name, headline, text, source}. Headlines and sources are web-only and never enter the rendered description. See episode-schema-v5.md for the full spec and the schema/config copy rule.",
  "properties": {
   "almanac": {
    "type": [
@@ -125,13 +125,17 @@
    ]
   },
   "cues": {
-   "description": "The timed transcript: one cue per spoken paragraph, in spoken order. Turn boundaries are exact — a turn's first cue starts at the turn's measured start on the finished file and its last cue ends at the turn's end, so no cue crosses a turn or chapter and the silences between turns carry no cue. Within a turn, paragraphs share the turn's duration in proportion to their characters. A cue is a paragraph: podcast apps paragraph the transcript by cues, so the script's real paragraph structure is what travels. transcript.vtt is formatted from these cues and nothing else.",
+   "description": "The timed transcript: one cue per spoken paragraph, in spoken order. Turn boundaries are exact — a turn's first cue starts at the turn's measured start on the finished file and its last cue ends at the turn's end, so no cue crosses a turn or chapter and the silences between turns carry no cue. Within a turn, paragraphs share the turn's duration in proportion to their characters. A cue is a paragraph: podcast apps paragraph the transcript by cues, so the script's real paragraph structure is what travels. 'speaker' is the presenter of the cue's turn, read from script.md's turn headings ('## Turn NN — Name'); the emitter refuses a missing script or headings that do not match the turns exactly. transcript.vtt is formatted from these cues and nothing else, with a <v Name> voice tag on every cue.",
    "items": {
     "additionalProperties": false,
     "properties": {
      "endSeconds": {
       "minimum": 0,
       "type": "number"
+     },
+     "speaker": {
+      "minLength": 1,
+      "type": "string"
      },
      "startSeconds": {
       "minimum": 0,
@@ -145,6 +149,7 @@
     "required": [
      "startSeconds",
      "endSeconds",
+     "speaker",
      "text"
     ],
     "type": "object"

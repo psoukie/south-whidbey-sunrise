@@ -24,7 +24,10 @@ Every weekday carries its own feature: Sports on Monday, The Island Economy on T
 South Whidbey Sunrise is created and produced using Muse AI. Format, music, and episode reviews by Pavel Soukenik.</itunes:summary>
     <podcast:guid>e43d50f7-9335-47a2-92f0-aeeebd18b755</podcast:guid>
     <itunes:type>episodic</itunes:type>
-    <podcast:locked>no</podcast:locked>
+    <podcast:locked owner="southwhidbeysunrise@gmail.com">yes</podcast:locked>
+    <podcast:medium>podcast</podcast:medium>
+    <podcast:location rel="subject" geo="geo:48.04,-122.41">South Whidbey Island, Washington</podcast:location>
+    <podcast:updateFrequency rrule="FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR">Weekday mornings</podcast:updateFrequency>
     <itunes:owner>
       <itunes:name>Pavel Soukenik</itunes:name>
       <itunes:email>pavels@outlook.com</itunes:email>

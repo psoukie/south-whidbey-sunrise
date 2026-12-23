@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Weather &amp; travel design preview — South Whidbey Sunrise</title>
+<style>
+:root{--navy:#13305b;--paper:#f7fafc;--mist:#e8f2fb;--water:#9ad0fd;--gold:#fec83e;
+--ink:#344963;--rule:#bdcad6;--red:#982f2a;--amber:#785020;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 var(--sans)}
+main{width:min(1160px,calc(100% - 48px));margin:auto;padding:28px 0 48px}
+h1{font-family:var(--serif);font-size:30px;margin:0 0 4px}
+.note{color:var(--ink);font-size:13px;margin:0 0 26px}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:start}
+.state>h3{font:750 11px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;
+border-top:2px solid var(--navy);padding-top:8px;margin:0 0 12px}
+h2{font-family:var(--serif);margin:0}
+.weather{background:color-mix(in srgb,var(--gold) 14%,var(--paper));padding:15px 19px 13px;
+border-top:3px solid color-mix(in srgb,var(--gold) 58%,var(--rule))}
+.travel{margin-top:17px;padding:15px 19px 13px;background:var(--mist);border-top:3px solid var(--water)}
+.weather h2,.travel h2{font-size:26px;line-height:1.12;letter-spacing:-.018em}
+.today{display:grid;grid-template-columns:42px 1fr;gap:11px;margin:10px 0 8px;align-items:center}
+.today .icon{width:42px;height:42px}
+.temps{font:700 35px/1 var(--serif);letter-spacing:-.045em}
+.temps small{font:550 13px/1 var(--sans);letter-spacing:0}
+.weather p{font-size:13px;color:var(--ink);margin:0}
+.weather .hazard{margin-top:6px}
+.forecast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;
+border-top:1px solid var(--rule);padding-top:8px}
+.forecast>div{display:flex;align-items:center;gap:6px;font-size:12px}
+.forecast strong{display:block;font-size:13px}
+.icon{width:20px;height:20px;flex:none;vertical-align:middle}
+.travel h2{margin-bottom:1px}
+.asof{color:var(--ink);font-size:11px;margin:0 0 6px}
+.routes{margin:0}
+.route{position:relative;border-top:1px solid var(--rule);padding:6px 0 6px 29px}
+.route dt{font-size:13px;font-weight:700;line-height:1.25}
+.route dd{font-size:12px;margin:2px 0 0;line-height:1.35;color:var(--ink)}
+.route .icon{position:absolute;left:0;top:6px;width:17px;height:17px}
+.alert{font-weight:790;color:var(--red)}
+.advisory{font-weight:760;color:var(--amber)}
+</style></head><body><main>
+<h1>Island weather &amp; travel</h1>
+<p class="note">Design preview, parked December 23, 2026. All conditions, temperatures,
+and route statuses are invented mock data — not a forecast, not the briefing.
+Rendered mechanically from a mocked structured manifest; production is untouched.</p>
+<div class="states"><div class="state"><h3>Ordinary — the manifest mock</h3><div class="weather">
+  <h2>Island weather</h2>
+  <div class="today"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6 4.3 4.3 0 1 1 3.5 8.6h-1"/><path d="M9 15l-2 4M13 15l-2 4M16.5 16l-2 4"/></svg>
+    <div class="temps">44° <small>high</small> 35° <small>tonight</small></div>
+  </div>
+  <p>50% chance of rain, mainly before 2 p.m.</p>
+  <div class="forecast"><div><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M6 17h12a4 4 0 1 0-2-7.5A5.4 5.4 0 0 0 5.7 10 3.5 3.5 0 0 0 6 17Z"/> </svg><span><strong>Sat · 43°</strong>Mostly cloudy</span></div><div><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.01 11.42A4.2 4.2 0 0 1 13.30 8.36M3.50 11.20L0.90 11.20M5.46 6.46L3.62 4.62M10.20 4.50L10.20 1.90M14.94 6.46L16.78 4.62"/><g transform="translate(2.2,5.2) scale(0.92) translate(24.282,0) scale(-1,1)" stroke-width="1.739"><path d="M6 17h12a4 4 0 1 0-2-7.5A5.4 5.4 0 0 0 5.7 10 3.5 3.5 0 0 0 6 17Z"/></g></svg><span><strong>Sun · 48°</strong>Partly cloudy, milder</span></div></div>
+</div><section class="travel">
+  <h2>Travel</h2>
+  <p class="asof">From the morning briefing</p>
+  <dl class="routes"><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/> </svg>Clinton–Mukilteo</dt><dd>No disruption reported</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/> </svg>Coupeville–Port Townsend</dt><dd><span class="advisory">Accessibility advisory</span> · Salish elevator out</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-10 7-3 4m9-4 3 4m-9-8h.01m5 0h.01"/> </svg>Sounder N Line</dt><dd>No alert posted</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/> </svg>I-5</dt><dd><span class="alert">Scheduled closure</span> · Seattle express lanes, Fri 11 p.m.–Sun 10 a.m.</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/> </svg>I-405</dt><dd>No significant disruption listed</dd></div></dl>
+</section></div><div class="state"><h3>Quiet — sun, everything clear</h3><div class="weather">
+  <h2>Island weather</h2>
+  <div class="today"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.6m0 13.4v2.6M2.7 12h2.6m13.4 0h2.6M5.4 5.4l1.8 1.8m9.6 9.6 1.8 1.8m0-13.2-1.8 1.8m-9.6 9.6-1.8 1.8"/> </svg>
+    <div class="temps">52° <small>high</small> 38° <small>tonight</small></div>
+  </div>
+  <p>Clear and calm. Frost early, sun by mid-morning.</p>
+  <div class="forecast"><div><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.6m0 13.4v2.6M2.7 12h2.6m13.4 0h2.6M5.4 5.4l1.8 1.8m9.6 9.6 1.8 1.8m0-13.2-1.8 1.8m-9.6 9.6-1.8 1.8"/> </svg><span><strong>Sat · 50°</strong>Sunny</span></div><div><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.8h11M3.2 10.4h8.8m2.5 0h5.5M6.8 14h14M4.5 17.6h7m2.5 0h3"/></svg><span><strong>Sun · 46°</strong>Morning fog</span></div></div>
+</div><section class="travel">
+  <h2>Travel</h2>
+  <p class="asof">From the morning briefing</p>
+  <dl class="routes"><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/> </svg>Clinton–Mukilteo</dt><dd>No disruption reported</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/> </svg>Coupeville–Port Townsend</dt><dd>No disruption reported</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-10 7-3 4m9-4 3 4m-9-8h.01m5 0h.01"/> </svg>Sounder N Line</dt><dd>No alert posted</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/> </svg>I-5</dt><dd>No significant disruption listed</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/> </svg>I-405</dt><dd>No significant disruption listed</dd></div></dl>
+</section></div><div class="state"><h3>Rough — snow, hazard, ferry alert</h3><div class="weather">
+  <h2>Island weather</h2>
+  <div class="today"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6A4.64 4.64 0 0 1 19.7 12.5"/><path stroke-width="1.15" d="M13.40 12.20L13.40 7.50M13.40 9.38L12.00 8.12M13.40 9.38L14.80 8.12M13.40 12.20L17.47 9.85M15.84 10.79L16.23 8.95M15.84 10.79L17.63 11.37M13.40 12.20L17.47 14.55M15.84 13.61L17.63 13.03M15.84 13.61L16.23 15.45M13.40 12.20L13.40 16.90M13.40 15.02L14.80 16.28M13.40 15.02L12.00 16.28M13.40 12.20L9.33 14.55M10.96 13.61L10.57 15.45M10.96 13.61L9.17 13.03M13.40 12.20L9.33 9.85M10.96 10.79L9.17 11.37M10.96 10.79L10.57 8.95"/><path stroke-width="1.3" d="M6.80 16.70L6.80 20.70M5.07 17.70L8.53 19.70M8.53 17.70L5.07 19.70M15.50 19.10L15.50 22.50M14.03 19.95L16.97 21.65M16.97 19.95L14.03 21.65"/></svg>
+    <div class="temps">34° <small>high</small> 27° <small>tonight</small></div>
+  </div>
+  <p>Snow through the morning, 2 to 4 inches possible.</p><p class="hazard"><span class="alert">Winter weather advisory</span> · until 4 p.m., icy roads after dark</p>
+  <div class="forecast"><div><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6 4.3 4.3 0 1 1 3.5 8.6h-1"/><path d="M8.2 16.5l-1.6 3.2M17.4 16.5l-1.6 3.2"/><path stroke-width="1.3" d="M11.85 16.2v5M9.65 17.5l4.4 2.4M14.05 17.5l-4.4 2.4"/></svg><span><strong>Sat · 37°</strong>Rain and snow</span></div><div><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 8h9.2a2.7 2.7 0 1 0-2.7-2.7M3 12.5h14.6a2.7 2.7 0 1 1-2.7 2.7M3 17h8.5"/> </svg><span><strong>Sun · 44°</strong>Windy, milder</span></div></div>
+</div><section class="travel">
+  <h2>Travel</h2>
+  <p class="asof">From the morning briefing</p>
+  <dl class="routes"><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/> </svg>Clinton–Mukilteo</dt><dd><span class="alert">One-boat service</span> · Kittitas out; hourly sailings, expect waits at Clinton</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/> </svg>Coupeville–Port Townsend</dt><dd>No disruption reported</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-10 7-3 4m9-4 3 4m-9-8h.01m5 0h.01"/> </svg>Sounder N Line</dt><dd>No alert posted</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/> </svg>I-5</dt><dd><span class="advisory">Chains advised</span> · Icy stretches Everett to Seattle</dd></div><div class="route"><dt><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#13305b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/> </svg>I-405</dt><dd>No significant disruption listed</dd></div></dl>
+</section></div></div>
+</main></body></html>

@@ -1,0 +1,69 @@
+{
+    "_comment": "DESIGN MOCK ONLY (Dec 23, 2026). Not schema v5, not read by any builder. weatherStructured/travelStructured are the names schema v5 already reserves for a future deliberate version. All values below are invented to exercise the layout.",
+    "travelStructured": {
+        "asOf": "From the morning briefing",
+        "routes": [
+            {
+                "detail": "No disruption reported",
+                "id": "clinton-mukilteo",
+                "mode": "ferry",
+                "name": "Clinton\u2013Mukilteo",
+                "status": "clear",
+                "statusLabel": null
+            },
+            {
+                "detail": "Salish elevator out",
+                "id": "coupeville-port-townsend",
+                "mode": "ferry",
+                "name": "Coupeville\u2013Port Townsend",
+                "status": "advisory",
+                "statusLabel": "Accessibility advisory"
+            },
+            {
+                "detail": "No alert posted",
+                "id": "sounder-n",
+                "mode": "rail",
+                "name": "Sounder N Line",
+                "status": "clear",
+                "statusLabel": null
+            },
+            {
+                "detail": "Seattle express lanes, Fri 11 p.m.\u2013Sun 10 a.m.",
+                "id": "i5",
+                "mode": "road",
+                "name": "I-5",
+                "status": "alert",
+                "statusLabel": "Scheduled closure"
+            },
+            {
+                "detail": "No significant disruption listed",
+                "id": "i405",
+                "mode": "road",
+                "name": "I-405",
+                "status": "clear",
+                "statusLabel": null
+            }
+        ]
+    },
+    "weatherStructured": {
+        "condition": "rain",
+        "hazard": null,
+        "highF": 44,
+        "lowF": 35,
+        "outlook": [
+            {
+                "condition": "cloud",
+                "date": "2026-12-26",
+                "highF": 43,
+                "label": "Mostly cloudy"
+            },
+            {
+                "condition": "partly-cloudy",
+                "date": "2026-12-27",
+                "highF": 48,
+                "label": "Partly cloudy, milder"
+            }
+        ],
+        "summary": "50% chance of rain, mainly before 2 p.m."
+    }
+}

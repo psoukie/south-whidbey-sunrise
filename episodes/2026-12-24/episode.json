@@ -1,0 +1,347 @@
+{
+ "schema": 5,
+ "date": "2026-12-24",
+ "episode": 22,
+ "title": "Christmas Eve winds ease, Coupeville ferry cut; Peter Pan goes wrong at Seattle Rep",
+ "guid": "d40ec769-bccd-4213-bc9f-c41de0d0b6ad",
+ "pubDate": "Thu, 24 Dec 2026 14:02:24 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-24.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-24.mp3",
+  "length": 5527593,
+  "durationSeconds": 655
+ },
+ "topStory": {
+  "summary": "High wind warning for Island County until 7 AM with a 60 mph gust at Naval Air Station Whidbey Island, no reported South Whidbey outages early today, coastal flood advisory until 10 AM and the Coupeville ferry cut at both ends of Christmas Eve",
+  "headline": "Christmas Eve winds ease, Coupeville ferry cut",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://wxalerts.org/alerts/0nVrKf56/high-wind-warning-island-county-wa-2026-12-24/"
+  }
+ },
+ "weather": "Rain tapering to showers today, high near 46, gusts subsiding by midday; quieter Christmas Day near 48, rain and gusty wind returning Saturday",
+ "headlines": {
+  "local": [
+   {
+    "summary": "Governor Ferguson issues emergency proclamation after storms cut power to more than 448,000 customers at the peak, with Basic Food replacement available within 10 days of a food loss",
+    "headline": "Ferguson emergency speeds power crews",
+    "source": {
+     "name": "Office of the Governor",
+     "url": "https://governor.wa.gov/news/2026/governor-ferguson-issues-emergency-proclamation-help-restore-power-ahead-next-round-storms"
+    }
+   },
+   {
+    "summary": "Good Cheer to close its Clinton thrift store at Ken's Korner by the end of January, citing a smaller storefront and higher costs, with deep discounts through January",
+    "headline": "Good Cheer closing Clinton thrift store",
+    "source": {
+     "name": "Coupeville Sports",
+     "url": "https://coupevillesports.com/2026/12/10/good-cheer-closes-clinton-thrift-store/"
+    }
+   },
+   {
+    "summary": "Port of Seattle apologizes for Sunday's SeaTac snow chaos, when all three runways closed and hundreds of flights were canceled, and promises a public review after the holidays",
+    "headline": "Port apologizes for SeaTac snow chaos",
+    "source": {
+     "name": "Daily Tacoma",
+     "url": "https://dailytacoma.com/news/2026-12-24/sea-tac-apology"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "President Trump signs the first five year farm bill since 2018, delaying to 2029 a SNAP cost shift projected at roughly $95 million a year for Washington",
+    "headline": "Farm bill delays SNAP cost shift",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.wvlt.tv/2026/12/23/farm-bill-would-expand-ethanol-use-delay-snap-changes/"
+    }
+   },
+   {
+    "summary": "The United States and China extend their tariff capping trade truce by six months, to July 10, 2027",
+    "headline": "U.S. China trade truce extended",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://connect.netscape.com/news/story/0001/20261224/35c0c1d24eaae230333cc930de3d7061"
+    }
+   },
+   {
+    "summary": "A federal judge temporarily blocks the administration from making more than 4,400 Somali refugees subject to immediate deportation",
+    "headline": "Judge blocks Somali refugee deportations",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/world/us-judge-temporarily-blocks-trump-effort-deport-somali-refugees-2026-12-23/"
+    }
+   }
+  ],
+  "world": [
+   "Ukraine and Russia's Christmas ceasefire has taken effect",
+   "A landslide in southern Peru has killed at least 54 people",
+   "The United Nations has named a caretaker leader after Security Council deadlock"
+  ]
+ },
+ "comingUp": null,
+ "travel": "Coupeville morning sailings cancelled for lack of crew and evening sailings for tides, last boat 6 PM; Mukilteo Clinton no alert, Sounder reduced, chains required at Snoqualmie Pass",
+ "feature": {
+  "name": "Arts and Entertainment",
+  "text": "Peter Pan Goes Wrong at Seattle Rep through January 3, plus Pacific Northwest Ballet's closing Nutcracker weekend, Coupeville Noon Year's Eve, WICA New Year's Eve comedy and Langley Library SnowBall",
+  "headline": "Peter Pan goes wrong at Seattle Rep",
+  "source": {
+   "name": "Seattle Rep",
+   "url": "https://www.seattlerep.org/plays/202627-season/peter-pan-goes-wrong"
+  }
+ },
+ "almanac": "Minus 3.9 foot low tide at Sandy Point at 10:57 tonight, the lowest low of December, with a Christmas Eve greeting",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0.0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Thursday, December twenty-fourth. I'm Clara Bennett. Welcome to South Whidbey Sunrise.",
+    "Christmas Eve begins under a high wind warning for Island County, in effect until seven this morning. The National Weather Service recorded a gust of sixty miles an hour overnight at Naval Air Station Whidbey Island, with south winds of twenty to thirty-five and gusts up to sixty expected early today, easing by midday. So far, the south end has come through better than feared. Puget Sound Energy's outage feed showed no reported outages in Langley, Clinton, or Freeland early this morning.",
+    "The water is the other half of this storm. A coastal flood advisory runs until ten, with a king tide of twelve point six feet at Sandy Point right around six and minor flooding possible along low shorelines. And the Coupeville ferry is cut at both ends of the day. The Salish is out of service to start the morning for lack of crew, and tides cancel the evening sailings, so the last boat out of Coupeville leaves at six tonight. The Mukilteo Clinton route had no alert posted, on what Washington State Ferries expects to be one of its busiest days of the holidays.",
+    "Marina Solberg has the Christmas Eve forecast."
+   ]
+  },
+  {
+   "start": "00:01:20",
+   "startSeconds": 80.701,
+   "title": "Weather",
+   "paragraphs": [
+    "Thanks, Clara. Here's the forecast as of about six this morning.",
+    "Rain is the story for the first half of today, tapering to showers this afternoon as the front moves through. The high reaches about forty-six. That high wind warning expires at seven, the coastal flood advisory at ten, and the threat of strong gusts should subside by midday, though it will stay breezy near the water. If you're driving a high profile vehicle this morning, give the gusts some respect.",
+    "Tonight brings a few showers and a low around forty-two. Christmas Day is the quieter day of the stretch: mostly cloudy, a high near forty-eight, scattered showers, and even a few sunbreaks possible. Saturday, the pattern turns active again. Rain returns, the high stays in the upper forties, and another round of gusty wind could build over Island County by Saturday afternoon.",
+    "One warning for anyone headed over the mountains. A winter storm warning covers the Cascades until four o'clock Friday afternoon, with up to a foot of snow at the passes through early Friday.",
+    "Over to Daniel for the local news."
+   ]
+  },
+  {
+   "start": "00:02:23",
+   "startSeconds": 143.867,
+   "title": "News",
+   "paragraphs": [
+    "In local news, Governor Bob Ferguson issued a statewide emergency proclamation on Wednesday to speed power restoration ahead of the next round of storms. The governor's office says more than four hundred forty-eight thousand utility customers lost power at the peak of the storms that began Sunday. The proclamation waives certain motor carrier and vehicle requirements so crews and equipment can reach Washington quickly, and it activates the National Guard and State Guard if needed. Puget Sound Energy said Wednesday evening it had more than a hundred thirty-two crews working, about triple its normal number, and warned some customers in its system may remain without power beyond Christmas Day.",
+    "There is a practical piece for island households that lost food in Sunday's outage. Food bought with Basic Food benefits may be replaced, up to a household's monthly allotment, if you contact the state within ten days of the loss. The number is eight seven seven, five zero one, two two three three.",
+    "Good Cheer will close its Clinton thrift store at Ken's Korner by the end of January. The organization announced the decision earlier this month, saying a move into a smaller storefront, a significant increase in cost per square foot, and other operating expenses made the store unsustainable, and no viable alternative location has been found. Deep discounts are running between now and the end of January to move the remaining inventory. For Clinton, it is another change at Ken's Korner, where the Red Apple grocery departed and a Grocery Outlet took its place.",
+    "The Port of Seattle apologized on Wednesday for Sunday's chaos at SeaTac. About five inches of heavy, wet snow closed all three runways at the peak of the storm, hundreds of flights were canceled, and some passengers spent hours on planes waiting for a gate. The port promised a public review after the holiday rush, together with the airlines and the Federal Aviation Administration. Schedules have been recovering since, but today is still a peak holiday travel day, and the storm that crossed Whidbey overnight brought gusty southerly winds and rain to the airport this morning.",
+    "In national news, President Trump signed the first five year farm bill since twenty eighteen on Wednesday, and it carries a direct Washington consequence. It delays by two years, to October twenty twenty-nine, a requirement that states with food assistance error rates of six percent or higher pay part of the benefit costs. Senator Patty Murray's office says nearly nine hundred thousand Washingtonians rely on Basic Food, and the shift was projected at roughly ninety-five million dollars a year. It also allows year round E fifteen gasoline sales, the Associated Press reports.",
+    "The United States and China have extended their tariff capping trade truce by six months, to July tenth, twenty twenty-seven, instead of letting it expire in January.",
+    "A federal judge on Wednesday temporarily blocked the Trump administration from making more than four thousand four hundred Somali immigrants, admitted to the United States as refugees, subject to immediate deportation.",
+    "In the world headlines: Ukraine and Russia's Christmas ceasefire has taken effect, a Peru landslide has killed at least fifty-four people, and the United Nations has a caretaker leader.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:05:58",
+   "startSeconds": 358.619,
+   "title": "Travel",
+   "paragraphs": [
+    "Here's the travel picture at about six this morning, and the Coupeville Port Townsend ferry leads it. For lack of crew, the six thirty sailing from Port Townsend and the seven fifteen from Coupeville are canceled, and Washington State Ferries had posted no resumption time at our check. Tides take the evening: the final sailings today are five fifteen from Port Townsend and six o'clock from Coupeville. Tomorrow and Saturday the last Coupeville boat is seven thirty. The alternates are Edmonds Kingston and Mukilteo Clinton.",
+    "Mukilteo Clinton itself had no delay or cancellation alert this morning, but today is one of the busiest expected days of the holiday period, so delays in both directions are possible. The Sounder N Line runs a reduced Christmas Eve schedule, two trains each way: out of Everett at six forty-five and seven forty-five this morning, back from Seattle at four thirty and five forty-five, and no Sounder service tomorrow. Island Transit also takes Christmas Day off. On the highways, no I five closures were listed in Washington at our check. At Snoqualmie Pass, though, chains are required on all vehicles except all wheel drive, in both directions.",
+    "Tessa Marrow has Arts and Entertainment."
+   ]
+  },
+  {
+   "start": "00:07:13",
+   "startSeconds": 433.63,
+   "title": "Arts and Entertainment",
+   "paragraphs": [
+    "Christmas Day itself is largely dark on stage, and the island's holiday productions have mostly closed. Whidbey Playhouse's A Christmas Carol and the Whidbey Nutcracker at WICA both ended Sunday. So this week's outing worth planning around is in Seattle, and it is pointedly not another Nutcracker.",
+    "Peter Pan Goes Wrong is running at Seattle Rep through January third, with performances added due to popular demand. The Cornley Drama Society, the fictional amateur troupe from The Play That Goes Wrong, returns to attempt Peter Pan, and everything the title promises follows: missed cues, malfunctioning scenery, and literally high flying mishaps. It is by Jonathan Sayer, Henry Lewis, and Henry Shields, the creators of The Play That Goes Wrong, and directed by the Rep's artistic director, Damaso Rodriguez.",
+    "The cast is half the joke. Darius Pierce plays Chris, the Cornley director, along with Mr. Darling and Captain Hook. Darragh Kennan's Dennis wears headphones on stage because he cannot remember his lines. Anne Allgood begins as the narrator and ends up a pirate with an eye patch. Chip Sherman's Trevor, the frazzled stage manager, is wandering the lobby before the show even starts, and the flying, designed by Paul Rubin, is real flying, which is exactly the problem for Cornley. Every actor plays at least two characters, on a rotating stage that does nobody any favors, and reviewers have been leaving in tears, the laughing kind. For a family that has done the Nutcracker and the Carol, this is the holiday show with no reverence in it at all, and that is the recommendation. It plays the Bagley Wright Theater at Seattle Center, runs about two hours and fifteen minutes with an intermission, and the Rep's calendar has the curtain times for the days between Christmas and January third. There is a food drive at the theatre for the whole run, if you want to bring a can along with the family.",
+    "Four more dates for the week ahead. Pacific Northwest Ballet's Nutcracker closes this weekend at McCaw Hall, Saturday and Sunday at twelve thirty and five thirty, with Sunday as Pajama Day, and a digital stream available through Sunday if you would rather skip the ferry.",
+    "On Thursday, New Year's Eve, the Coupeville Library holds a Noon Year's Eve Party from eleven to one, with puzzles, games, and a countdown just before noon. That night at seven thirty, WICA in Langley presents its New Year's Eve comedy show, standouts from Seattle's comedy competition.",
+    "And on Saturday, January second, Langley Library hosts a SnowBall from one to four, a family dance and snowball fight to start the year. I'm Tessa Marrow."
+   ]
+  },
+  {
+   "start": "00:10:13",
+   "startSeconds": 613.804,
+   "title": "Closing",
+   "paragraphs": [
+    "The same water that flooded shorelines this morning runs out tonight. The low tide at Sandy Point at ten fifty-seven tonight is minus three point nine feet, the lowest low of December, a drop of more than fifteen feet from this afternoon's high. However you spend the short daylight in between, Merry Christmas Eve from all of us at South Whidbey Sunrise.",
+    "That's South Whidbey Sunrise. Join us again on Monday for more news and a look at Sports. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "startSeconds": 6.38,
+   "endSeconds": 12.797,
+   "speaker": "Clara Bennett",
+   "text": "Good morning. It's Thursday, December twenty-fourth. I'm Clara Bennett. Welcome to South Whidbey Sunrise."
+  },
+  {
+   "startSeconds": 12.797,
+   "endSeconds": 42.863,
+   "speaker": "Clara Bennett",
+   "text": "Christmas Eve begins under a high wind warning for Island County, in effect until seven this morning. The National Weather Service recorded a gust of sixty miles an hour overnight at Naval Air Station Whidbey Island, with south winds of twenty to thirty-five and gusts up to sixty expected early today, easing by midday. So far, the south end has come through better than feared. Puget Sound Energy's outage feed showed no reported outages in Langley, Clinton, or Freeland early this morning."
+  },
+  {
+   "startSeconds": 42.863,
+   "endSeconds": 77.39,
+   "speaker": "Clara Bennett",
+   "text": "The water is the other half of this storm. A coastal flood advisory runs until ten, with a king tide of twelve point six feet at Sandy Point right around six and minor flooding possible along low shorelines. And the Coupeville ferry is cut at both ends of the day. The Salish is out of service to start the morning for lack of crew, and tides cancel the evening sailings, so the last boat out of Coupeville leaves at six tonight. The Mukilteo Clinton route had no alert posted, on what Washington State Ferries expects to be one of its busiest days of the holidays."
+  },
+  {
+   "startSeconds": 77.39,
+   "endSeconds": 80.201,
+   "speaker": "Clara Bennett",
+   "text": "Marina Solberg has the Christmas Eve forecast."
+  },
+  {
+   "startSeconds": 81.701,
+   "endSeconds": 85.389,
+   "speaker": "Marina Solberg",
+   "text": "Thanks, Clara. Here's the forecast as of about six this morning."
+  },
+  {
+   "startSeconds": 85.389,
+   "endSeconds": 108.615,
+   "speaker": "Marina Solberg",
+   "text": "Rain is the story for the first half of today, tapering to showers this afternoon as the front moves through. The high reaches about forty-six. That high wind warning expires at seven, the coastal flood advisory at ten, and the threat of strong gusts should subside by midday, though it will stay breezy near the water. If you're driving a high profile vehicle this morning, give the gusts some respect."
+  },
+  {
+   "startSeconds": 108.615,
+   "endSeconds": 130.4,
+   "speaker": "Marina Solberg",
+   "text": "Tonight brings a few showers and a low around forty-two. Christmas Day is the quieter day of the stretch: mostly cloudy, a high near forty-eight, scattered showers, and even a few sunbreaks possible. Saturday, the pattern turns active again. Rain returns, the high stays in the upper forties, and another round of gusty wind could build over Island County by Saturday afternoon."
+  },
+  {
+   "startSeconds": 130.4,
+   "endSeconds": 141.408,
+   "speaker": "Marina Solberg",
+   "text": "One warning for anyone headed over the mountains. A winter storm warning covers the Cascades until four o'clock Friday afternoon, with up to a foot of snow at the passes through early Friday."
+  },
+  {
+   "startSeconds": 141.408,
+   "endSeconds": 143.367,
+   "speaker": "Marina Solberg",
+   "text": "Over to Daniel for the local news."
+  },
+  {
+   "startSeconds": 144.867,
+   "endSeconds": 189.113,
+   "speaker": "Daniel Reyes",
+   "text": "In local news, Governor Bob Ferguson issued a statewide emergency proclamation on Wednesday to speed power restoration ahead of the next round of storms. The governor's office says more than four hundred forty-eight thousand utility customers lost power at the peak of the storms that began Sunday. The proclamation waives certain motor carrier and vehicle requirements so crews and equipment can reach Washington quickly, and it activates the National Guard and State Guard if needed. Puget Sound Energy said Wednesday evening it had more than a hundred thirty-two crews working, about triple its normal number, and warned some customers in its system may remain without power beyond Christmas Day."
+  },
+  {
+   "startSeconds": 189.113,
+   "endSeconds": 208.039,
+   "speaker": "Daniel Reyes",
+   "text": "There is a practical piece for island households that lost food in Sunday's outage. Food bought with Basic Food benefits may be replaced, up to a household's monthly allotment, if you contact the state within ten days of the loss. The number is eight seven seven, five zero one, two two three three."
+  },
+  {
+   "startSeconds": 208.839,
+   "endSeconds": 243.32,
+   "speaker": "Clara Bennett",
+   "text": "Good Cheer will close its Clinton thrift store at Ken's Korner by the end of January. The organization announced the decision earlier this month, saying a move into a smaller storefront, a significant increase in cost per square foot, and other operating expenses made the store unsustainable, and no viable alternative location has been found. Deep discounts are running between now and the end of January to move the remaining inventory. For Clinton, it is another change at Ken's Korner, where the Red Apple grocery departed and a Grocery Outlet took its place."
+  },
+  {
+   "startSeconds": 244.12,
+   "endSeconds": 281.057,
+   "speaker": "Daniel Reyes",
+   "text": "The Port of Seattle apologized on Wednesday for Sunday's chaos at SeaTac. About five inches of heavy, wet snow closed all three runways at the peak of the storm, hundreds of flights were canceled, and some passengers spent hours on planes waiting for a gate. The port promised a public review after the holiday rush, together with the airlines and the Federal Aviation Administration. Schedules have been recovering since, but today is still a peak holiday travel day, and the storm that crossed Whidbey overnight brought gusty southerly winds and rain to the airport this morning."
+  },
+  {
+   "startSeconds": 281.857,
+   "endSeconds": 317.775,
+   "speaker": "Clara Bennett",
+   "text": "In national news, President Trump signed the first five year farm bill since twenty eighteen on Wednesday, and it carries a direct Washington consequence. It delays by two years, to October twenty twenty-nine, a requirement that states with food assistance error rates of six percent or higher pay part of the benefit costs. Senator Patty Murray's office says nearly nine hundred thousand Washingtonians rely on Basic Food, and the shift was projected at roughly ninety-five million dollars a year. It also allows year round E fifteen gasoline sales, the Associated Press reports."
+  },
+  {
+   "startSeconds": 318.575,
+   "endSeconds": 328.762,
+   "speaker": "Daniel Reyes",
+   "text": "The United States and China have extended their tariff capping trade truce by six months, to July tenth, twenty twenty-seven, instead of letting it expire in January."
+  },
+  {
+   "startSeconds": 328.762,
+   "endSeconds": 342.139,
+   "speaker": "Daniel Reyes",
+   "text": "A federal judge on Wednesday temporarily blocked the Trump administration from making more than four thousand four hundred Somali immigrants, admitted to the United States as refugees, subject to immediate deportation."
+  },
+  {
+   "startSeconds": 342.939,
+   "endSeconds": 355.88,
+   "speaker": "Clara Bennett",
+   "text": "In the world headlines: Ukraine and Russia's Christmas ceasefire has taken effect, a Peru landslide has killed at least fifty-four people, and the United Nations has a caretaker leader."
+  },
+  {
+   "startSeconds": 355.88,
+   "endSeconds": 358.119,
+   "speaker": "Clara Bennett",
+   "text": "Over to Marina for traffic info."
+  },
+  {
+   "startSeconds": 359.619,
+   "endSeconds": 391.496,
+   "speaker": "Marina Solberg",
+   "text": "Here's the travel picture at about six this morning, and the Coupeville Port Townsend ferry leads it. For lack of crew, the six thirty sailing from Port Townsend and the seven fifteen from Coupeville are canceled, and Washington State Ferries had posted no resumption time at our check. Tides take the evening: the final sailings today are five fifteen from Port Townsend and six o'clock from Coupeville. Tomorrow and Saturday the last Coupeville boat is seven thirty. The alternates are Edmonds Kingston and Mukilteo Clinton."
+  },
+  {
+   "startSeconds": 391.496,
+   "endSeconds": 430.705,
+   "speaker": "Marina Solberg",
+   "text": "Mukilteo Clinton itself had no delay or cancellation alert this morning, but today is one of the busiest expected days of the holiday period, so delays in both directions are possible. The Sounder N Line runs a reduced Christmas Eve schedule, two trains each way: out of Everett at six forty-five and seven forty-five this morning, back from Seattle at four thirty and five forty-five, and no Sounder service tomorrow. Island Transit also takes Christmas Day off. On the highways, no I five closures were listed in Washington at our check. At Snoqualmie Pass, though, chains are required on all vehicles except all wheel drive, in both directions."
+  },
+  {
+   "startSeconds": 430.705,
+   "endSeconds": 433.129,
+   "speaker": "Marina Solberg",
+   "text": "Tessa Marrow has Arts and Entertainment."
+  },
+  {
+   "startSeconds": 434.63,
+   "endSeconds": 454.976,
+   "speaker": "Tessa Marrow",
+   "text": "Christmas Day itself is largely dark on stage, and the island's holiday productions have mostly closed. Whidbey Playhouse's A Christmas Carol and the Whidbey Nutcracker at WICA both ended Sunday. So this week's outing worth planning around is in Seattle, and it is pointedly not another Nutcracker."
+  },
+  {
+   "startSeconds": 454.976,
+   "endSeconds": 489.796,
+   "speaker": "Tessa Marrow",
+   "text": "Peter Pan Goes Wrong is running at Seattle Rep through January third, with performances added due to popular demand. The Cornley Drama Society, the fictional amateur troupe from The Play That Goes Wrong, returns to attempt Peter Pan, and everything the title promises follows: missed cues, malfunctioning scenery, and literally high flying mishaps. It is by Jonathan Sayer, Henry Lewis, and Henry Shields, the creators of The Play That Goes Wrong, and directed by the Rep's artistic director, Damaso Rodriguez."
+  },
+  {
+   "startSeconds": 489.796,
+   "endSeconds": 564.761,
+   "speaker": "Tessa Marrow",
+   "text": "The cast is half the joke. Darius Pierce plays Chris, the Cornley director, along with Mr. Darling and Captain Hook. Darragh Kennan's Dennis wears headphones on stage because he cannot remember his lines. Anne Allgood begins as the narrator and ends up a pirate with an eye patch. Chip Sherman's Trevor, the frazzled stage manager, is wandering the lobby before the show even starts, and the flying, designed by Paul Rubin, is real flying, which is exactly the problem for Cornley. Every actor plays at least two characters, on a rotating stage that does nobody any favors, and reviewers have been leaving in tears, the laughing kind. For a family that has done the Nutcracker and the Carol, this is the holiday show with no reverence in it at all, and that is the recommendation. It plays the Bagley Wright Theater at Seattle Center, runs about two hours and fifteen minutes with an intermission, and the Rep's calendar has the curtain times for the days between Christmas and January third. There is a food drive at the theatre for the whole run, if you want to bring a can along with the family."
+  },
+  {
+   "startSeconds": 564.761,
+   "endSeconds": 583.263,
+   "speaker": "Tessa Marrow",
+   "text": "Four more dates for the week ahead. Pacific Northwest Ballet's Nutcracker closes this weekend at McCaw Hall, Saturday and Sunday at twelve thirty and five thirty, with Sunday as Pajama Day, and a digital stream available through Sunday if you would rather skip the ferry."
+  },
+  {
+   "startSeconds": 583.263,
+   "endSeconds": 602.79,
+   "speaker": "Tessa Marrow",
+   "text": "On Thursday, New Year's Eve, the Coupeville Library holds a Noon Year's Eve Party from eleven to one, with puzzles, games, and a countdown just before noon. That night at seven thirty, WICA in Langley presents its New Year's Eve comedy show, standouts from Seattle's comedy competition."
+  },
+  {
+   "startSeconds": 602.79,
+   "endSeconds": 613.304,
+   "speaker": "Tessa Marrow",
+   "text": "And on Saturday, January second, Langley Library hosts a SnowBall from one to four, a family dance and snowball fight to start the year. I'm Tessa Marrow."
+  },
+  {
+   "startSeconds": 614.804,
+   "endSeconds": 636.314,
+   "speaker": "Clara Bennett",
+   "text": "The same water that flooded shorelines this morning runs out tonight. The low tide at Sandy Point at ten fifty-seven tonight is minus three point nine feet, the lowest low of December, a drop of more than fifteen feet from this afternoon's high. However you spend the short daylight in between, Merry Christmas Eve from all of us at South Whidbey Sunrise."
+  },
+  {
+   "startSeconds": 637.115,
+   "endSeconds": 650.64,
+   "speaker": "Daniel Reyes",
+   "text": "That's South Whidbey Sunrise. Join us again on Monday for more news and a look at Sports. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-24/transcript.vtt",
+  "txt": "episodes/2026-12-24/transcript.txt"
+ }
+}

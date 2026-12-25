@@ -1344,7 +1344,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
     if ep["almanac"]:
         sidebar.append(f"""
           <section class="home-sidebar-note" aria-labelledby="home-almanac-title">
-            <h2 id="home-almanac-title">Almanac</h2>
+            <h2 id="home-almanac-title">Skies and Tides</h2>
             <p>{esc_text(ep["almanac"])}</p>
           </section>""")
     if latest:

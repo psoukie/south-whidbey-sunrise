@@ -46,7 +46,7 @@
  "$id": "https://southwhidbeysunrise.com/schema/episode-v6.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builder (builder/build_site.py in the GitHub repo). v6 is v5 plus structured weather and travel for the website sidebar boxes: 'weatherStructured' (today's condition, high/low, one summary sentence, an optional hazard, and exactly two outlook days) and 'travelStructured' (exactly six fixed routes in fixed order, each clear, warning, or closed). Both are web-only: the spoken 'weather' and 'travel' prose, the audio, the transcripts, the description, and the RSS item are unchanged, and the structured fields never enter the feed. Production authors them in episodes/<date>/weather-travel.json (outlook days carry no date there); the emitter validates hard, fills the outlook dates as episode date +1 and +2, and copies both fields into the manifest. Route names and icons are the builder's fixed table, derived from the route id, never authored. Everything else is v5 unchanged: exact transcript timing in 'cues', exact chapter markers, the VTT rendered from the cues alone identically on the production machine and in the repo builder, publication freezing an episode (published episodes are never re-rendered, so no earlier manifest is ever read again), stories as {headline, summary, source}, World as plain strings, the feature as {name, headline, text, source}. See episode-schema-v6.md for the full spec and the schema/config copy rule.",
+ "description": "The episode.json contract between Sunrise production (the emitter, tools/build_episode_json.py) and the website builder (builder/build_site.py in the GitHub repo). v6 is v5 plus structured weather and travel for the website sidebar boxes: 'weatherStructured' (today's condition, high/low, one summary sentence, an optional hazard, and exactly two outlook days) and 'travelStructured' (exactly six fixed routes in fixed order, each clear, warning, closed, or no-data). Both are web-only: the spoken 'weather' and 'travel' prose, the audio, the transcripts, the description, and the RSS item are unchanged, and the structured fields never enter the feed. Production authors them in episodes/<date>/weather-travel.json (outlook days carry no date there); the emitter validates hard, fills the outlook dates as episode date +1 and +2, and copies both fields into the manifest. Route names and icons are the builder's fixed table, derived from the route id, never authored. Everything else is v5 unchanged: exact transcript timing in 'cues', exact chapter markers, the VTT rendered from the cues alone identically on the production machine and in the repo builder, publication freezing an episode (published episodes are never re-rendered, so no earlier manifest is ever read again), stories as {headline, summary, source}, World as plain strings, the feature as {name, headline, text, source}. See episode-schema-v6.md for the full spec and the schema/config copy rule.",
  "properties": {
   "almanac": {
    "type": [
@@ -275,7 +275,7 @@
   },
   "travelStructured": {
    "additionalProperties": false,
-   "description": "Structured travel for the website box, web-only: exactly six routes in this fixed order — clinton-mukilteo, coupeville-port-townsend, sounder-n, light-rail-lynnwood, i5, i405. Names and icons are the builder's fixed table (Clinton–Mukilteo/ferry, Coupeville–Port Townsend/ferry, Sounder N Line/sounder, Light rail from Lynnwood/light-rail, I-5/road, I-405/road), never authored; there is no SR 520. 'status' is whether it is running: clear, warning (running with trouble — delays, advisory, icy), or closed (not running, including a scheduled closure). Clear carries no words beyond 'Clear' itself, so 'label' and 'detail' are null; warning and closed carry both — a short 'label' (e.g. 'Delays', 'Cancelled', 'Scheduled closure') the builder colors amber or red, and a short 'detail'. The box's date is derived from the episode date; no as-of field is authored.",
+   "description": "Structured travel for the website box, web-only: exactly six routes in this fixed order — clinton-mukilteo, coupeville-port-townsend, sounder-n, light-rail-lynnwood, i5, i405. Names and icons are the builder's fixed table (Clinton–Mukilteo/ferry, Coupeville–Port Townsend/ferry, Sounder N Line/sounder, Light rail from Lynnwood/light-rail, I-5/road, I-405/road), never authored; there is no SR 520. 'status' is whether it is running: clear, warning (running with trouble — delays, advisory, icy), closed (not running, including a scheduled closure), or no-data (the official source could not be checked; displayed 'No data', never dressed as clear). Clear and no-data carry no words beyond the status itself, so 'label' and 'detail' are null; warning and closed carry both — a short 'label' (e.g. 'Delays', 'Cancelled', 'Scheduled closure') the builder colors amber or red, and a short 'detail'. The box's date is derived from the episode date; no as-of field is authored.",
    "properties": {
     "routes": {
      "items": false,
@@ -289,7 +289,10 @@
          "if": {
           "properties": {
            "status": {
-            "const": "clear"
+            "enum": [
+             "clear",
+             "no-data"
+            ]
            }
           },
           "required": [
@@ -355,7 +358,8 @@
          "enum": [
           "clear",
           "warning",
-          "closed"
+          "closed",
+          "no-data"
          ]
         }
        },
@@ -374,7 +378,10 @@
          "if": {
           "properties": {
            "status": {
-            "const": "clear"
+            "enum": [
+             "clear",
+             "no-data"
+            ]
            }
           },
           "required": [
@@ -440,7 +447,8 @@
          "enum": [
           "clear",
           "warning",
-          "closed"
+          "closed",
+          "no-data"
          ]
         }
        },
@@ -459,7 +467,10 @@
          "if": {
           "properties": {
            "status": {
-            "const": "clear"
+            "enum": [
+             "clear",
+             "no-data"
+            ]
            }
           },
           "required": [
@@ -525,7 +536,8 @@
          "enum": [
           "clear",
           "warning",
-          "closed"
+          "closed",
+          "no-data"
          ]
         }
        },
@@ -544,7 +556,10 @@
          "if": {
           "properties": {
            "status": {
-            "const": "clear"
+            "enum": [
+             "clear",
+             "no-data"
+            ]
            }
           },
           "required": [
@@ -610,7 +625,8 @@
          "enum": [
           "clear",
           "warning",
-          "closed"
+          "closed",
+          "no-data"
          ]
         }
        },
@@ -629,7 +645,10 @@
          "if": {
           "properties": {
            "status": {
-            "const": "clear"
+            "enum": [
+             "clear",
+             "no-data"
+            ]
            }
           },
           "required": [
@@ -695,7 +714,8 @@
          "enum": [
           "clear",
           "warning",
-          "closed"
+          "closed",
+          "no-data"
          ]
         }
        },
@@ -714,7 +734,10 @@
          "if": {
           "properties": {
            "status": {
-            "const": "clear"
+            "enum": [
+             "clear",
+             "no-data"
+            ]
            }
           },
           "required": [
@@ -780,7 +803,8 @@
          "enum": [
           "clear",
           "warning",
-          "closed"
+          "closed",
+          "no-data"
          ]
         }
        },

@@ -1055,12 +1055,13 @@ def _wt_when(day):
     return f'{day.strftime("%A")}, {WT_MONTHS[day.month - 1]} {day.day}'
 
 
-def _weather_box(ep, latest):
+def _weather_box(ep):
     w = ep["weather_structured"]
     day = date_cls.fromisoformat(ep["date"])
-    # "Today" only on the homepage edition; an episode page is a
-    # historical record, so its first column carries the weekday.
-    columns = [("Today" if latest else day.strftime("%a"), w)]
+    # Weekday in every column, never "Today": the homepage freezes at
+    # publish and Friday's box sits there all weekend. .wt-dow
+    # uppercases, so all three read WED THU FRI alike.
+    columns = [(day.strftime("%a"), w)]
     columns += [(date_cls.fromisoformat(o["date"]).strftime("%a"), o)
                 for o in w["outlook"]]
     days = "".join(
@@ -1090,8 +1091,11 @@ def _travel_box(ep):
     rows = []
     for rid, name, icon in WT_ROUTES:
         r = by_id[rid]
-        if r["status"] == "clear":
-            tail = '<span class="wt-ok">Clear</span>'
+        if r["status"] in ("clear", "no-data"):
+            # No data says so, in the same receding slot: an unchecked
+            # route is never dressed as clear.
+            word = "Clear" if r["status"] == "clear" else "No data"
+            tail = f'<span class="wt-ok">{word}</span>'
             detail = ""
         else:
             tail = ""
@@ -1129,7 +1133,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
     # The structured boxes replace the prose sidebar boxes in the
     # same sidebar slot, homepage and episode page alike; the prose
     # itself is untouched in the audio and transcript.
-    sidebar = [_weather_box(ep, latest), _travel_box(ep)]
+    sidebar = [_weather_box(ep), _travel_box(ep)]
     if ep["weather"] is None or ep["travel"] is None:
         warn(f"edition conditions: missing Weather/Travel field in "
              f"{ep['date']} manifest")

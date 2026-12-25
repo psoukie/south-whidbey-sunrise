@@ -73,7 +73,7 @@ def warn(msg):
 
 # ---------------------------------------------------------------- data
 
-CURRENT_SCHEMA = 5
+CURRENT_SCHEMA = 6
 NAV_START = "<!-- episode-nav -->"
 NAV_END = "<!-- /episode-nav -->"
 RECENT_PLACEHOLDER = "<!-- recent-episodes -->"
@@ -105,8 +105,10 @@ def load_episode(date):
                      for c in doc["chapters"]],
         "cues": doc["cues"],
         "weather": doc["weather"],
+        "weather_structured": doc["weatherStructured"],
         "coming_up": doc["comingUp"],
         "travel": doc["travel"],
+        "travel_structured": doc["travelStructured"],
         "almanac": doc["almanac"],
         "feature": doc["feature"],
         "top_story_full": doc["topStory"],
@@ -797,6 +799,57 @@ html {
   .home .chapter-nav h2, .home .transcript h2 { font-size: 1.25rem; }
   .home .transcript h3 { font-size: 1.125rem; }
 }
+
+/* Structured weather and travel boxes (schema v6, Dec 25, 2026):
+   Pavel's settled design. Headings recede to kickers; weather is
+   newspaper day columns (equal columns, hairlines, icon, high large,
+   low muted beneath, no HIGH/TONIGHT labels), a summary sentence
+   below, a hazard line when real. Travel is words only, no status
+   icons: "Clear" recedes at the right, the trouble label in amber or
+   red does the alarming, and route names keep identical weight and
+   color in every state -- people learn their row. Scoped to the new
+   .wt- classes throughout: frozen pages carry the prose boxes above
+   and share this stylesheet, so nothing here may restyle them. */
+.home-weather.wt-weather {
+  background: #fdf3d8; border-top: 3px solid #e3c97a; padding: 12px 16px;
+}
+.home-travel.wt-travel { padding: 12px 16px; margin-top: 14px; }
+.wt-weather h2.wt-kick, .wt-travel h2.wt-kick {
+  font: bold 10.5px var(--sans); letter-spacing: .14em;
+  text-transform: uppercase; margin: 0 0 9px;
+}
+.wt-weather h2.wt-kick { color: #7a6420; }
+.wt-travel h2.wt-kick { color: #3d6285; }
+.wt-kick span { color: #8a97a8; font-weight: normal; letter-spacing: .06em; }
+.wt-days { display: flex; text-align: center; }
+.wt-day { flex: 1; padding: 0 4px; min-width: 0; }
+.wt-day + .wt-day { border-left: 1px solid #d8cfae; }
+.wt-dow { font-size: 11px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+.wt-day svg { display: block; margin: 0 auto; }
+.wt-hi { font-family: var(--serif); font-size: 26px; font-weight: bold; line-height: 1.05; }
+.wt-lo { font-size: 13px; color: #6b7c90; line-height: 1.3; }
+.wt-cond { font-size: 10.5px; color: #344963; line-height: 1.25; margin-top: 2px; }
+.wt-weather p.wt-sum {
+  font-size: 12.5px; color: #344963; line-height: 1.45;
+  border-top: 1px solid #d8cfae; margin-top: 10px; padding-top: 8px;
+}
+.wt-weather p.wt-haz { font-size: 12.5px; margin-top: 5px; color: #344963; line-height: 1.45; }
+.wt-haz b { color: #982f2a; }
+.wt-route {
+  display: flex; align-items: flex-start; gap: 10.4px;
+  border-top: 1px solid #bdcad6; padding: 7px 0; font-size: 12.5px;
+}
+.wt-ti { width: 24px; flex: none; }
+.wt-ti svg { display: block; }
+.wt-rn { flex: 1; min-width: 0; }
+.wt-route .wt-name { font-size: 13px; font-weight: bold; color: #13305b; }
+.wt-det { font-size: 12px; color: #344963; line-height: 1.4; margin-top: 1px; }
+.wt-amb { color: #96690a; }
+.wt-red { color: #982f2a; }
+.wt-ok {
+  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: #7d8fa3; padding-top: 4px;
+}
 """
 
 
@@ -885,9 +938,10 @@ def audio_element(ep):
 
 # Homepage redesign (Dec 13, 2026), adapted from Pavel's ChatGPT
 # mockup. The mockup is a layout and visual-language reference only:
-# every editorial string below comes verbatim from a schema v5
-# manifest. Weather and travel are still prose, so no temperatures,
-# routes, statuses, icons, or check times are parsed or invented.
+# every editorial string below comes verbatim from a schema v6
+# manifest. Weather and travel render from the structured fields
+# (schema v6); the spoken prose stays in the manifest, the audio,
+# and the transcript, and nothing is parsed out of it.
 # About occupies the future calendar's sidebar space. Every Local
 # story, Local and U.S. alike, carries its manifest summary.
 
@@ -955,6 +1009,111 @@ def short_episode_card(ep, heading_level=3, include_year=False):
     parts.append('</article>')
     return "\n".join(parts)
 
+# Structured weather/travel (schema v6). The icons are Pavel's settled
+# hand-drawn 24x24 set (navy, 1.6 stroke, round caps), inlined so a
+# frozen page needs no asset that could later change under it; the
+# condition and route ids in the manifest are the only authored
+# choice. Route names, icons, and order are this fixed table, never
+# authored -- people learn their row.
+WT_ICONS = {
+    'sun': '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.6m0 13.4v2.6M2.7 12h2.6m13.4 0h2.6M5.4 5.4l1.8 1.8m9.6 9.6 1.8 1.8m0-13.2-1.8 1.8m-9.6 9.6-1.8 1.8"/>',
+    'partly-cloudy': '<path d="M6.01 11.42A4.2 4.2 0 0 1 13.30 8.36M3.50 11.20L0.90 11.20M5.46 6.46L3.62 4.62M10.20 4.50L10.20 1.90M14.94 6.46L16.78 4.62"/><g transform="translate(2.2,5.2) scale(0.92) translate(24.282,0) scale(-1,1)" stroke-width="1.739"><path d="M6 17h12a4 4 0 1 0-2-7.5A5.4 5.4 0 0 0 5.7 10 3.5 3.5 0 0 0 6 17Z"/></g>',
+    'cloud': '<path d="M6 17h12a4 4 0 1 0-2-7.5A5.4 5.4 0 0 0 5.7 10 3.5 3.5 0 0 0 6 17Z"/>',
+    'fog': '<path d="M5 6.8h11M3.2 10.4h8.8m2.5 0h5.5M6.8 14h14M4.5 17.6h7m2.5 0h3"/>',
+    'showers': '<path d="M6.07 9.13A4.2 4.2 0 0 1 11.40 6.64M3.30 10.60L0.70 10.60M5.26 5.86L3.42 4.02M10.00 3.90L10.00 1.30M14.74 5.86L16.58 4.02"/><g transform="translate(2.0,3.0) scale(0.92) translate(24.282,0) scale(-1,1)" stroke-width="1.739"><path d="M17 17h1a4 4 0 1 0-2-7.5A5.4 5.4 0 0 0 5.7 10 3.5 3.5 0 0 0 6 17h1"/></g><path d="M11 19.3l-1.4 2.8M16 19.3l-1.4 2.8"/>',
+    'rain': '<path d="M6 15H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6 4.3 4.3 0 1 1 3.5 8.6h-1"/><path d="M9 15l-2 4M13 15l-2 4M16.5 16l-2 4"/>',
+    'wind': '<path d="M3 8h9.2a2.7 2.7 0 1 0-2.7-2.7M3 12.5h14.6a2.7 2.7 0 1 1-2.7 2.7M3 17h8.5"/>',
+    'snow': '<path d="M6 13.5H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6A4.64 4.64 0 0 1 19.7 12.5"/><path stroke-width="1.15" d="M13.40 12.20L13.40 7.50M13.40 9.38L12.00 8.12M13.40 9.38L14.80 8.12M13.40 12.20L17.47 9.85M15.84 10.79L16.23 8.95M15.84 10.79L17.63 11.37M13.40 12.20L17.47 14.55M15.84 13.61L17.63 13.03M15.84 13.61L16.23 15.45M13.40 12.20L13.40 16.90M13.40 15.02L14.80 16.28M13.40 15.02L12.00 16.28M13.40 12.20L9.33 14.55M10.96 13.61L10.57 15.45M10.96 13.61L9.17 13.03M13.40 12.20L9.33 9.85M10.96 10.79L9.17 11.37M10.96 10.79L10.57 8.95"/><path stroke-width="1.3" d="M6.80 16.70L6.80 20.70M5.07 17.70L8.53 19.70M8.53 17.70L5.07 19.70M15.50 19.10L15.50 22.50M14.03 19.95L16.97 21.65M16.97 19.95L14.03 21.65"/>',
+    'wintry-mix': '<path d="M6 15H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6 4.3 4.3 0 1 1 3.5 8.6h-1"/><path d="M8.2 16.5l-1.6 3.2M17.4 16.5l-1.6 3.2"/><path stroke-width="1.3" d="M11.85 16.2v5M9.65 17.5l4.4 2.4M14.05 17.5l-4.4 2.4"/>',
+    'thunderstorm': '<path d="M6 15H5a3.5 3.5 0 0 1-.3-7 5.3 5.3 0 0 1 10-1.6 4.3 4.3 0 1 1 3.5 8.6h-1"/><path d="M13 14.5l-3.2 4.6h2.7l-1.3 3.4 3.8-5h-2.8l1.6-3Z"/>',
+    'ferry': '<path d="M5 13V8h14v5M8 8V5h8v3M5 19l-3-5 10-3 10 3-3 5M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>',
+    'sounder': '<path d="M5.7 17.4V7Q5.7 3.3 9 3h6Q18.3 3.3 18.3 7v10.4Q18.3 19 16.8 19H7.2Q5.7 19 5.7 17.4z"/> <path d="M5.7 8.8 9 7.8h6l3.3 1"/> <path d="M9.9 3v4.8M14.1 3v4.8"/> <circle cx="10.9" cy="10.2" r="0.8" fill="#13305b" stroke="none"/><circle cx="13.1" cy="10.2" r="0.8" fill="#13305b" stroke="none"/><circle cx="8.6" cy="13.7" r="0.8" fill="#13305b" stroke="none"/><circle cx="15.4" cy="13.7" r="0.8" fill="#13305b" stroke="none"/> <path d="M8.8 19 7 22.2M15.2 19l1.8 3.2"/>',
+    'light-rail': '<path stroke-width="1.15" d="M8.7 1.8h6.6M10 1.8l4 3.4M14 1.8l-4 3.4"/> <path d="M6 17.8V9.6Q6 5.2 10 5.2h4Q18 5.2 18 9.6v8.2Q18 19 16.6 19H7.4Q6 19 6 17.8z"/> <path d="M6 11.6q6 1.8 12 0"/> <circle cx="8.8" cy="16.2" r="0.8" fill="#13305b" stroke="none"/><circle cx="15.2" cy="16.2" r="0.8" fill="#13305b" stroke="none"/> <path d="M8.8 19 7 22.2M15.2 19l1.8 3.2"/>',
+    'road': '<path d="M8 3 4 21m12-18 4 18m-8-18v3m0 4v4m0 4v3"/>',
+}
+WT_ROUTES = (
+    ("clinton-mukilteo", "Clinton\u2013Mukilteo", "ferry"),
+    ("coupeville-port-townsend", "Coupeville\u2013Port Townsend", "ferry"),
+    ("sounder-n", "Sounder N Line", "sounder"),
+    ("light-rail-lynnwood", "Light rail from Lynnwood", "light-rail"),
+    ("i5", "I-5", "road"),
+    ("i405", "I-405", "road"),
+)
+# AP month abbreviations, for the weather and travel kickers' date.
+WT_MONTHS = ("Jan.", "Feb.", "March", "April", "May", "June", "July",
+             "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")
+
+
+def _wt_icon(name, size):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" '
+            f'fill="none" stroke="#13305b" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true">{WT_ICONS[name]}</svg>')
+
+
+def _wt_when(day):
+    return f'{day.strftime("%A")}, {WT_MONTHS[day.month - 1]} {day.day}'
+
+
+def _weather_box(ep):
+    w = ep["weather_structured"]
+    day = date_cls.fromisoformat(ep["date"])
+    # Weekday in every column, never "Today": the homepage freezes at
+    # publish and Friday's box sits there all weekend. .wt-dow
+    # uppercases, so all three read WED THU FRI alike.
+    columns = [(day.strftime("%a"), w)]
+    columns += [(date_cls.fromisoformat(o["date"]).strftime("%a"), o)
+                for o in w["outlook"]]
+    days = "".join(
+        f'<div class="wt-day"><div class="wt-dow">{dow}</div>'
+        f'{_wt_icon(d["condition"], 38)}'
+        f'<div class="wt-hi">{d["highF"]}\u00b0</div>'
+        f'<div class="wt-lo">{d["lowF"]}\u00b0</div>'
+        f'<div class="wt-cond">{esc_text(d["label"])}</div></div>'
+        for dow, d in columns)
+    hazard = ""
+    if w["hazard"]:
+        hazard = (f'\n            <p class="wt-haz">'
+                  f'<b>{esc_text(w["hazard"]["label"])}</b> \u00b7 '
+                  f'{esc_text(w["hazard"]["detail"])}</p>')
+    return f"""
+          <section class="home-weather wt-weather" aria-labelledby="home-weather-title">
+            <h2 class="wt-kick" id="home-weather-title">Island weather <span>\u00b7 {_wt_when(day)}</span></h2>
+            <div class="wt-days">{days}</div>
+            <p class="wt-sum">{esc_text(w["summary"])}</p>{hazard}
+          </section>"""
+
+
+def _travel_box(ep):
+    day = date_cls.fromisoformat(ep["date"])
+    when = _wt_when(day)
+    by_id = {r["id"]: r for r in ep["travel_structured"]["routes"]}
+    rows = []
+    for rid, name, icon in WT_ROUTES:
+        r = by_id[rid]
+        if r["status"] in ("clear", "no-data"):
+            # No data says so, in the same receding slot: an unchecked
+            # route is never dressed as clear.
+            word = "Clear" if r["status"] == "clear" else "No data"
+            tail = f'<span class="wt-ok">{word}</span>'
+            detail = ""
+        else:
+            tail = ""
+            color = "wt-amb" if r["status"] == "warning" else "wt-red"
+            detail = (f'<div class="wt-det"><b class="{color}">'
+                      f'{esc_text(r["label"])}</b> \u00b7 '
+                      f'{esc_text(r["detail"])}</div>')
+        rows.append(
+            f'<div class="wt-route"><span class="wt-ti">'
+            f'{_wt_icon(icon, 22)}</span><span class="wt-rn">'
+            f'<span class="wt-name">{name}</span>{detail}</span>{tail}</div>')
+    return f"""
+          <section class="home-travel wt-travel" aria-labelledby="home-travel-title">
+            <h2 class="wt-kick" id="home-travel-title">Travel <span>\u00b7 {when}</span></h2>
+            {''.join(rows)}
+          </section>"""
+
+
 def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
     """One edition in the redesign layout, at full parity on the
     homepage (the latest edition, plus About and Recent episodes)
@@ -971,21 +1130,10 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
             <h2 id="home-feature-title">{esc_text(feature.get("headline") or feature["name"])}</h2>
             <p>{esc_text(feature["text"])}{' ' + credit if credit else ''}</p>
           </section>"""
-    sidebar = []
-    if ep["weather"]:
-        sidebar.append(f"""
-          <section class="home-weather" aria-labelledby="home-weather-title">
-            <h2 id="home-weather-title">Island weather</h2>
-            <p>{esc_text(ep["weather"])}</p>
-          </section>""")
-    if ep["travel"]:
-        day = date_cls.fromisoformat(ep["date"])
-        sidebar.append(f"""
-          <section class="home-travel" aria-labelledby="home-travel-title">
-            <h2 id="home-travel-title">Travel</h2>
-            <p class="home-asof">From the {day.strftime("%b %-d")} morning briefing</p>
-            <p class="home-prose">{esc_text(ep["travel"])}</p>
-          </section>""")
+    # The structured boxes replace the prose sidebar boxes in the
+    # same sidebar slot, homepage and episode page alike; the prose
+    # itself is untouched in the audio and transcript.
+    sidebar = [_weather_box(ep), _travel_box(ep)]
     if ep["weather"] is None or ep["travel"] is None:
         warn(f"edition conditions: missing Weather/Travel field in "
              f"{ep['date']} manifest")

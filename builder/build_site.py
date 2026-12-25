@@ -1039,7 +1039,7 @@ WT_ROUTES = (
     ("i5", "I-5", "road"),
     ("i405", "I-405", "road"),
 )
-# AP month abbreviations, for the travel kicker's date.
+# AP month abbreviations, for the weather and travel kickers' date.
 WT_MONTHS = ("Jan.", "Feb.", "March", "April", "May", "June", "July",
              "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")
 
@@ -1049,6 +1049,10 @@ def _wt_icon(name, size):
             f'fill="none" stroke="#13305b" stroke-width="1.6" '
             f'stroke-linecap="round" stroke-linejoin="round" '
             f'aria-hidden="true">{WT_ICONS[name]}</svg>')
+
+
+def _wt_when(day):
+    return f'{day.strftime("%A")}, {WT_MONTHS[day.month - 1]} {day.day}'
 
 
 def _weather_box(ep, latest):
@@ -1073,7 +1077,7 @@ def _weather_box(ep, latest):
                   f'{esc_text(w["hazard"]["detail"])}</p>')
     return f"""
           <section class="home-weather wt-weather" aria-labelledby="home-weather-title">
-            <h2 class="wt-kick" id="home-weather-title">Island weather</h2>
+            <h2 class="wt-kick" id="home-weather-title">Island weather <span>\u00b7 {_wt_when(day)}</span></h2>
             <div class="wt-days">{days}</div>
             <p class="wt-sum">{esc_text(w["summary"])}</p>{hazard}
           </section>"""
@@ -1081,8 +1085,7 @@ def _weather_box(ep, latest):
 
 def _travel_box(ep):
     day = date_cls.fromisoformat(ep["date"])
-    when = (f'{day.strftime("%A")}, '
-            f'{WT_MONTHS[day.month - 1]} {day.day}')
+    when = _wt_when(day)
     by_id = {r["id"]: r for r in ep["travel_structured"]["routes"]}
     rows = []
     for rid, name, icon in WT_ROUTES:

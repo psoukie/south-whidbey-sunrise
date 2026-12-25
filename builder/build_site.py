@@ -850,6 +850,91 @@ html {
   font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
   color: #7d8fa3; padding-top: 4px;
 }
+
+/* Department kickers and builder-set columns (Dec 25, 2026):
+   Around Whidbey, U.S. News, and World News recede to the same
+   kicker as the day feature. Around Whidbey and U.S. News take a
+   full-width line of their own, with the two columns starting
+   under it; World News deliberately keeps its kicker in the
+   column flow. The columns are no longer CSS multi-column: the
+   builder estimates each story's height, decides the split, and
+   writes two explicit columns with the horizontal hairlines
+   between stories as real elements, so no divider can ever land
+   at the top of a column (see _dept_columns). Scoped to the new
+   .dept- classes throughout, like the .wt- boxes above: frozen
+   pages carry .home-local / .home-lower and share this
+   stylesheet, so those rules stay exactly as they are and
+   nothing here may restyle them. */
+.dept { margin-top: 29px; padding-top: 11px; border-top: 2px solid var(--navy); }
+.dept-lower { margin-top: 25px; padding-bottom: 23px; }
+/* The .home-label kicker, restated for an h2: .home h2 outranks
+   .home-label, so wearing that class would not take. */
+.home h2.dept-kick {
+  font: 750 11px/1.4 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.dept-cols {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+/* The gutter hairline is the right column's own border: grid
+   stretch makes both columns the row's height, so the rule runs
+   unbroken however uneven the stories are. 13px each side is
+   the old 26px column gap. */
+.dept-col { min-width: 0; }
+.dept-cols > .dept-col:first-child { padding-right: 13px; }
+.dept-cols > .dept-col:last-child {
+  border-left: 1px solid var(--home-rule); padding-left: 13px;
+}
+/* The story divider the builder injects between stories in a
+   column: the old 14px above the hairline, 9px below it. */
+.dept-rule {
+  border: 0; border-top: 1px solid var(--home-rule);
+  margin: 14px 0 9px;
+}
+/* World after a U.S. story gets air, not a hairline: a hairline
+   divides stories inside a department, and the kicker already
+   says the department changed (the old block used the same 22px
+   between its sections). Stacked on mobile the same element
+   becomes a hairline, below: in one column every story is
+   divided from the next, World included. */
+.dept-gap { height: 22px; }
+/* The separator between the columns, for the stacked layout
+   only: without it the last story of the left column would run
+   straight into the first of the right on mobile. */
+.dept-join { display: none; }
+.dept-story p, .dept-world li { font-size: 14px; color: var(--home-ink); }
+.dept-story p { margin-top: 5px; }
+.dept-full p { max-width: 64ch; }
+/* Headline sizes by editorial order, assigned by the builder --
+   in explicit columns a story's neighbours no longer say what
+   it is, so sibling selectors cannot. Same sizes as the
+   multi-column block they replace. */
+.home .dept-local-lead h3 { font-size: 1.625rem; }
+.home .dept-local h3 { font-size: 1.1875rem; }
+.home .dept-us-lead h3 { font-size: 1.25rem; }
+.home .dept-us h3 { font-size: 1.125rem; }
+.dept-world ul { margin: 0; padding-left: 17px; }
+.dept-world li + li { margin-top: 4px; }
+@media(max-width:760px) {
+  .dept-cols { grid-template-columns: minmax(0,1fr); }
+  .dept-cols > .dept-col:first-child { padding-right: 0; }
+  .dept-cols > .dept-col:last-child { border-left: 0; padding-left: 0; }
+  .dept-join { display: block; }
+  /* One column: a divider between every story, and before
+     World -- whether World followed a story in its column or
+     started the right one with nothing above it. */
+  .dept-gap {
+    height: auto; border-top: 1px solid var(--home-rule);
+    margin: 14px 0 9px;
+  }
+  .home .dept-local-lead h3 { font-size: 1.3rem; }
+  .home .dept-local h3 { font-size: 1.1875rem; }
+  .home .dept-us-lead h3 { font-size: 1.1875rem; }
+  .home .dept-us h3 { font-size: 1.125rem; }
+}
 """
 
 
@@ -960,26 +1045,139 @@ def _home_story(story):
             + (f' {credit}' if credit else '') + '</p>')
 
 
-def _home_stories(stories):
-    """Every manifest story with its summary: the lead story, then
-    the rest in the secondary wrapper. The CSS flows them all in
-    one two-column block (see .home-local)."""
+# Department columns, set by the builder. CSS multi-column could
+# balance the columns but not keep a story's top hairline off the
+# top of the right column, so the split is decided here instead:
+# each unit's height is estimated from its text at the reference
+# desktop column width, and the contiguous split that leaves the
+# columns closest in height wins, in reading order. The estimate
+# is deliberately rough -- Georgia on the reader's machine is not
+# the serif here, widths vary, and a headline can wrap a line
+# either way -- so columns will be somewhat uneven on some days.
+# That is the trade for dividers that are placed, not emergent:
+# a hairline is written only between units in a column, never at
+# a column's start. Run over the Dec 10-24 editions the splits
+# are the sensible ones -- on Dec 24, the edition this was asked
+# for on, exactly the split the browser had chosen -- which is
+# all the accuracy the decision needs.
+_DEPT_COL_PX = 328          # one column at full desktop width
+_DEPT_SEP_PX = {"rule": 24, "gap": 22}   # .dept-rule / .dept-gap
+
+
+def _est_lines(text, width, px, em):
+    """Lines the text wraps to, greedily, at an average character
+    width of `em` -- word wrap matters more than exact glyphs,
+    especially for headlines."""
+    char, space = px * em, px * 0.28
+    lines, x = 1, 0.0
+    for word in text.split():
+        w = len(word) * char
+        if x and x + space + w > width:
+            lines, x = lines + 1, w
+        else:
+            x = x + space + w if x else w
+    return lines
+
+
+def _dept_story(story, cls, headline_rem):
+    """One story unit: (html, estimated height, separator before
+    it). The class and the size are the same fact twice -- the CSS
+    above sets the size, the estimate needs the number -- so they
+    are passed together at the call site. Body text is 14px sans
+    at the .home 1.5 line height; headlines are bold serif at
+    1.14. The source credit wraps with the summary, so it is
+    counted with it."""
+    px = headline_rem * 16
+    source = story.get("source")
+    credit = f' ({source["name"]})' if source and source.get("url") else ""
+    height = (_est_lines(story["headline"], _DEPT_COL_PX, px, 0.54) * px * 1.14
+              + 5
+              + _est_lines(story["summary"] + credit,
+                           _DEPT_COL_PX, 14, 0.50) * 21)
+    return (f'<div class="dept-story {cls}">\n' + _home_story(story)
+            + '\n</div>', height, "rule")
+
+
+def _dept_separator(kind, join=False):
+    extra = " dept-join" if join else ""
+    if kind == "rule":
+        return f'<hr class="dept-rule{extra}">'
+    return f'<div class="dept-gap{extra}"></div>'
+
+
+def _dept_columns(units):
+    """Two explicit columns from units in reading order, split
+    where the estimated heights come closest (a tie goes to the
+    taller left column). A separator is written only between
+    units in a column; the one between the columns is in the
+    markup too, shown only when the columns stack on mobile."""
+    if len(units) == 1:
+        return units[0][0]
+
+    def column_height(part):
+        return (sum(h for _, h, _ in part)
+                + sum(_DEPT_SEP_PX[k] for _, _, k in part[1:]))
+
+    split, best = 1, None
+    for k in range(1, len(units)):
+        diff = abs(column_height(units[:k]) - column_height(units[k:]))
+        if best is None or diff <= best:
+            split, best = k, diff
+
+    def column(part):
+        pieces = [part[0][0]]
+        for html, _, kind in part[1:]:
+            pieces.append(_dept_separator(kind))
+            pieces.append(html)
+        return '<div class="dept-col">\n' + "\n".join(pieces) + '\n</div>'
+
+    return ('<div class="dept-cols">\n' + column(units[:split]) + "\n"
+            + _dept_separator(units[split][2], join=True) + "\n"
+            + column(units[split:]) + '\n</div>')
+
+
+def _dept_local(stories):
+    """Around Whidbey under its full-width kicker: the lead story
+    keeps its larger headline, in a column with the rest. A
+    one-story day stays full width, as before."""
     if not stories:
         return ""
-    parts = [_home_story(stories[0])]
-    if len(stories) > 1:
-        cards = "\n".join(
-            '<div>\n' + _home_story(s) + '\n</div>' for s in stories[1:])
-        parts.append(f'<div class="home-secondary">\n{cards}\n</div>')
-    return "\n".join(parts)
+    if len(stories) == 1:
+        html, _, _ = _dept_story(stories[0], "dept-local-lead dept-full",
+                                 1.625)
+        return html
+    return _dept_columns([
+        _dept_story(s, "dept-local-lead", 1.625) if i == 0
+        else _dept_story(s, "dept-local", 1.1875)
+        for i, s in enumerate(stories)])
 
 
-def _home_digest_stories(stories):
-    """U.S. stories as unbreakable units for the shared U.S./World
-    multi-column block."""
-    return "\n".join(
-        '<div class="home-digest-story">\n' + _home_story(s) + '\n</div>'
-        for s in stories)
+def _dept_lower(us_stories, world_items):
+    """The columns under the full-width U.S. News kicker: the U.S.
+    stories, then World as one unit in the same flow, its kicker
+    in whichever column it lands in -- at a column's top with
+    nothing above it, or after a story with air instead of a
+    hairline. The columns cross the department boundary, so U.S.
+    News cannot be a section container without swallowing World:
+    the block is a plain div headed by the U.S. h2, the stories
+    are h3s under it, and World stays a section of its own. The
+    heading outline is the one the old markup had; U.S. News
+    stops being a landmark region."""
+    items = "\n".join(f'<li>{esc_text(t)}</li>' for t in world_items)
+    world = (f'<section class="dept-world" '
+             f'aria-labelledby="home-world-title">\n'
+             f'<h2 class="dept-kick" id="home-world-title">World News</h2>\n'
+             f'<ul>\n{items}\n</ul>\n</section>')
+    # Kicker and its margin, then the bullets at 14px inside the
+    # list's 17px indent, 4px between them.
+    height = (11 * 1.4 + 10
+              + sum(_est_lines(t, _DEPT_COL_PX - 17, 14, 0.50) * 21
+                    for t in world_items)
+              + 4 * (len(world_items) - 1))
+    units = [_dept_story(s, "dept-us-lead", 1.25) if i == 0
+             else _dept_story(s, "dept-us", 1.125)
+             for i, s in enumerate(us_stories)]
+    return _dept_columns(units + [(world, height, "gap")])
 
 
 def short_episode_card(ep, heading_level=3, include_year=False):
@@ -1157,8 +1355,6 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
             <h2 id="about-title">About</h2>
             {about}
           </section>""")
-    world = "\n".join(f'<li>{esc_text(t)}</li>'
-                      for t in ep["world_stories"])
     top_credit = _home_source(top.get("source"))
     label = ('<span class="home-label">Latest edition</span>'
              if latest else "")
@@ -1177,21 +1373,13 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
       <div class="home-sidebar">{''.join(sidebar)}
       </div>
       <div class="home-more">
-        <section class="home-section home-local" aria-labelledby="home-local-title">
-          <h2 id="home-local-title">Around Whidbey</h2>
-{_home_stories(ep["local_stories"])}
+        <section class="dept" aria-labelledby="home-local-title">
+          <h2 class="dept-kick" id="home-local-title">Around Whidbey</h2>
+{_dept_local(ep["local_stories"])}
         </section>
-        <div class="home-lower">
-          <section class="home-digest" aria-labelledby="home-us-title">
-            <h2 id="home-us-title">U.S. News</h2>
-{_home_digest_stories(ep["us_stories"])}
-          </section>
-          <section class="home-digest home-world" aria-labelledby="home-world-title">
-            <h2 id="home-world-title">World News</h2>
-            <ul>
-{world}
-            </ul>
-          </section>
+        <div class="dept dept-lower">
+          <h2 class="dept-kick" id="home-us-title">U.S. News</h2>
+{_dept_lower(ep["us_stories"], ep["world_stories"])}
         </div>{tail_html}
       </div>
     </div>"""

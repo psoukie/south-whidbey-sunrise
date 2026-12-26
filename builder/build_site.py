@@ -946,7 +946,8 @@ def head(title, meta_desc, path="/", og_type="website"):
     # duplicates <title> deliberately: one naming system.  The show
     # cover fills every image slot Apple might pick from -- the large
     # og:image and the square icon -- so the card is the cover either
-    # way.  Icons live on the media domain with the cover itself.
+    # way.  Raster icons live at the site root, in the repo;
+    # og:image stays the canonical cover on the media domain.
     # The SVG favicon (the sun alone) stays first for browsers; the
     # raster icons are for Apple, whose previews ignore SVG.
     return f"""<!doctype html>
@@ -967,12 +968,12 @@ def head(title, meta_desc, path="/", og_type="website"):
   <meta property="og:image:alt" content="South Whidbey Sunrise">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/svg+xml" href="/south-whidbey-sunrise-logo-web.svg">
-  <link rel="icon" type="image/png" sizes="512x512" href="{MEDIA}/icon-512.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="{MEDIA}/icon-192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="{MEDIA}/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="{MEDIA}/favicon-16.png">
-  <link rel="icon" href="{MEDIA}/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" sizes="180x180" href="{MEDIA}/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="South Whidbey Sunrise" href="{RSS}">
 </head>
 """

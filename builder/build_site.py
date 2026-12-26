@@ -47,6 +47,8 @@ APPLE = "https://podcasts.apple.com/us/podcast/south-whidbey-sunrise/id683939089
 SPOTIFY = "https://open.spotify.com/show/2NDxscDAvsZ0L2NNaIwzkB"
 AMAZON = "https://music.amazon.com/podcasts/58d64354-d76d-48ee-adb2-8b4102a3e04a/south-whidbey-sunrise"
 RSS = "https://southwhidbeysunrise.com/feed.xml"
+SITE = "https://southwhidbeysunrise.com"
+MEDIA = "https://media.southwhidbeysunrise.com"
 # Website-only credits, shared by the homepage About and the quiet
 # line at the end of each episode edition so they cannot drift.  The
 # RSS/MP3 episode credits in site-config.json are a separate surface.
@@ -938,7 +940,15 @@ html {
 """
 
 
-def head(title, meta_desc):
+def head(title, meta_desc, path="/", og_type="website"):
+    # Link previews (Apple Podcasts' "From This Episode" card,
+    # Messages, WhatsApp) read this head, not the feed.  og:title
+    # duplicates <title> deliberately: one naming system.  The show
+    # cover fills every image slot Apple might pick from -- the large
+    # og:image and the square icon -- so the card is the cover either
+    # way.  Icons live on the media domain with the cover itself.
+    # The SVG favicon (the sun alone) stays first for browsers; the
+    # raster icons are for Apple, whose previews ignore SVG.
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -946,8 +956,23 @@ def head(title, meta_desc):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{esc(meta_desc)}">
   <title>{esc_text(title)}</title>
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:site_name" content="South Whidbey Sunrise">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:url" content="{SITE}{path}">
+  <meta property="og:description" content="{esc(meta_desc)}">
+  <meta property="og:image" content="{MEDIA}/south-whidbey-sunrise-cover.png">
+  <meta property="og:image:width" content="3000">
+  <meta property="og:image:height" content="3000">
+  <meta property="og:image:alt" content="South Whidbey Sunrise">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/svg+xml" href="/south-whidbey-sunrise-logo-web.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="{MEDIA}/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{MEDIA}/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{MEDIA}/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{MEDIA}/favicon-16.png">
+  <link rel="icon" href="{MEDIA}/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="{MEDIA}/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="South Whidbey Sunrise" href="{RSS}">
 </head>
 """
@@ -1416,7 +1441,7 @@ def render_home(listings):
 def render_archive(listings):
     items = "\n".join(short_episode_card(ep, heading_level=2, include_year=True)
                     for ep in listings)
-    return f"""{head("Episodes | South Whidbey Sunrise", "Every episode of South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
+    return f"""{head("Episodes | South Whidbey Sunrise", "Every episode of South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.", path="/episodes/")}
 {masthead("episodes")}
   <main id="main" class="wrap" tabindex="-1">
     <div class="lead">
@@ -1481,7 +1506,7 @@ def render_episode_page(ep):
     if len(summary) > 200:
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
     tab_title = f"{long_date(ep['date'])} | South Whidbey Sunrise"
-    return f"""{head(tab_title, summary)}
+    return f"""{head(tab_title, summary, path=f"/episodes/{ep['date']}/", og_type="article")}
 {masthead("episode")}
   <main id="main" class="wrap home" tabindex="-1">
     <article aria-labelledby="edition-title">

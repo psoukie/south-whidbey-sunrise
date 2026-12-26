@@ -944,12 +944,11 @@ def head(title, meta_desc, path="/", og_type="website"):
     # Link previews (Apple Podcasts' "From This Episode" card,
     # Messages, WhatsApp) read this head, not the feed.  og:title
     # duplicates <title> deliberately: one naming system.  The show
-    # cover fills every image slot Apple might pick from -- the large
-    # og:image and the square icon -- so the card is the cover either
-    # way.  Raster icons live at the site root, in the repo;
+    # og:image is the show cover; the square icon slot is the sun alone.  Raster icons live at the site root, in the repo;
     # og:image stays the canonical cover on the media domain.
-    # The SVG favicon (the sun alone) stays first for browsers; the
-    # raster icons are for Apple, whose previews ignore SVG.
+    # No SVG favicon: it would override the per-size raster crops
+    # (tighter at 16/32 px, roomier large) in browsers that prefer it,
+    # and Apple previews ignore SVG anyway. Icons are the sun alone.
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -967,7 +966,6 @@ def head(title, meta_desc, path="/", og_type="website"):
   <meta property="og:image:height" content="3000">
   <meta property="og:image:alt" content="South Whidbey Sunrise">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="icon" type="image/svg+xml" href="/south-whidbey-sunrise-logo-web.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">

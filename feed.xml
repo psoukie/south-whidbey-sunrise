@@ -30,7 +30,7 @@ South Whidbey Sunrise is created and produced using Muse AI. Format, music, and 
     <podcast:updateFrequency rrule="FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR">Weekday mornings</podcast:updateFrequency>
     <itunes:owner>
       <itunes:name>Pavel Soukenik</itunes:name>
-      <itunes:email>pavels@outlook.com</itunes:email>
+      <itunes:email>southwhidbeysunrise@gmail.com</itunes:email>
     </itunes:owner>
     <itunes:image href="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-cover.png" />
     <itunes:category>News<itunes:category>Daily News</itunes:category>

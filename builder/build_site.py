@@ -333,6 +333,7 @@ time { font-variant-numeric: tabular-nums; }
 .transcript section:target { border-block-start: 3px solid var(--navy); }
 .transcript h3 { margin-block: 0.3rem 0.5rem; }
 .footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 0.875rem; }
+.footer p + p { margin-block-start: 0.3rem; }
 
 @media (min-width: 48rem) {
   .wrap { inline-size: min(100% - 4rem, 68rem); }
@@ -1446,6 +1447,23 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
     </div>"""
 
 
+def footer(back_link=False):
+    """The site footer, shared by every page. The copyright claims
+    the paper, not the news: site and artwork design are Pavel's;
+    the episodes are AI-compiled from published sources. Year is
+    the build year, so a frozen episode page keeps the year it
+    was printed in. Episode pages add the back link."""
+    back = ('<p><a href="/#episodes">Back to recent episodes</a></p>\n      '
+            if back_link else "")
+    return f"""  <footer class="footer">
+    <div class="wrap">
+      {back}<p>Langley &middot; Clinton &middot; Freeland &middot; Coupeville</p>
+      <p>AI-compiled from published sources. Corrections and news tips: <a href="mailto:southwhidbeysunrise@gmail.com">southwhidbeysunrise@gmail.com</a></p>
+      <p>&copy; {date_cls.today().year} Pavel Soukenik &mdash; site and artwork design</p>
+    </div>
+  </footer>"""
+
+
 def render_home(listings):
     latest = listings[0]
     recent = "\n".join(short_episode_card(ep) for ep in listings[1:5])
@@ -1468,7 +1486,7 @@ def render_home(listings):
   <main id="main" class="wrap home" tabindex="-1">
 {edition}  </main>
 
-  <footer class="footer"><div class="wrap">Langley &middot; Clinton &middot; Freeland &middot; Coupeville</div></footer>
+{footer()}
 </body>
 </html>
 """
@@ -1491,7 +1509,7 @@ def render_archive(listings):
     </div>
   </main>
 
-  <footer class="footer"><div class="wrap">Langley &middot; Clinton &middot; Freeland &middot; Coupeville</div></footer>
+{footer()}
 </body>
 </html>
 """
@@ -1615,7 +1633,7 @@ def render_episode_page(ep):
       </div>{nav}
     </article>
   </main>
-  <footer class="footer"><div class="wrap"><a href="/#episodes">Back to recent episodes</a></div></footer>
+{footer(back_link=True)}
 {CHAPTER_PLAY_SCRIPT}
 </body>
 </html>

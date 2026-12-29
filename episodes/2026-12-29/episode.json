@@ -1,0 +1,505 @@
+{
+ "schema": 6,
+ "date": "2026-12-29",
+ "episode": 24,
+ "title": "Coastal flooding warning, then gusty wind; Washington minimum wage rises to $17.73",
+ "guid": "3411fb95-682c-43df-999f-c73ca11ed49c",
+ "pubDate": "Tue, 29 Dec 2026 14:02:04 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-29.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-29.mp3",
+  "length": 4862766,
+  "durationSeconds": 576
+ },
+ "topStory": {
+  "summary": "Coastal flood warning for Island County 7 AM to 1 PM Tuesday with a 12.4 foot high tide at Glendale, then a wind advisory noon to 10 PM with gusts to 45 mph",
+  "headline": "Coastal flooding warning, then gusty wind",
+  "source": {
+   "name": "National Weather Service",
+   "url": "https://insurancereference.org/alerts/washington/island-county/"
+  }
+ },
+ "weather": "Cloudy morning, rain building this afternoon, high near 52, low 42; afternoon showers Wednesday, quieter and cloudy Thursday",
+ "weatherStructured": {
+  "condition": "rain",
+  "label": "Rain",
+  "highF": 52,
+  "lowF": 42,
+  "summary": "70% chance of rain, mainly this afternoon, with gusts to 45 mph.",
+  "hazard": {
+   "label": "Coastal flood warning",
+   "detail": "7 a.m. to 1 p.m. today"
+  },
+  "outlook": [
+   {
+    "date": "2026-12-30",
+    "condition": "showers",
+    "label": "Showers",
+    "highF": 48,
+    "lowF": 42
+   },
+   {
+    "date": "2026-12-31",
+    "condition": "cloud",
+    "label": "Mostly cloudy",
+    "highF": 48,
+    "lowF": 41
+   }
+  ]
+ },
+ "headlines": {
+  "local": [
+   {
+    "summary": "A 41-year-old man is in critical condition at Harborview after a shed explosion on Goldfinch Lane in Clinton Monday afternoon, cause under investigation",
+    "headline": "Clinton shed explosion leaves man critical",
+    "source": {
+     "name": "FOX 13 Seattle",
+     "url": "https://q13fox.com/news/whidbey-island-shed-explosion"
+    }
+   },
+   {
+    "summary": "Island Disposal trims proposed curbside recycling to $10 a month, county still expects about $336,000 a year in lost revenue",
+    "headline": "Curbside recycling trimmed to $10",
+    "source": {
+     "name": "South Whidbey Record",
+     "url": "https://www.newslibrary.com/newspapers/usa/washington/coupeville?sort=dsc&formType=basic&alltext=%22&lname=&fname=&kwinc=&page=-1"
+    }
+   },
+   {
+    "summary": "County offices appointment-only and South Whidbey schools on winter break, both reopening Monday, January 4",
+    "headline": "County offices, schools closed until Monday",
+    "source": {
+     "name": "Island County",
+     "url": "https://content.govdelivery.com/accounts/WACOISLAND/bulletins/4361a1f"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "Cuba severs remaining diplomatic ties and orders American diplomats out of Havana after Monday's strikes, Democrats vow war powers limits starting January 4",
+    "headline": "Cuba severs ties after U.S. strikes",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.wvlt.tv:443/2026/12/28/trump-says-us-has-launched-strikes-cubas-drone-missile-program/"
+    }
+   },
+   {
+    "summary": "Falling trees kill at least three people in Virginia and New York as the East Coast storm cancels more than 1,750 flights",
+    "headline": "East Coast storm kills three",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.mtpr.org/2026-12-28/several-dead-as-powerful-storm-hits-east-coast-with-rain-and-snow"
+    }
+   },
+   {
+    "summary": "President Trump signs law boosting compensation for an estimated 58,000 medically retired veterans with combat-related injuries",
+    "headline": "Law boosts combat-injured veterans' pay",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.wvlt.tv/2026/12/28/trump-signs-law-upping-compensation-medically-retired-veterans-with-combat-related-injuries/"
+    }
+   }
+  ],
+  "world": [
+   "Gaza's death toll has reached 75,000",
+   "Italy is holding off military aid to Ukraine until after elections",
+   "Poland says a fallen drone was Russian"
+  ]
+ },
+ "comingUp": "Cozy in Coupeville today; Polar Bear Dive at Double Bluff Friday noon; Adopt a Reading Buddy in Freeland Saturday",
+ "travel": "Clinton second boat's first round trip cancelled for crew, full service from 6 AM; I-405 ramps to eastbound I-90 close tonight; other routes normal",
+ "travelStructured": {
+  "routes": [
+   {
+    "id": "clinton-mukilteo",
+    "status": "warning",
+    "label": "Sailing cancelled",
+    "detail": "first round trip of second boat cancelled; full service from 6 a.m."
+   },
+   {
+    "id": "coupeville-port-townsend",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "sounder-n",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "light-rail-lynnwood",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "i5",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "i405",
+    "status": "warning",
+    "label": "Ramp closures",
+    "detail": "ramps to eastbound I-90 closed 9 p.m. tonight to 5 a.m."
+   }
+  ]
+ },
+ "feature": {
+  "name": "The Island Economy",
+  "text": "Washington minimum wage rises to $17.73 on January 1 and Paid Leave premium to 1.2 percent, county unemployment 3.6 percent in November, mortgages 7.21 percent",
+  "headline": "Washington minimum wage rises to $17.73",
+  "source": {
+   "name": "Washington Labor and Industries",
+   "url": "https://lni.wa.gov/news-events/article/26-17"
+  }
+ },
+ "almanac": "Moon at last quarter Wednesday morning, Quadrantid meteor shower peaks Sunday evening with little moonlight",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0.0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Tuesday, December 29. I'm Clara Bennett. Welcome to South Whidbey Sunrise.",
+    "A coastal flood warning covers Island County this morning, from 7 o'clock until 1 this afternoon. The National Weather Service in Seattle says high tides and storm surge are expected to bring significant coastal flooding, with water around 3 feet above ground level possible along shorelines and in low lying coastal areas. The warning expects numerous road closures across the warned area, and says low lying homes, businesses and some critical infrastructure may be flooded. It does not name specific Whidbey roads.",
+    "The tide behind it is a big one. At Glendale, near Clinton, high tide comes at 9:21 this morning at about 12.4 feet, the highest high tide of this week. Low coastal roads and shorelines are the places to treat with caution through the middle of the day.",
+    "Then the wind takes over. A wind advisory for Island and San Juan counties runs from noon until 10 tonight, with southeast winds of 15 to 25 miles an hour and gusts up to 45. The Weather Service says tree limbs could come down and a few power outages may result.",
+    "Marina Solberg has the forecast."
+   ]
+  },
+  {
+   "start": "00:01:22",
+   "startSeconds": 82.138,
+   "title": "Weather",
+   "paragraphs": [
+    "Thanks, Clara. Here's the forecast as of about six this morning.",
+    "The rain holds off for much of the morning. It stays cloudy on South Whidbey, with only a small chance of a shower through noon, and then a front spreads rain in during the afternoon. For the day as a whole there's a 70 percent chance of rain, mainly later on, and a high near 52 degrees. The southeast wind builds with it, gusting to about 45 miles an hour in the afternoon and early evening.",
+    "Tonight, rain early, then easing, with a low around 42. On the water, a small craft advisory runs until 10 tonight in Admiralty Inlet.",
+    "Tomorrow, afternoon showers and cooler, and on Thursday mostly cloudy and quieter to end the year.",
+    "Over to Daniel for the local news."
+   ]
+  },
+  {
+   "start": "00:02:07",
+   "startSeconds": 127.555,
+   "title": "News",
+   "paragraphs": [
+    "In local news, a 41 year old man is in critical condition after an explosion in a shed in Clinton on Monday afternoon.",
+    "First responders were called at about 2:30 to Goldfinch Lane, where crews found a shed in the woods engulfed in flames. South Whidbey Fire Chief Nicholas Walsh said the building was virtually leveled, and that responders heard further explosions that sounded like fireworks or ammunition. That describes what crews heard; no cause has been determined.",
+    "The property owner said his son had been inside the shed and was found outside it. The man suffered severe burns over most of his body and lost a hand, and he was airlifted to Harborview Medical Center in Seattle in critical condition. An older man was evaluated at the scene and released without treatment.",
+    "The Island County Sheriff's Office says the cause is under investigation and it will provide updates as details become available.",
+    "Curbside recycling on Whidbey is getting a little cheaper than the last estimate, though the county still expects to lose money on it.",
+    "The South Whidbey Record reported last week that Island Disposal has agreed to reduce the proposed charge to 10 dollars a month. The estimate had risen to 10 dollars 25 cents earlier in December, from an original 7 dollars 50 cents. Commissioners were told the program could cost Island County about 336,000 dollars a year in lost revenue, even after savings on transportation and landfill disposal, and that it could mean higher garbage fees in the future.",
+    "The earlier plan puts the start in June 2027, with recycling bundled with garbage collection in Langley and unincorporated Whidbey Island. Glass would not be included, because of contamination concerns.",
+    "And much of the island's public business is paused for the holidays. Island County offices are closed to the public, except by appointment, and they reopen on Monday, January 4. South Whidbey schools are on winter break through January 3, with school offices closed, and classes also resume January 4.",
+    "These are scheduled holiday closures, not weather closures, so anything that needs a county counter or a school office waits until Monday unless you have an appointment.",
+    "In national news, Cuba has severed its remaining diplomatic ties with the United States and ordered American diplomats out of Havana after Monday's strikes, with no military retaliation reported and Democrats vowing war powers limits when Congress acts starting January 4.",
+    "Falling trees killed at least three people in Virginia and New York on Monday, as the East Coast storm canceled more than 1,750 flights and left hundreds of thousands without power.",
+    "President Trump has signed a law boosting compensation for an estimated 58,000 medically retired veterans with combat related injuries.",
+    "In the world headlines: Gaza's death toll has reached 75,000, Italy is holding off military aid to Ukraine until after elections, and Poland says a fallen drone was Russian.",
+    "Tom Erickson has what's coming up on Whidbey."
+   ]
+  },
+  {
+   "start": "00:05:24",
+   "startSeconds": 324.737,
+   "title": "Coming up on Whidbey",
+   "paragraphs": [
+    "Today, the Coupeville Library holds Cozy in Coupeville from 2 to 4 this afternoon. It's for all ages, drop in any time, with board games, puzzles, snacks and warm drinks provided, and you can bring a project or a game of your own.",
+    "On Friday, New Year's Day, the Polar Bear Dive returns to Double Bluff Beach in Freeland at noon. Tickets are 10 dollars, benefiting the Island County 4-H Teen Leadership Club. The water, as ever, will be exactly as cold as you expect.",
+    "And on Saturday, children ages 4 to 8 can adopt a stuffed reading buddy at the Freeland Library, from 1 to 3 in the afternoon. One per child, while supplies last.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:06:11",
+   "startSeconds": 371.252,
+   "title": "Travel",
+   "paragraphs": [
+    "Here's travel as of just before six this morning.",
+    "On the Clinton Mukilteo route, the first round trip of the second boat was canceled because of a shortage of documented crew. Washington State Ferries says the position has been filled, and that boat returns to service with the 6 o'clock sailing from Clinton, restoring full service. Keep the coastal flood warning in mind on low roads near the water until 1 this afternoon.",
+    "Tonight, the ramps from I-405 to eastbound I-90 close from 9 o'clock until 5 tomorrow morning for construction, with signed detours.",
+    "Otherwise, the Coupeville Port Townsend ferry is running on schedule, the Sounder and the light rail from Lynnwood report no disruption, and I-5 is moving normally.",
+    "Grant Hollis has the island economy."
+   ]
+  },
+  {
+   "start": "00:06:57",
+   "startSeconds": 417.336,
+   "title": "The Island Economy",
+   "paragraphs": [
+    "The new year brings a change to every hourly payroll in Washington, and Whidbey is no exception.",
+    "On Friday, January 1, the statewide minimum wage rises from 17 dollars 13 cents to 17 dollars 73 cents an hour. That's 60 cents more, about 3 and a half percent. The state Department of Labor and Industries sets it each year from the federal consumer price index, and no place in Island County has a higher local minimum, so that is the number here. Workers who are 14 and 15 may be paid 15 dollars 7 cents.",
+    "For someone working 40 hours a week at the minimum, the raise is 24 dollars a week before taxes. For a small island business, the same arithmetic runs the other way, across every hourly shift, and it arrives in the quietest part of the year, when visitor trade is at its thinnest. The salary line for overtime exemption moves too, to about 83,000 dollars a year at employers with 50 or fewer workers, and about 92,000 at larger ones.",
+    "One more line on the pay stub changes Friday. The premium for Washington's Paid Family and Medical Leave rises from 1.13 percent of gross wages to 1.2 percent. On 1,000 dollars of wages, that's 12 dollars instead of 11 dollars 30 cents, split about 71 percent to the employee and 29 percent to the employer.",
+    "Two brief touches. Island County unemployment was 3.6 percent in November, unchanged from October, with an estimated 1,261 residents unemployed. The figure is preliminary and not seasonally adjusted.",
+    "And borrowing got slightly dearer over Christmas. Freddie Mac put the average 30 year fixed mortgage at 7.21 percent on December 24, up from 7.15 percent the week before."
+   ]
+  },
+  {
+   "start": "00:08:57",
+   "startSeconds": 537.902,
+   "title": "Closing",
+   "paragraphs": [
+    "The moon reaches last quarter tomorrow morning, at about 11 o'clock, and then keeps thinning toward the new year. That sets up dark skies on Sunday evening for the Quadrantid meteor shower, which peaks at about 7:30 with little moonlight to wash it out, if the clouds cooperate.",
+    "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at science around the Sound. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "startSeconds": 6.38,
+   "endSeconds": 12.429,
+   "speaker": "Clara Bennett",
+   "text": "Good morning. It's Tuesday, December 29. I'm Clara Bennett. Welcome to South Whidbey Sunrise."
+  },
+  {
+   "startSeconds": 12.429,
+   "endSeconds": 46.058,
+   "speaker": "Clara Bennett",
+   "text": "A coastal flood warning covers Island County this morning, from 7 o'clock until 1 this afternoon. The National Weather Service in Seattle says high tides and storm surge are expected to bring significant coastal flooding, with water around 3 feet above ground level possible along shorelines and in low lying coastal areas. The warning expects numerous road closures across the warned area, and says low lying homes, businesses and some critical infrastructure may be flooded. It does not name specific Whidbey roads."
+  },
+  {
+   "startSeconds": 46.058,
+   "endSeconds": 62.515,
+   "speaker": "Clara Bennett",
+   "text": "The tide behind it is a big one. At Glendale, near Clinton, high tide comes at 9:21 this morning at about 12.4 feet, the highest high tide of this week. Low coastal roads and shorelines are the places to treat with caution through the middle of the day."
+  },
+  {
+   "startSeconds": 62.515,
+   "endSeconds": 79.557,
+   "speaker": "Clara Bennett",
+   "text": "Then the wind takes over. A wind advisory for Island and San Juan counties runs from noon until 10 tonight, with southeast winds of 15 to 25 miles an hour and gusts up to 45. The Weather Service says tree limbs could come down and a few power outages may result."
+  },
+  {
+   "startSeconds": 79.557,
+   "endSeconds": 81.638,
+   "speaker": "Clara Bennett",
+   "text": "Marina Solberg has the forecast."
+  },
+  {
+   "startSeconds": 83.138,
+   "endSeconds": 87.026,
+   "speaker": "Marina Solberg",
+   "text": "Thanks, Clara. Here's the forecast as of about six this morning."
+  },
+  {
+   "startSeconds": 87.026,
+   "endSeconds": 110.897,
+   "speaker": "Marina Solberg",
+   "text": "The rain holds off for much of the morning. It stays cloudy on South Whidbey, with only a small chance of a shower through noon, and then a front spreads rain in during the afternoon. For the day as a whole there's a 70 percent chance of rain, mainly later on, and a high near 52 degrees. The southeast wind builds with it, gusting to about 45 miles an hour in the afternoon and early evening."
+  },
+  {
+   "startSeconds": 110.897,
+   "endSeconds": 119.037,
+   "speaker": "Marina Solberg",
+   "text": "Tonight, rain early, then easing, with a low around 42. On the water, a small craft advisory runs until 10 tonight in Admiralty Inlet."
+  },
+  {
+   "startSeconds": 119.037,
+   "endSeconds": 124.99,
+   "speaker": "Marina Solberg",
+   "text": "Tomorrow, afternoon showers and cooler, and on Thursday mostly cloudy and quieter to end the year."
+  },
+  {
+   "startSeconds": 124.99,
+   "endSeconds": 127.055,
+   "speaker": "Marina Solberg",
+   "text": "Over to Daniel for the local news."
+  },
+  {
+   "startSeconds": 128.555,
+   "endSeconds": 136.204,
+   "speaker": "Daniel Reyes",
+   "text": "In local news, a 41 year old man is in critical condition after an explosion in a shed in Clinton on Monday afternoon."
+  },
+  {
+   "startSeconds": 136.204,
+   "endSeconds": 158.956,
+   "speaker": "Daniel Reyes",
+   "text": "First responders were called at about 2:30 to Goldfinch Lane, where crews found a shed in the woods engulfed in flames. South Whidbey Fire Chief Nicholas Walsh said the building was virtually leveled, and that responders heard further explosions that sounded like fireworks or ammunition. That describes what crews heard; no cause has been determined."
+  },
+  {
+   "startSeconds": 158.956,
+   "endSeconds": 178.855,
+   "speaker": "Daniel Reyes",
+   "text": "The property owner said his son had been inside the shed and was found outside it. The man suffered severe burns over most of his body and lost a hand, and he was airlifted to Harborview Medical Center in Seattle in critical condition. An older man was evaluated at the scene and released without treatment."
+  },
+  {
+   "startSeconds": 178.855,
+   "endSeconds": 187.217,
+   "speaker": "Daniel Reyes",
+   "text": "The Island County Sheriff's Office says the cause is under investigation and it will provide updates as details become available."
+  },
+  {
+   "startSeconds": 188.017,
+   "endSeconds": 196.528,
+   "speaker": "Clara Bennett",
+   "text": "Curbside recycling on Whidbey is getting a little cheaper than the last estimate, though the county still expects to lose money on it."
+  },
+  {
+   "startSeconds": 196.528,
+   "endSeconds": 225.553,
+   "speaker": "Clara Bennett",
+   "text": "The South Whidbey Record reported last week that Island Disposal has agreed to reduce the proposed charge to 10 dollars a month. The estimate had risen to 10 dollars 25 cents earlier in December, from an original 7 dollars 50 cents. Commissioners were told the program could cost Island County about 336,000 dollars a year in lost revenue, even after savings on transportation and landfill disposal, and that it could mean higher garbage fees in the future."
+  },
+  {
+   "startSeconds": 225.553,
+   "endSeconds": 238.382,
+   "speaker": "Clara Bennett",
+   "text": "The earlier plan puts the start in June 2027, with recycling bundled with garbage collection in Langley and unincorporated Whidbey Island. Glass would not be included, because of contamination concerns."
+  },
+  {
+   "startSeconds": 239.182,
+   "endSeconds": 258.969,
+   "speaker": "Daniel Reyes",
+   "text": "And much of the island's public business is paused for the holidays. Island County offices are closed to the public, except by appointment, and they reopen on Monday, January 4. South Whidbey schools are on winter break through January 3, with school offices closed, and classes also resume January 4."
+  },
+  {
+   "startSeconds": 258.969,
+   "endSeconds": 270.079,
+   "speaker": "Daniel Reyes",
+   "text": "These are scheduled holiday closures, not weather closures, so anything that needs a county counter or a school office waits until Monday unless you have an appointment."
+  },
+  {
+   "startSeconds": 270.879,
+   "endSeconds": 288.536,
+   "speaker": "Clara Bennett",
+   "text": "In national news, Cuba has severed its remaining diplomatic ties with the United States and ordered American diplomats out of Havana after Monday's strikes, with no military retaliation reported and Democrats vowing war powers limits when Congress acts starting January 4."
+  },
+  {
+   "startSeconds": 288.536,
+   "endSeconds": 300.286,
+   "speaker": "Clara Bennett",
+   "text": "Falling trees killed at least three people in Virginia and New York on Monday, as the East Coast storm canceled more than 1,750 flights and left hundreds of thousands without power."
+  },
+  {
+   "startSeconds": 300.286,
+   "endSeconds": 309.05,
+   "speaker": "Clara Bennett",
+   "text": "President Trump has signed a law boosting compensation for an estimated 58,000 medically retired veterans with combat related injuries."
+  },
+  {
+   "startSeconds": 309.85,
+   "endSeconds": 321.267,
+   "speaker": "Daniel Reyes",
+   "text": "In the world headlines: Gaza's death toll has reached 75,000, Italy is holding off military aid to Ukraine until after elections, and Poland says a fallen drone was Russian."
+  },
+  {
+   "startSeconds": 321.267,
+   "endSeconds": 324.237,
+   "speaker": "Daniel Reyes",
+   "text": "Tom Erickson has what's coming up on Whidbey."
+  },
+  {
+   "startSeconds": 325.737,
+   "endSeconds": 341.448,
+   "speaker": "Tom Erickson",
+   "text": "Today, the Coupeville Library holds Cozy in Coupeville from 2 to 4 this afternoon. It's for all ages, drop in any time, with board games, puzzles, snacks and warm drinks provided, and you can bring a project or a game of your own."
+  },
+  {
+   "startSeconds": 341.448,
+   "endSeconds": 357.5,
+   "speaker": "Tom Erickson",
+   "text": "On Friday, New Year's Day, the Polar Bear Dive returns to Double Bluff Beach in Freeland at noon. Tickets are 10 dollars, benefiting the Island County 4-H Teen Leadership Club. The water, as ever, will be exactly as cold as you expect."
+  },
+  {
+   "startSeconds": 357.5,
+   "endSeconds": 368.566,
+   "speaker": "Tom Erickson",
+   "text": "And on Saturday, children ages 4 to 8 can adopt a stuffed reading buddy at the Freeland Library, from 1 to 3 in the afternoon. One per child, while supplies last."
+  },
+  {
+   "startSeconds": 368.566,
+   "endSeconds": 370.752,
+   "speaker": "Tom Erickson",
+   "text": "Over to Marina for traffic info."
+  },
+  {
+   "startSeconds": 372.252,
+   "endSeconds": 375.146,
+   "speaker": "Marina Solberg",
+   "text": "Here's travel as of just before six this morning."
+  },
+  {
+   "startSeconds": 375.146,
+   "endSeconds": 397.231,
+   "speaker": "Marina Solberg",
+   "text": "On the Clinton Mukilteo route, the first round trip of the second boat was canceled because of a shortage of documented crew. Washington State Ferries says the position has been filled, and that boat returns to service with the 6 o'clock sailing from Clinton, restoring full service. Keep the coastal flood warning in mind on low roads near the water until 1 this afternoon."
+  },
+  {
+   "startSeconds": 397.231,
+   "endSeconds": 405.026,
+   "speaker": "Marina Solberg",
+   "text": "Tonight, the ramps from I-405 to eastbound I-90 close from 9 o'clock until 5 tomorrow morning for construction, with signed detours."
+  },
+  {
+   "startSeconds": 405.026,
+   "endSeconds": 414.71,
+   "speaker": "Marina Solberg",
+   "text": "Otherwise, the Coupeville Port Townsend ferry is running on schedule, the Sounder and the light rail from Lynnwood report no disruption, and I-5 is moving normally."
+  },
+  {
+   "startSeconds": 414.71,
+   "endSeconds": 416.836,
+   "speaker": "Marina Solberg",
+   "text": "Grant Hollis has the island economy."
+  },
+  {
+   "startSeconds": 418.336,
+   "endSeconds": 425.427,
+   "speaker": "Grant Hollis",
+   "text": "The new year brings a change to every hourly payroll in Washington, and Whidbey is no exception."
+  },
+  {
+   "startSeconds": 425.427,
+   "endSeconds": 455.489,
+   "speaker": "Grant Hollis",
+   "text": "On Friday, January 1, the statewide minimum wage rises from 17 dollars 13 cents to 17 dollars 73 cents an hour. That's 60 cents more, about 3 and a half percent. The state Department of Labor and Industries sets it each year from the federal consumer price index, and no place in Island County has a higher local minimum, so that is the number here. Workers who are 14 and 15 may be paid 15 dollars 7 cents."
+  },
+  {
+   "startSeconds": 455.489,
+   "endSeconds": 487.472,
+   "speaker": "Grant Hollis",
+   "text": "For someone working 40 hours a week at the minimum, the raise is 24 dollars a week before taxes. For a small island business, the same arithmetic runs the other way, across every hourly shift, and it arrives in the quietest part of the year, when visitor trade is at its thinnest. The salary line for overtime exemption moves too, to about 83,000 dollars a year at employers with 50 or fewer workers, and about 92,000 at larger ones."
+  },
+  {
+   "startSeconds": 487.472,
+   "endSeconds": 510.148,
+   "speaker": "Grant Hollis",
+   "text": "One more line on the pay stub changes Friday. The premium for Washington's Paid Family and Medical Leave rises from 1.13 percent of gross wages to 1.2 percent. On 1,000 dollars of wages, that's 12 dollars instead of 11 dollars 30 cents, split about 71 percent to the employee and 29 percent to the employer."
+  },
+  {
+   "startSeconds": 510.148,
+   "endSeconds": 524.846,
+   "speaker": "Grant Hollis",
+   "text": "Two brief touches. Island County unemployment was 3.6 percent in November, unchanged from October, with an estimated 1,261 residents unemployed. The figure is preliminary and not seasonally adjusted."
+  },
+  {
+   "startSeconds": 524.846,
+   "endSeconds": 537.403,
+   "speaker": "Grant Hollis",
+   "text": "And borrowing got slightly dearer over Christmas. Freddie Mac put the average 30 year fixed mortgage at 7.21 percent on December 24, up from 7.15 percent the week before."
+  },
+  {
+   "startSeconds": 538.902,
+   "endSeconds": 556.218,
+   "speaker": "Clara Bennett",
+   "text": "The moon reaches last quarter tomorrow morning, at about 11 o'clock, and then keeps thinning toward the new year. That sets up dark skies on Sunday evening for the Quadrantid meteor shower, which peaks at about 7:30 with little moonlight to wash it out, if the clouds cooperate."
+  },
+  {
+   "startSeconds": 557.019,
+   "endSeconds": 571.956,
+   "speaker": "Daniel Reyes",
+   "text": "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at science around the Sound. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-29/transcript.vtt",
+  "txt": "episodes/2026-12-29/transcript.txt"
+ }
+}

@@ -937,6 +937,43 @@ html {
   .home .dept-us-lead h3 { font-size: 1.1875rem; }
   .home .dept-us h3 { font-size: 1.125rem; }
 }
+
+/* Transcript page (Dec 29, 2026): subtle speaker names on change,
+   no timestamps in the text flow, a play button per chapter that
+   seeks the in-page player. New markup carries new classes
+   (.chapter-row, .chapter-play, .speaker), so frozen pages keep
+   their printed layout and their timestamps; the one shared rule
+   is the chapter rail's underline, quiet at rest everywhere and
+   blue on hover -- chrome, not content. The play button alone
+   turns sunrise gold. */
+.chapter-nav a { text-decoration: none; }
+.chapter-nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--navy);
+  text-decoration-thickness: 2px;
+}
+.chapter-row {
+  display: flex; gap: .6rem; align-items: baseline;
+  padding-block: .48rem; min-block-size: 44px;
+  border-block-start: 1px solid var(--rule);
+}
+.chapter-row a {
+  display: inline; border: 0; padding: 0; min-block-size: 0;
+}
+.chapter-play {
+  flex: none; border: 0; background: none; color: var(--navy);
+  cursor: pointer; font-size: .8rem; line-height: 1; padding: .2rem;
+}
+.chapter-play:hover { color: #b8860b; }
+.transcript .speaker {
+  font-family: var(--sans); font-size: .78rem; font-weight: 650;
+  letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
+  color: color-mix(in srgb, var(--navy) 58%, var(--paper));
+  margin-block: 1.1rem 0;
+}
+/* The label belongs to the paragraph under it: no paragraph rhythm
+   between the speaker's name and their first line. */
+.transcript .speaker + p { margin-block-start: 0; }
 """
 
 
@@ -1478,6 +1515,28 @@ def episode_nav(newer, older):
             + "\n        ".join(links) + "\n      </nav>")
 
 
+# The site's first JavaScript, and all of it: a chapter's play
+# button seeks the in-page player to the chapter start, so listening
+# and reading stay on one page. Without it the chapter names still
+# jump to the text. The player may be offscreen on mobile; accepted
+# (Pavel, Dec 29, 2026) over a sticky player.
+CHAPTER_PLAY_SCRIPT = """  <script>
+    const player = document.querySelector("audio");
+    document.querySelectorAll(".chapter-play").forEach((b) => {
+      b.addEventListener("click", () => {
+        const start = Number(b.dataset.start);
+        if (player.readyState === 0) {
+          player.addEventListener("loadedmetadata",
+            () => { player.currentTime = start; }, { once: true });
+        } else {
+          player.currentTime = start;
+        }
+        player.play();
+      });
+    });
+  </script>"""
+
+
 def render_episode_page(ep):
     # A previous edition in the homepage layout: weather, travel,
     # Coming up and the Almanac reinstated, every summary, and the
@@ -1486,17 +1545,43 @@ def render_episode_page(ep):
                f'{esc_text(WEBSITE_CREDITS)}</p>')
     edition = render_edition(
         ep, transcript_href="#transcript-title", tail_html=credits)
+    # Speaker names come from the cues: one cue per spoken paragraph,
+    # in chapter order, so attribution is a zip, never a guess. If
+    # the two structures ever diverge, refuse to print rather than
+    # misattribute a paragraph.
+    spoken = [p for c in ep["chapters"] for p in c["paragraphs"]]
+    if [q["text"] for q in ep["cues"]] != spoken:
+        raise SystemExit(
+            f"{ep['date']}: cues and chapter paragraphs diverge "
+            f"({len(ep['cues'])} cues, {len(spoken)} paragraphs); "
+            "refusing to attribute speakers")
+    cues = iter(ep["cues"])
     rail = ""
     sections = ""
     for c in ep["chapters"]:
         slug = slugify(c["name"])
-        rail += (f'\n            <li><a href="#{slug}">'
-                 f'<time datetime="{iso_dur(c["start"])}">{mmss(c["start"])}</time> '
-                 f'{esc_text(c["name"])}</a></li>')
-        paras = "\n            ".join(f"<p>{esc_text(p)}</p>" for p in c["paragraphs"])
+        rail += (f'\n            <li class="chapter-row">'
+                 f'<button class="chapter-play" type="button" '
+                 f'data-start="{c["start"]}" '
+                 f'aria-label="Play from {esc(c["name"])}">'
+                 f'<span aria-hidden="true">&#9654;</span></button>'
+                 f'<time datetime="{iso_dur(c["start"])}">{mmss(c["start"])}</time>'
+                 f'<a href="#{slug}">{esc_text(c["name"])}</a></li>')
+        # A subtle name where the speaker changes, a la Apple; each
+        # chapter names its first speaker even when the same voice
+        # carries over, because a chapter is where a reader lands.
+        # No timestamps in the text flow: the rail carries the times.
+        blocks = []
+        speaker = None
+        for p in c["paragraphs"]:
+            cue = next(cues)
+            if cue["speaker"] != speaker:
+                speaker = cue["speaker"]
+                blocks.append(f'<p class="speaker">{esc_text(speaker)}</p>')
+            blocks.append(f"<p>{esc_text(p)}</p>")
+        paras = "\n            ".join(blocks)
         sections += f"""
           <section id="{slug}" aria-labelledby="{slug}-title" tabindex="-1">
-            <p class="chapter-time"><time datetime="{iso_dur(c["start"])}">{mmss(c["start"])}</time></p>
             <h3 id="{slug}-title">{esc_text(c["name"])}</h3>
             {paras}
           </section>"""
@@ -1531,6 +1616,7 @@ def render_episode_page(ep):
     </article>
   </main>
   <footer class="footer"><div class="wrap"><a href="/#episodes">Back to recent episodes</a></div></footer>
+{CHAPTER_PLAY_SCRIPT}
 </body>
 </html>
 """

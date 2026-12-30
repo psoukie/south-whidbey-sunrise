@@ -234,8 +234,13 @@ PROTO_CSS = r""":root {
   --water: #9AD0FD;
   --gold: #FEC83E;
   --rule: color-mix(in srgb, var(--navy) 24%, var(--paper));
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: system-ui, sans-serif;
+  /* Type (Dec 30, 2026): Literata body copy, Archivo headings
+     and furniture, Archivo Expanded caps for kickers -- wider
+     letters read lower, so the caps label without shouting.
+     Two families, from Google Fonts (link in the chrome head);
+     the fallbacks are what a reader gets if it never arrives. */
+  --serif: "Literata", Georgia, serif;
+  --sans: "Archivo", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -243,13 +248,21 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--navy);
-  font: 1rem/1.6 var(--sans);
+  font: 1rem/1.6 var(--serif);
+  font-optical-sizing: auto;
 }
 a { color: inherit; text-underline-offset: 0.21em; }
 a:hover { text-decoration-thickness: 0.14em; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 [id] { scroll-margin-block-start: 1rem; }
-h1, h2, h3 { margin: 0; font-family: var(--serif); line-height: 1.12; }
+h1, h2, h3 { margin: 0; }
+/* Headings are sans over serif text; furniture (nav, edition
+   line, player row, weather/travel boxes, chapter rail,
+   footer) stays sans too. Everything else is body copy. */
+h1, h2, h3, h4 { font-family: var(--sans); font-weight: 700; line-height: 1.12; }
+.masthead, .mini-bar, .home-edition, .home-listen, .chapter-nav,
+.footer, .home-weather, .home-travel, .home-all, .meta, .actions
+  { font-family: var(--sans); }
 h1 { max-inline-size: 22ch; font-size: clamp(2.25rem, 6vw, 4.75rem); text-wrap: balance; }
 h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
 h3 { font-size: 1.28rem; }
@@ -303,10 +316,13 @@ time { font-variant-numeric: tabular-nums; }
 
 .lead { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
 .kicker, .meta, .sample-note { font-size: 0.875rem; }
-.kicker { font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
+.kicker {
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  letter-spacing: .115em; text-transform: uppercase; line-height: 1.3;
+}
 .meta { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; margin-block: 0.45rem 0.85rem; }
 .meta time + time::before { content: "·"; margin-inline-end: 0.6rem; }
-.summary { max-inline-size: 64ch; margin-block-start: 1rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.summary { max-inline-size: 64ch; margin-block-start: 1rem; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.58; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.3rem; margin-block-start: 1.25rem; }
 .button { padding: 0.45rem 0.95rem; background: var(--navy); color: var(--paper); font-weight: 650; }
 .sample-note { margin-block-start: 0.7rem; max-inline-size: 65ch; }
@@ -346,12 +362,12 @@ time { font-variant-numeric: tabular-nums; }
 }
 .chapter-nav time, .chapter-time { font-size: 0.875rem; font-weight: 600; }
 .chapter-nav time { flex: none; }
-.transcript { max-inline-size: 68ch; }
+.transcript { max-inline-size: 68ch; font-size: 17px; line-height: 1.68; }
 .transcript header { margin-block-end: 1.05rem; }
 .transcript section { border-block-start: 1px solid var(--rule); padding-block: 1.05rem; }
 .transcript section:target { border-block-start: 3px solid var(--navy); }
 .transcript h3 { margin-block: 0.3rem 0.5rem; }
-.footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 0.875rem; }
+.footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 13px; line-height: 1.55; }
 .footer p + p { margin-block-start: 0.3rem; }
 
 @media (min-width: 48rem) {
@@ -602,8 +618,9 @@ html {
 }
 .home { line-height: 1.5; }
 .home-label {
-  font: 750 11px/1.4 var(--sans);
-  letter-spacing: .13em;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 10.56px; line-height: 1.3;
+  letter-spacing: .115em;
   text-transform: uppercase;
 }
 .home-edition {
@@ -626,13 +643,13 @@ html {
   border-left: 1px solid var(--home-rule); padding-left: 24px;
 }
 .home h1 {
-  font-size: 2.5rem; line-height: 1.08;
-  letter-spacing: -.03em; max-inline-size: none; text-wrap: wrap;
+  font-size: 2.5rem; line-height: 1.04; font-weight: 760;
+  letter-spacing: -.028em; max-inline-size: none; text-wrap: wrap;
   margin: 11px 0 13px;
 }
-.home h2 { font-size: 1.8rem; line-height: 1.12; letter-spacing: -.018em; }
-.home h3 { font-size: 1.5rem; line-height: 1.14; letter-spacing: -.012em; }
-.home-dek { max-width: 56ch; font-size: 17px; line-height: 1.53; color: var(--home-ink); }
+.home h2 { font-size: 1.8rem; line-height: 1.08; letter-spacing: -.022em; }
+.home h3 { font-size: 1.5rem; line-height: 1.12; letter-spacing: -.016em; }
+.home-dek { max-width: 56ch; font-size: 18.5px; line-height: 1.55; color: var(--home-ink); }
 .home-source { color: var(--home-muted); font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
@@ -663,10 +680,12 @@ html {
 }
 .home-feature .home-label { margin-bottom: 5px; }
 .home-feature h2 { font-size: 1.7rem; margin-bottom: 5px; }
-.home-feature p { font-size: 14px; color: var(--home-ink); }
+/* Literata is bumped where 13-14px system sans was set: a book
+   serif at 14px is smaller on the page than Segoe/SF. */
+.home-feature p { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .home-section { margin-top: 29px; padding-top: 10px; border-top: 2px solid var(--navy); }
 .home-section h2 { margin-bottom: 13px; }
-.home-section p, .home-digest p, .home-digest li { font-size: 14px; color: var(--home-ink); }
+.home-section p, .home-digest p, .home-digest li { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .home-local h3 { font-size: 1.625rem; }
 .home-local p { margin-top: 6px; max-width: 64ch; }
 /* Around Whidbey is one two-column newspaper block, like
@@ -694,8 +713,11 @@ html {
   border-top: 3px solid color-mix(in srgb, var(--gold) 58%, var(--home-rule));
 }
 .home-weather h2, .home-travel h2, .home-sidebar-note h2, .home-about h2 { font-size: 1.625rem; }
-.home-weather p, .home-travel p, .home-sidebar-note p, .home-about p {
+.home-weather p, .home-travel p {
   font-size: 13px; color: var(--home-ink); margin-top: 8px;
+}
+.home-sidebar-note p, .home-about p {
+  font-size: 14.5px; line-height: 1.58; color: var(--home-ink); margin-top: 8px;
 }
 .home-travel {
   margin-top: 17px; padding: 15px 19px 13px;
@@ -762,23 +784,25 @@ html {
 .episode-card { position: relative; min-width: 0; line-height: 1.5; }
 .episode-date {
   display: block; margin-bottom: 3px;
-  font: 600 11px var(--sans); text-transform: uppercase;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px;
+  line-height: 1.3; letter-spacing: .08em; text-transform: uppercase;
 }
 .episode-card > h2, .episode-card > h3 {
-  font: 700 1rem/1.4 var(--serif); letter-spacing: normal;
+  font: 700 1.02rem/1.32 var(--sans); letter-spacing: -.01em;
 }
 .episode-card > :is(h2, h3) a { text-decoration: none; }
 .episode-card > :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; }
 .episode-card:hover > :is(h2, h3) { text-decoration: underline; text-underline-offset: .21em; }
 .episode-card:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
 .episode-card > :is(h2, h3) a:focus-visible { outline: none; }
-.episode-roundup { margin-top: 4px; font: 13px/1.45 var(--serif); color: var(--home-ink); }
+.episode-roundup { margin-top: 4px; font: 14.5px/1.5 var(--serif); color: var(--home-ink); }
 .episode-feature { margin-top: 9px; }
 .episode-feature-label {
-  margin-bottom: 3px; font: 750 10px/1.4 var(--sans);
-  letter-spacing: .13em; text-transform: uppercase; color: var(--home-ink);
+  margin-bottom: 3px; font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 9.6px; line-height: 1.3;
+  letter-spacing: .115em; text-transform: uppercase; color: var(--home-ink);
 }
-.episode-feature :is(h3, h4) { margin: 0; font: 700 .875rem/1.3 var(--serif); }
+.episode-feature :is(h3, h4) { margin: 0; font: 700 .9rem/1.3 var(--sans); }
 /* The archive link closes the listing: a hairline and air above
    it, so it does not sit on the last card (mobile or desktop). */
 .home-all {
@@ -789,7 +813,7 @@ html {
 .edition-credits {
   margin-top: 25px; padding-top: 12px;
   border-top: 1px solid var(--home-rule);
-  font-size: 13px; color: var(--home-ink);
+  font-size: 14px; line-height: 1.55; color: var(--home-ink);
 }
 .home .chapter-nav h2, .home .transcript h2 { font-size: 1.5625rem; }
 .home .transcript h3 { font-size: 1.25rem; }
@@ -837,7 +861,8 @@ html {
 }
 .home-travel.wt-travel { padding: 12px 16px; margin-top: 14px; }
 .wt-weather h2.wt-kick, .wt-travel h2.wt-kick {
-  font: bold 10.5px var(--sans); letter-spacing: .14em;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.08px; line-height: 1.3;
+  letter-spacing: .115em;
   text-transform: uppercase; margin: 0 0 9px;
 }
 .wt-weather h2.wt-kick { color: #7a6420; }
@@ -846,9 +871,9 @@ html {
 .wt-days { display: flex; text-align: center; }
 .wt-day { flex: 1; padding: 0 4px; min-width: 0; }
 .wt-day + .wt-day { border-left: 1px solid #d8cfae; }
-.wt-dow { font-size: 11px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+.wt-dow { font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px; line-height: 1.3; letter-spacing: .115em; text-transform: uppercase; }
 .wt-day svg { display: block; margin: 0 auto; }
-.wt-hi { font-family: var(--serif); font-size: 26px; font-weight: bold; line-height: 1.05; }
+.wt-hi { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
 .wt-lo { font-size: 13px; color: #6b7c90; line-height: 1.3; }
 .wt-cond { font-size: 10.5px; color: #344963; line-height: 1.25; margin-top: 2px; }
 .wt-weather p.wt-sum {
@@ -869,7 +894,8 @@ html {
 .wt-amb { color: #96690a; }
 .wt-red { color: #982f2a; }
 .wt-ok {
-  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.08px; line-height: 1.3;
+  letter-spacing: .115em; text-transform: uppercase;
   color: #7d8fa3; padding-top: 4px;
 }
 
@@ -892,8 +918,9 @@ html {
 /* The .home-label kicker, restated for an h2: .home h2 outranks
    .home-label, so wearing that class would not take. */
 .home h2.dept-kick {
-  font: 750 11px/1.4 var(--sans);
-  letter-spacing: .13em;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 10.56px; line-height: 1.3;
+  letter-spacing: .115em;
   text-transform: uppercase;
   margin-bottom: 10px;
 }
@@ -927,7 +954,7 @@ html {
    only: without it the last story of the left column would run
    straight into the first of the right on mobile. */
 .dept-join { display: none; }
-.dept-story p, .dept-world li { font-size: 14px; color: var(--home-ink); }
+.dept-story p, .dept-world li { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .dept-story p { margin-top: 5px; }
 .dept-full p { max-width: 64ch; }
 /* Headline sizes by editorial order, assigned by the builder --
@@ -986,8 +1013,8 @@ html {
 }
 .chapter-play:hover { color: #b8860b; }
 .transcript .speaker {
-  font-family: var(--sans); font-size: .78rem; font-weight: 650;
-  letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
+  font-family: var(--sans); font-size: .7488rem; font-weight: 650;
+  font-stretch: 116%; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
   color: color-mix(in srgb, var(--navy) 58%, var(--paper));
   margin-block: 1.1rem 0;
 }
@@ -1022,6 +1049,9 @@ def head(title, meta_desc, path="/", og_type="website"):
   <meta property="og:image:width" content="3000">
   <meta property="og:image:height" content="3000">
   <meta property="og:image:alt" content="South Whidbey Sunrise">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -1159,8 +1189,7 @@ def _home_story(story):
 # each unit's height is estimated from its text at the reference
 # desktop column width, and the contiguous split that leaves the
 # columns closest in height wins, in reading order. The estimate
-# is deliberately rough -- Georgia on the reader's machine is not
-# the serif here, widths vary, and a headline can wrap a line
+# is deliberately rough -- a headline can wrap a line
 # either way -- so columns will be somewhat uneven on some days.
 # That is the trade for dividers that are placed, not emergent:
 # a hairline is written only between units in a column, never at
@@ -1191,17 +1220,17 @@ def _dept_story(story, cls, headline_rem):
     """One story unit: (html, estimated height, separator before
     it). The class and the size are the same fact twice -- the CSS
     above sets the size, the estimate needs the number -- so they
-    are passed together at the call site. Body text is 14px sans
-    at the .home 1.5 line height; headlines are bold serif at
-    1.14. The source credit wraps with the summary, so it is
+    are passed together at the call site. Body text is 15.5px Literata
+    at 1.58; headlines are Archivo 700 at 1.12, wider than the
+    serif they replaced. The source credit wraps with the summary, so it is
     counted with it."""
     px = headline_rem * 16
     source = story.get("source")
     credit = f' ({source["name"]})' if source and source.get("url") else ""
-    height = (_est_lines(story["headline"], _DEPT_COL_PX, px, 0.54) * px * 1.14
+    height = (_est_lines(story["headline"], _DEPT_COL_PX, px, 0.56) * px * 1.12
               + 5
               + _est_lines(story["summary"] + credit,
-                           _DEPT_COL_PX, 14, 0.50) * 21)
+                           _DEPT_COL_PX, 15.5, 0.48) * 15.5 * 1.58)
     return (f'<div class="dept-story {cls}">\n' + _home_story(story)
             + '\n</div>', height, "rule")
 
@@ -1276,10 +1305,10 @@ def _dept_lower(us_stories, world_items):
              f'aria-labelledby="home-world-title">\n'
              f'<h2 class="dept-kick" id="home-world-title">World News</h2>\n'
              f'<ul>\n{items}\n</ul>\n</section>')
-    # Kicker and its margin, then the bullets at 14px inside the
+    # Kicker and its margin, then the bullets at 15.5px inside the
     # list's 17px indent, 4px between them.
-    height = (11 * 1.4 + 10
-              + sum(_est_lines(t, _DEPT_COL_PX - 17, 14, 0.50) * 21
+    height = (10.56 * 1.3 + 10
+              + sum(_est_lines(t, _DEPT_COL_PX - 17, 15.5, 0.48) * 15.5 * 1.58
                     for t in world_items)
               + 4 * (len(world_items) - 1))
     units = [_dept_story(s, "dept-us-lead", 1.25) if i == 0

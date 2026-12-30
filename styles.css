@@ -123,6 +123,7 @@ time { font-variant-numeric: tabular-nums; }
 .transcript section:target { border-block-start: 3px solid var(--navy); }
 .transcript h3 { margin-block: 0.3rem 0.5rem; }
 .footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 0.875rem; }
+.footer p + p { margin-block-start: 0.3rem; }
 
 @media (min-width: 48rem) {
   .wrap { inline-size: min(100% - 4rem, 68rem); }
@@ -726,3 +727,40 @@ html {
   .home .dept-us-lead h3 { font-size: 1.1875rem; }
   .home .dept-us h3 { font-size: 1.125rem; }
 }
+
+/* Transcript page (Dec 29, 2026): subtle speaker names on change,
+   no timestamps in the text flow, a play button per chapter that
+   seeks the in-page player. New markup carries new classes
+   (.chapter-row, .chapter-play, .speaker), so frozen pages keep
+   their printed layout and their timestamps; the one shared rule
+   is the chapter rail's underline, quiet at rest everywhere and
+   blue on hover -- chrome, not content. The play button alone
+   turns sunrise gold. */
+.chapter-nav a { text-decoration: none; }
+.chapter-nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--navy);
+  text-decoration-thickness: 2px;
+}
+.chapter-row {
+  display: flex; gap: .6rem; align-items: baseline;
+  padding-block: .48rem; min-block-size: 44px;
+  border-block-start: 1px solid var(--rule);
+}
+.chapter-row a {
+  display: inline; border: 0; padding: 0; min-block-size: 0;
+}
+.chapter-play {
+  flex: none; border: 0; background: none; color: var(--navy);
+  cursor: pointer; font-size: .8rem; line-height: 1; padding: .2rem;
+}
+.chapter-play:hover { color: #b8860b; }
+.transcript .speaker {
+  font-family: var(--sans); font-size: .78rem; font-weight: 650;
+  letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
+  color: color-mix(in srgb, var(--navy) 58%, var(--paper));
+  margin-block: 1.1rem 0;
+}
+/* The label belongs to the paragraph under it: no paragraph rhythm
+   between the speaker's name and their first line. */
+.transcript .speaker + p { margin-block-start: 0; }

@@ -1,0 +1,477 @@
+{
+ "schema": 6,
+ "date": "2026-12-30",
+ "episode": 25,
+ "title": "Clinton man dies after shed explosion; Southern Residents eat far more than Chinook",
+ "guid": "59e488ac-90c9-424b-9c23-71060cc372e4",
+ "pubDate": "Wed, 30 Dec 2026 14:02:01 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-30.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-30.mp3",
+  "length": 5122759,
+  "durationSeconds": 609
+ },
+ "topStory": {
+  "summary": "A 41-year-old Clinton man died Tuesday from injuries in Monday's Goldfinch Lane shed explosion, with the cause still under investigation",
+  "headline": "Clinton man dies after shed explosion",
+  "source": {
+   "name": "The StatePageWA",
+   "url": "https://wa.thestatepage.com/briefing/2026-12-29/evening"
+  }
+ },
+ "weather": "Rain likely this afternoon, high near 49, coastal flood advisory until 1 PM and gusts around 40 mph; quieter and cloudy Thursday and Friday",
+ "weatherStructured": {
+  "condition": "rain",
+  "label": "Rain",
+  "highF": 49,
+  "lowF": 41,
+  "summary": "Rain likely this afternoon, turning windy with gusts around 40 mph.",
+  "hazard": {
+   "label": "Coastal flood advisory",
+   "detail": "until 1 p.m."
+  },
+  "outlook": [
+   {
+    "date": "2026-12-31",
+    "condition": "cloud",
+    "label": "Cloudy",
+    "highF": 47,
+    "lowF": 40
+   },
+   {
+    "date": "2027-01-01",
+    "condition": "cloud",
+    "label": "Mostly cloudy",
+    "highF": 48,
+    "lowF": 39
+   }
+  ]
+ },
+ "headlines": {
+  "local": [
+   {
+    "summary": "Tuesday's king tide flooded the Maxwelton area, and the county warns floodwater should be treated as contaminated",
+    "headline": "King tide floods Maxwelton area",
+    "source": {
+     "name": "North Whidbey Fire and Rescue",
+     "url": "https://voterinterests.com/raw-feed-post/%e2%9a%a0%ef%b8%8f-king-tides-floodwater-safety-reminder/"
+    }
+   },
+   {
+    "summary": "Puget Sound Energy triples its five-day storm outage credit to $150, paid automatically on the next bill",
+    "headline": "PSE triples five-day outage credit",
+    "source": {
+     "name": "Bellingham Tribune",
+     "url": "https://bellinghamtribune.com/article/pse-raises-storm-credit-to-150-for-eligible-customers/"
+    }
+   },
+   {
+    "summary": "Island Transit and Sounder trains will not run New Year's Day, with Sunday schedules on Community Transit and light rail",
+    "headline": "No Island Transit New Year's Day",
+    "source": {
+     "name": "Sound Transit",
+     "url": "https://www.soundtransit.org/ride-with-us/service-alerts"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "Washington joins an $80 million Hyundai and Kia engine settlement, with about $2.2 million for the state and warranty protections for owners",
+    "headline": "Hyundai Kia settle engine claims",
+    "source": {
+     "name": "Washington Attorney General's Office",
+     "url": "https://www.atg.wa.gov/news/news-releases/washington-part-nationwide-80-million-settlement-hyundai-and-kia-over-engine"
+    }
+   },
+   {
+    "summary": "President Trump vows a free Cuba as France and Britain refuse to support Monday's strikes at the United Nations",
+    "headline": "Allies break with U.S. over Cuba",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/world/americas/trump-vows-free-cuba-he-defends-attack-summit-latin-american-allies-2026-12-30/"
+    }
+   },
+   {
+    "summary": "A massive California storm floods a Marin County creek, closes nearly 50 miles of Highway 1 and may drop 6 to 12 feet of Sierra snow",
+    "headline": "California storm closes Highway 1",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.whro.org/2026-12-30/massive-storm-lands-in-california-as-state-braces-for-flooding-and-blizzard-conditions"
+    }
+   }
+  ],
+  "world": [
+   "Russia and Ukraine are exchanging 1,400 prisoners",
+   "A Leverkusen building explosion has killed at least seven",
+   "Houthi officials say a Saudi airstrike in Yemen killed twelve"
+  ]
+ },
+ "comingUp": "Holmes Harbor New Year's Eve party Thursday; Trio Improviso in Langley Friday; SnowBall at Langley Library Saturday",
+ "travel": "Ferries, Sounder and light rail normal this morning; I-5 express lanes close early at 9 PM and overnight I-405 lane closures through Bellevue",
+ "travelStructured": {
+  "routes": [
+   {
+    "id": "clinton-mukilteo",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "coupeville-port-townsend",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "sounder-n",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "light-rail-lynnwood",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "i5",
+    "status": "warning",
+    "label": "Early closure",
+    "detail": "express lanes close 9 p.m. tonight, two hours early"
+   },
+   {
+    "id": "i405",
+    "status": "warning",
+    "label": "Lane closures",
+    "detail": "Bellevue, 112th Ave. SE to I-90, 9 p.m.–5 a.m."
+   }
+  ]
+ },
+ "feature": {
+  "name": "Science Around the Sound",
+  "text": "Blubber fat study finds Southern Resident orcas ate only 28 percent Chinook, with coho, Dover sole and halibut making up much of the rest",
+  "headline": "Southern Residents eat far more than Chinook",
+  "source": {
+   "name": "McGill University",
+   "url": "https://www.mcgill.ca/newsroom/channels/news/endangered-southern-resident-killer-whales-eat-more-diverse-diet-previously-thought-study-finds-375855"
+  }
+ },
+ "almanac": "12.4 foot high tide at Sandy Point at 10:01 this morning, and New Year's Eve brings Langley's latest sunrise at 7:59",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0.0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Wednesday, December 30th. I'm Daniel Reyes, and this is South Whidbey Sunrise.",
+    "A 41 year old Clinton man has died from injuries he suffered in Monday's explosion and fire in an outbuilding on Goldfinch Lane. The Island County Sheriff's Office says he died Tuesday, a day after the blast, which happened Monday around two thirty in the afternoon.",
+    "The property owner told responders his son was in the building when the explosion occurred. He was found outside when crews arrived, with severe injuries, and was airlifted to Harborview Medical Center in Seattle. The shed was largely leveled and burning when firefighters got there. The house on the property was not damaged.",
+    "Twelve firefighters and four medics responded, with Central Whidbey Fire assisting. The cause of the explosion is still under investigation.",
+    "Marina Solberg has the weather, including another coastal flood advisory this morning."
+   ]
+  },
+  {
+   "start": "00:01:07",
+   "startSeconds": 67.346,
+   "title": "Weather",
+   "paragraphs": [
+    "Good morning. In the forecast as of six this morning, the morning is the dry part of the day. Clouds build toward midday, and rain is likely this afternoon, most likely around two or three o'clock, with about an eighty percent chance. It turns windy as the rain arrives, with gusts around forty miles an hour. The high today is near 49.",
+    "A coastal flood advisory is in effect for Island County from seven this morning until one this afternoon. Minor flooding is possible around the high tide along shorelines and in low lying coastal areas, including parking lots, parks and some roads. There is also a gale warning for Admiralty Inlet from ten this morning until ten tonight.",
+    "Tonight stays cloudy and windy, with a low near 41. Tomorrow is quieter and cloudy for New Year's Eve, and on Friday it stays mostly cloudy and calm to start the year.",
+    "Over to Clara Bennett for the local news."
+   ]
+  },
+  {
+   "start": "00:02:04",
+   "startSeconds": 124.724,
+   "title": "News",
+   "paragraphs": [
+    "In local news, Tuesday's king tide did bring flooding to the south end. North Whidbey Fire and Rescue relayed reports of flooding in the Maxwelton area and other low lying coastal communities, and Island County is reminding people to treat any standing or moving floodwater as contaminated.",
+    "Stay out of floodwater, keep children and pets away from it, and do not walk or drive through flooded roads. If flooding reached your drinking water or septic system, Island County Public Health is the place for questions.",
+    "Today's tide is slightly lower than Tuesday's, which is why this morning is an advisory rather than a warning. The county's next king tide run is January 22nd through the 26th.",
+    "Puget Sound Energy is tripling its storm outage credit for the hardest hit customers in the December storms. Eligible customers who were without power for five consecutive days will get one hundred fifty dollars, up from fifty.",
+    "No application is required. PSE says it will review its outage data once this week's severe weather has passed, and eligible customers will see the credit on their next bill. Separate interruptions cannot be added together to reach the five days.",
+    "During the December 20th storm, nearly three hundred thousand PSE customers lost power, and the utility estimated about six hundred went more than one hundred twenty hours without it. The final number is not yet known.",
+    "If your New Year's Day plans involve a bus or a train, plan around a thinner schedule. On Friday, Island Transit and Sounder trains will not run at all. A ferry crossing that day will need a separate plan for getting beyond the terminal.",
+    "Community Transit, Everett Transit and the light rail will be on Sunday schedules on Friday. Tomorrow, New Year's Eve, the Sounder runs a reduced weekday schedule, while the light rail runs extended service until about one in the morning, and rides are free from New Year's Eve through the end of that extended service.",
+    "In national news, Washington has joined all forty nine other states and the District of Columbia in an eighty million dollar settlement with Hyundai and Kia over four cylinder engines that could stall, seize or catch fire. The defects were behind nine recalls from 2015 to 2021, covering more than two and a half million vehicles.",
+    "The Washington Attorney General's Office says the companies must contact Washington owners eligible for a knock sensor detection system, explain reimbursement and warranty benefits, and may not deny warranty claims because that system was not installed. Washington receives about two point two million dollars for costs and future consumer protection enforcement.",
+    "President Trump vowed Tuesday evening to pursue a free Cuba as France and Britain refused at the United Nations to support Monday's strikes, and two American officials told Reuters intelligence did not indicate Cuba could launch a drone attack on the United States.",
+    "A massive winter storm in California flooded a Marin County creek Tuesday night, closed nearly fifty miles of Highway 1 in Big Sur, and is forecast to drop six to twelve feet of snow in parts of the Sierra Nevada.",
+    "In the world headlines: Russia and Ukraine are exchanging fourteen hundred prisoners, a Leverkusen building explosion has killed at least seven, and Houthi officials say a Saudi airstrike in Yemen killed twelve.",
+    "Tom Erickson has what is coming up on Whidbey."
+   ]
+  },
+  {
+   "start": "00:05:41",
+   "startSeconds": 341.025,
+   "title": "Coming up on Whidbey",
+   "paragraphs": [
+    "Three things to put on the calendar. Tomorrow, New Year's Eve, the Holmes Harbor Rod and Gun Club holds its New Year's Eve party from five to nine, with dinner, dancing to Steve Ellis, and a champagne toast at nine, which is midnight on the East Coast. It is forty five dollars a person, and reservations are required.",
+    "Friday afternoon at four, Trio Improviso plays Illuminations, a meditative musical program to ring in the new year, in the Fellowship Hall of Langley United Methodist Church on Anthes Avenue. The suggested donation is thirty dollars at the door, and bringing a blanket or a yoga mat is encouraged.",
+    "And Saturday from one to four, Langley Library holds its SnowBall, a family dance party in your spiffiest winter attire, followed by a craft hour and an indoor snowball fight for kids, with the snowballs provided. That one is free.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:06:44",
+   "startSeconds": 404.794,
+   "title": "Travel",
+   "paragraphs": [
+    "Here is travel as of six this morning. The morning itself is clear, and the things to plan around are tonight. The Interstate 5 express lanes in Seattle close at nine tonight, two hours earlier than normal, reopening tomorrow morning. And on 405, overnight lane closures continue through Bellevue, between 112th Avenue Southeast and Interstate 90, from nine tonight until five tomorrow morning, with several ramp closures as well.",
+    "This morning, both ferries are running on their normal winter schedules, with no tide cancellations at Coupeville today, the Sounder and the light rail from Lynnwood are on time, and Interstate 5 and 405 are open.",
+    "Chris Nakamura is next, with Science Around the Sound."
+   ]
+  },
+  {
+   "start": "00:07:29",
+   "startSeconds": 449.505,
+   "title": "Science Around the Sound",
+   "paragraphs": [
+    "The Southern Resident orcas are famous as Chinook salmon specialists. A study published this month in Marine Mammal Science says the menu is considerably wider than that.",
+    "Most of what we knew about their diet came from summer, from feces and scraps of prey collected at the surface. This team, led by Anaïs Remili, with work at McGill and Simon Fraser University and contributors from NOAA, tried something never applied to these whales before. They compared the fatty acids stored in blubber with the fat profiles of regional fish. Because those fats accumulate over time, blubber gives a year round picture, not a summer snapshot. The samples were seventy biopsies from sixty seven whales, collected between 2006 and 2015.",
+    "Chinook was still the single largest item, at twenty eight percent of the diet. But coho salmon made up twenty two percent, Dover sole eighteen, Pacific halibut eleven, and chum salmon nine, with English sole and lingcod behind them. Salmon together were about sixty percent. Groundfish were just over forty. J pod, which ranges inland, ate more salmon than L pod on the outer coast, and the Chinook share rose and fell with Chinook abundance.",
+    "The authors are careful about two things. This does not make Chinook less important, and they cannot tell whether the broader diet is a change in the whales or something summer sampling always missed. Their argument is that recovery aimed only at Chinook may be too narrow, and that coho, chum, sole, halibut and lingcod belong in the picture too.",
+    "These are local whales. Researchers at The Whale Trail's winter gathering this month noted that the Possession Triangle, off the south end of Whidbey, is where the Southern Residents like to feed late in the year, and J and K pods were in Saratoga Passage on December 19th and 20th, just off Whidbey's east shore."
+   ]
+  },
+  {
+   "start": "00:09:28",
+   "startSeconds": 568.844,
+   "title": "Closing",
+   "paragraphs": [
+    "The high tide at Sandy Point this morning is twelve point four feet, at one minute past ten, which is the water behind this morning's coastal flood advisory. Tomorrow is New Year's Eve, and it brings Langley's latest sunrise of the year, at seven fifty nine. After that, the mornings finally start giving a little back.",
+    "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at Arts and Entertainment. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "startSeconds": 6.38,
+   "endSeconds": 12.79,
+   "speaker": "Daniel Reyes",
+   "text": "Good morning. It's Wednesday, December 30th. I'm Daniel Reyes, and this is South Whidbey Sunrise."
+  },
+  {
+   "startSeconds": 12.79,
+   "endSeconds": 30.368,
+   "speaker": "Daniel Reyes",
+   "text": "A 41 year old Clinton man has died from injuries he suffered in Monday's explosion and fire in an outbuilding on Goldfinch Lane. The Island County Sheriff's Office says he died Tuesday, a day after the blast, which happened Monday around two thirty in the afternoon."
+  },
+  {
+   "startSeconds": 30.368,
+   "endSeconds": 51.911,
+   "speaker": "Daniel Reyes",
+   "text": "The property owner told responders his son was in the building when the explosion occurred. He was found outside when crews arrived, with severe injuries, and was airlifted to Harborview Medical Center in Seattle. The shed was largely leveled and burning when firefighters got there. The house on the property was not damaged."
+  },
+  {
+   "startSeconds": 51.911,
+   "endSeconds": 61.163,
+   "speaker": "Daniel Reyes",
+   "text": "Twelve firefighters and four medics responded, with Central Whidbey Fire assisting. The cause of the explosion is still under investigation."
+  },
+  {
+   "startSeconds": 61.163,
+   "endSeconds": 66.846,
+   "speaker": "Daniel Reyes",
+   "text": "Marina Solberg has the weather, including another coastal flood advisory this morning."
+  },
+  {
+   "startSeconds": 68.346,
+   "endSeconds": 89.633,
+   "speaker": "Marina Solberg",
+   "text": "Good morning. In the forecast as of six this morning, the morning is the dry part of the day. Clouds build toward midday, and rain is likely this afternoon, most likely around two or three o'clock, with about an eighty percent chance. It turns windy as the rain arrives, with gusts around forty miles an hour. The high today is near 49."
+  },
+  {
+   "startSeconds": 89.633,
+   "endSeconds": 111.046,
+   "speaker": "Marina Solberg",
+   "text": "A coastal flood advisory is in effect for Island County from seven this morning until one this afternoon. Minor flooding is possible around the high tide along shorelines and in low lying coastal areas, including parking lots, parks and some roads. There is also a gale warning for Admiralty Inlet from ten this morning until ten tonight."
+  },
+  {
+   "startSeconds": 111.046,
+   "endSeconds": 121.626,
+   "speaker": "Marina Solberg",
+   "text": "Tonight stays cloudy and windy, with a low near 41. Tomorrow is quieter and cloudy for New Year's Eve, and on Friday it stays mostly cloudy and calm to start the year."
+  },
+  {
+   "startSeconds": 121.626,
+   "endSeconds": 124.224,
+   "speaker": "Marina Solberg",
+   "text": "Over to Clara Bennett for the local news."
+  },
+  {
+   "startSeconds": 125.724,
+   "endSeconds": 143.663,
+   "speaker": "Clara Bennett",
+   "text": "In local news, Tuesday's king tide did bring flooding to the south end. North Whidbey Fire and Rescue relayed reports of flooding in the Maxwelton area and other low lying coastal communities, and Island County is reminding people to treat any standing or moving floodwater as contaminated."
+  },
+  {
+   "startSeconds": 143.663,
+   "endSeconds": 157.396,
+   "speaker": "Clara Bennett",
+   "text": "Stay out of floodwater, keep children and pets away from it, and do not walk or drive through flooded roads. If flooding reached your drinking water or septic system, Island County Public Health is the place for questions."
+  },
+  {
+   "startSeconds": 157.396,
+   "endSeconds": 168.283,
+   "speaker": "Clara Bennett",
+   "text": "Today's tide is slightly lower than Tuesday's, which is why this morning is an advisory rather than a warning. The county's next king tide run is January 22nd through the 26th."
+  },
+  {
+   "startSeconds": 169.083,
+   "endSeconds": 183.832,
+   "speaker": "Daniel Reyes",
+   "text": "Puget Sound Energy is tripling its storm outage credit for the hardest hit customers in the December storms. Eligible customers who were without power for five consecutive days will get one hundred fifty dollars, up from fifty."
+  },
+  {
+   "startSeconds": 183.832,
+   "endSeconds": 199.816,
+   "speaker": "Daniel Reyes",
+   "text": "No application is required. PSE says it will review its outage data once this week's severe weather has passed, and eligible customers will see the credit on their next bill. Separate interruptions cannot be added together to reach the five days."
+  },
+  {
+   "startSeconds": 199.816,
+   "endSeconds": 213.98,
+   "speaker": "Daniel Reyes",
+   "text": "During the December 20th storm, nearly three hundred thousand PSE customers lost power, and the utility estimated about six hundred went more than one hundred twenty hours without it. The final number is not yet known."
+  },
+  {
+   "startSeconds": 214.78,
+   "endSeconds": 228.253,
+   "speaker": "Clara Bennett",
+   "text": "If your New Year's Day plans involve a bus or a train, plan around a thinner schedule. On Friday, Island Transit and Sounder trains will not run at all. A ferry crossing that day will need a separate plan for getting beyond the terminal."
+  },
+  {
+   "startSeconds": 228.253,
+   "endSeconds": 246.388,
+   "speaker": "Clara Bennett",
+   "text": "Community Transit, Everett Transit and the light rail will be on Sunday schedules on Friday. Tomorrow, New Year's Eve, the Sounder runs a reduced weekday schedule, while the light rail runs extended service until about one in the morning, and rides are free from New Year's Eve through the end of that extended service."
+  },
+  {
+   "startSeconds": 247.187,
+   "endSeconds": 268.903,
+   "speaker": "Daniel Reyes",
+   "text": "In national news, Washington has joined all forty nine other states and the District of Columbia in an eighty million dollar settlement with Hyundai and Kia over four cylinder engines that could stall, seize or catch fire. The defects were behind nine recalls from 2015 to 2021, covering more than two and a half million vehicles."
+  },
+  {
+   "startSeconds": 268.903,
+   "endSeconds": 292.79,
+   "speaker": "Daniel Reyes",
+   "text": "The Washington Attorney General's Office says the companies must contact Washington owners eligible for a knock sensor detection system, explain reimbursement and warranty benefits, and may not deny warranty claims because that system was not installed. Washington receives about two point two million dollars for costs and future consumer protection enforcement."
+  },
+  {
+   "startSeconds": 293.591,
+   "endSeconds": 309.908,
+   "speaker": "Clara Bennett",
+   "text": "President Trump vowed Tuesday evening to pursue a free Cuba as France and Britain refused at the United Nations to support Monday's strikes, and two American officials told Reuters intelligence did not indicate Cuba could launch a drone attack on the United States."
+  },
+  {
+   "startSeconds": 309.908,
+   "endSeconds": 323.024,
+   "speaker": "Clara Bennett",
+   "text": "A massive winter storm in California flooded a Marin County creek Tuesday night, closed nearly fifty miles of Highway 1 in Big Sur, and is forecast to drop six to twelve feet of snow in parts of the Sierra Nevada."
+  },
+  {
+   "startSeconds": 323.823,
+   "endSeconds": 337.535,
+   "speaker": "Daniel Reyes",
+   "text": "In the world headlines: Russia and Ukraine are exchanging fourteen hundred prisoners, a Leverkusen building explosion has killed at least seven, and Houthi officials say a Saudi airstrike in Yemen killed twelve."
+  },
+  {
+   "startSeconds": 337.535,
+   "endSeconds": 340.524,
+   "speaker": "Daniel Reyes",
+   "text": "Tom Erickson has what is coming up on Whidbey."
+  },
+  {
+   "startSeconds": 342.025,
+   "endSeconds": 364.578,
+   "speaker": "Tom Erickson",
+   "text": "Three things to put on the calendar. Tomorrow, New Year's Eve, the Holmes Harbor Rod and Gun Club holds its New Year's Eve party from five to nine, with dinner, dancing to Steve Ellis, and a champagne toast at nine, which is midnight on the East Coast. It is forty five dollars a person, and reservations are required."
+  },
+  {
+   "startSeconds": 364.578,
+   "endSeconds": 385.642,
+   "speaker": "Tom Erickson",
+   "text": "Friday afternoon at four, Trio Improviso plays Illuminations, a meditative musical program to ring in the new year, in the Fellowship Hall of Langley United Methodist Church on Anthes Avenue. The suggested donation is thirty dollars at the door, and bringing a blanket or a yoga mat is encouraged."
+  },
+  {
+   "startSeconds": 385.642,
+   "endSeconds": 402.025,
+   "speaker": "Tom Erickson",
+   "text": "And Saturday from one to four, Langley Library holds its SnowBall, a family dance party in your spiffiest winter attire, followed by a craft hour and an indoor snowball fight for kids, with the snowballs provided. That one is free."
+  },
+  {
+   "startSeconds": 402.025,
+   "endSeconds": 404.295,
+   "speaker": "Tom Erickson",
+   "text": "Over to Marina for traffic info."
+  },
+  {
+   "startSeconds": 405.794,
+   "endSeconds": 432.452,
+   "speaker": "Marina Solberg",
+   "text": "Here is travel as of six this morning. The morning itself is clear, and the things to plan around are tonight. The Interstate 5 express lanes in Seattle close at nine tonight, two hours earlier than normal, reopening tomorrow morning. And on 405, overnight lane closures continue through Bellevue, between 112th Avenue Southeast and Interstate 90, from nine tonight until five tomorrow morning, with several ramp closures as well."
+  },
+  {
+   "startSeconds": 432.452,
+   "endSeconds": 445.657,
+   "speaker": "Marina Solberg",
+   "text": "This morning, both ferries are running on their normal winter schedules, with no tide cancellations at Coupeville today, the Sounder and the light rail from Lynnwood are on time, and Interstate 5 and 405 are open."
+  },
+  {
+   "startSeconds": 445.657,
+   "endSeconds": 449.005,
+   "speaker": "Marina Solberg",
+   "text": "Chris Nakamura is next, with Science Around the Sound."
+  },
+  {
+   "startSeconds": 450.505,
+   "endSeconds": 461.476,
+   "speaker": "Chris Nakamura",
+   "text": "The Southern Resident orcas are famous as Chinook salmon specialists. A study published this month in Marine Mammal Science says the menu is considerably wider than that."
+  },
+  {
+   "startSeconds": 461.476,
+   "endSeconds": 497.163,
+   "speaker": "Chris Nakamura",
+   "text": "Most of what we knew about their diet came from summer, from feces and scraps of prey collected at the surface. This team, led by Anaïs Remili, with work at McGill and Simon Fraser University and contributors from NOAA, tried something never applied to these whales before. They compared the fatty acids stored in blubber with the fat profiles of regional fish. Because those fats accumulate over time, blubber gives a year round picture, not a summer snapshot. The samples were seventy biopsies from sixty seven whales, collected between 2006 and 2015."
+  },
+  {
+   "startSeconds": 497.163,
+   "endSeconds": 525.752,
+   "speaker": "Chris Nakamura",
+   "text": "Chinook was still the single largest item, at twenty eight percent of the diet. But coho salmon made up twenty two percent, Dover sole eighteen, Pacific halibut eleven, and chum salmon nine, with English sole and lingcod behind them. Salmon together were about sixty percent. Groundfish were just over forty. J pod, which ranges inland, ate more salmon than L pod on the outer coast, and the Chinook share rose and fell with Chinook abundance."
+  },
+  {
+   "startSeconds": 525.752,
+   "endSeconds": 548.145,
+   "speaker": "Chris Nakamura",
+   "text": "The authors are careful about two things. This does not make Chinook less important, and they cannot tell whether the broader diet is a change in the whales or something summer sampling always missed. Their argument is that recovery aimed only at Chinook may be too narrow, and that coho, chum, sole, halibut and lingcod belong in the picture too."
+  },
+  {
+   "startSeconds": 548.145,
+   "endSeconds": 568.344,
+   "speaker": "Chris Nakamura",
+   "text": "These are local whales. Researchers at The Whale Trail's winter gathering this month noted that the Possession Triangle, off the south end of Whidbey, is where the Southern Residents like to feed late in the year, and J and K pods were in Saratoga Passage on December 19th and 20th, just off Whidbey's east shore."
+  },
+  {
+   "startSeconds": 569.844,
+   "endSeconds": 590.192,
+   "speaker": "Daniel Reyes",
+   "text": "The high tide at Sandy Point this morning is twelve point four feet, at one minute past ten, which is the water behind this morning's coastal flood advisory. Tomorrow is New Year's Eve, and it brings Langley's latest sunrise of the year, at seven fifty nine. After that, the mornings finally start giving a little back."
+  },
+  {
+   "startSeconds": 590.992,
+   "endSeconds": 604.425,
+   "speaker": "Clara Bennett",
+   "text": "That's South Whidbey Sunrise. Join us again tomorrow for more news and a look at Arts and Entertainment. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-30/transcript.vtt",
+  "txt": "episodes/2026-12-30/transcript.txt"
+ }
+}

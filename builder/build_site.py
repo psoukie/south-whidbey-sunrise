@@ -260,7 +260,14 @@ body {
   font: 1rem/1.6 var(--serif);
   font-optical-sizing: auto;
 }
-a { color: inherit; text-underline-offset: 0.21em; }
+/* Links wear the navy the ink gave up (Dec 30, 2026): chapter
+   names, the listen row, episode cards, prev/next, downloads.
+   Two exceptions: the mastheads, paper on navy already, and
+   links inside pale text -- source attribution (.home-source)
+   and the footer stay muted, as they were. */
+a { color: var(--navy); text-underline-offset: 0.21em; }
+.masthead a, .mini-bar a, .footer a { color: inherit; }
+.skip-link { color: var(--ink); }
 a:hover { text-decoration-thickness: 0.14em; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 [id] { scroll-margin-block-start: 1rem; }
@@ -676,7 +683,6 @@ html {
 }
 .home-transcript { font-weight: 700; color: var(--navy); }
 .home-also { color: var(--home-muted); margin-left: 14px; }
-.home-also a { color: var(--ink); }
 .home-service { white-space: nowrap; }
 .home-service .home-sep { color: var(--home-muted); }
 /* A newspaper department, not a callout: thick-thin double rule,

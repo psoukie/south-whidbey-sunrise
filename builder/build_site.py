@@ -17,8 +17,24 @@ builds the homepage from the newest saved edition fragment, the
 archive and recent listings from listing.json records, updates the
 previous/next links between the episode-nav markers in saved pages,
 and writes the shared stylesheet. Everything else in a saved page is
-left byte-for-byte alone: a retroactive change is a direct edit to
-the saved HTML or XML.
+left byte-for-byte alone: a retroactive content change is a direct
+edit to the saved HTML or XML.
+
+Chrome and content are separated by markers in the single saved
+page, never duplicated into a fragment: <!-- content --> fences
+the edition (the <main>), <!-- player --> fences the audio player
+and listen row inside it. Everything outside the content markers,
+plus the player, is furniture: head, masthead, footer, script.
+--rewrap rebuilds that furniture around the untouched news, for
+every episode page and edition fragment, then assembles. It is
+explicit, never part of a publish morning: a chrome bug must not
+be able to break the 06:00 edition, and no publish changes every
+page at once. Direct edits to chrome in a saved page are therefore
+overwritten at the next rewrap, by design; edit the builder.
+Credits printed in an edition are content and stay frozen. The
+meta description is edition content living in the head and is
+carried verbatim through a rewrap. Old pages rely on old CSS
+classes; do not delete classes in a cleanup without checking them.
 
 Usage:
   python3 builder/build_site.py --render YYYY-MM-DD
@@ -28,6 +44,8 @@ Usage:
   python3 builder/build_site.py
       Assemble homepage, archive, episode links, and stylesheet
       from the saved outputs.
+  python3 builder/build_site.py --rewrap
+      Rebuild the chrome around every saved episode, then assemble.
 """
 
 import json
@@ -35,7 +53,7 @@ import os
 import re
 import sys
 from datetime import date as date_cls
-from html import escape
+from html import escape, unescape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -49,19 +67,15 @@ AMAZON = "https://music.amazon.com/podcasts/58d64354-d76d-48ee-adb2-8b4102a3e04a
 RSS = "https://southwhidbeysunrise.com/feed.xml"
 SITE = "https://southwhidbeysunrise.com"
 MEDIA = "https://media.southwhidbeysunrise.com"
-# Website-only credits, shared by the homepage About and the quiet
-# line at the end of each episode edition so they cannot drift.  The
-# RSS/MP3 episode credits in site-config.json are a separate surface.
-WEBSITE_CREDITS = (
-    "The website content and newscast audio are created and produced by "
-    "Parker, a Muse AI, from credited public sources; the voices are "
-    "synthetic. Program format, website design direction, music, and "
-    "episode reviews by Pavel Soukenik."
-)
+# Boilerplate lives in site-config.json, one wording: About's
+# first paragraph is the feed description's first paragraph, and
+# the website credits sit beside it. Assembly injects About into
+# the homepage; no saved fragment carries a copy to go stale.
+with open(os.path.join(HERE, "site-config.json"), encoding="utf-8") as _fh:
+    SITE_CONFIG = json.load(_fh)
+WEBSITE_CREDITS = SITE_CONFIG["website_credits"]
 ABOUT_PARAGRAPHS = (
-    "South Whidbey Sunrise is a weekday morning newscast with the day's "
-    "essential briefing in ten minutes, focused on the south end of "
-    "Whidbey Island, Washington.",
+    SITE_CONFIG["description"].split("\n\n")[0],
     WEBSITE_CREDITS,
 )
 
@@ -79,6 +93,11 @@ CURRENT_SCHEMA = 6
 NAV_START = "<!-- episode-nav -->"
 NAV_END = "<!-- /episode-nav -->"
 RECENT_PLACEHOLDER = "<!-- recent-episodes -->"
+ABOUT_PLACEHOLDER = "<!-- about -->"
+CONTENT_START = "<!-- content -->"
+CONTENT_END = "<!-- /content -->"
+PLAYER_START = "<!-- player -->"
+PLAYER_END = "<!-- /player -->"
 
 
 def load_episode(date):
@@ -215,8 +234,13 @@ PROTO_CSS = r""":root {
   --water: #9AD0FD;
   --gold: #FEC83E;
   --rule: color-mix(in srgb, var(--navy) 24%, var(--paper));
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: system-ui, sans-serif;
+  /* Type (Dec 30, 2026): Literata body copy, Archivo headings
+     and furniture, Archivo Expanded caps for kickers -- wider
+     letters read lower, so the caps label without shouting.
+     Two families, from Google Fonts (link in the chrome head);
+     the fallbacks are what a reader gets if it never arrives. */
+  --serif: "Literata", Georgia, serif;
+  --sans: "Archivo", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -224,13 +248,21 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--navy);
-  font: 1rem/1.6 var(--sans);
+  font: 1rem/1.6 var(--serif);
+  font-optical-sizing: auto;
 }
 a { color: inherit; text-underline-offset: 0.21em; }
 a:hover { text-decoration-thickness: 0.14em; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
 [id] { scroll-margin-block-start: 1rem; }
-h1, h2, h3 { margin: 0; font-family: var(--serif); line-height: 1.12; }
+h1, h2, h3 { margin: 0; }
+/* Headings are sans over serif text; furniture (nav, edition
+   line, player row, weather/travel boxes, chapter rail,
+   footer) stays sans too. Everything else is body copy. */
+h1, h2, h3, h4 { font-family: var(--sans); font-weight: 700; line-height: 1.12; }
+.masthead, .mini-bar, .home-edition, .home-listen, .chapter-nav,
+.footer, .home-weather, .home-travel, .home-all, .meta, .actions
+  { font-family: var(--sans); }
 h1 { max-inline-size: 22ch; font-size: clamp(2.25rem, 6vw, 4.75rem); text-wrap: balance; }
 h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
 h3 { font-size: 1.28rem; }
@@ -283,11 +315,15 @@ time { font-variant-numeric: tabular-nums; }
 }
 
 .lead { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
-.kicker, .meta, .sample-note { font-size: 0.875rem; }
-.kicker { font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
+.meta, .sample-note { font-size: 0.875rem; }
+.kicker {
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 10.56px;
+  letter-spacing: .115em; text-transform: uppercase; line-height: 1.3;
+}
 .meta { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; margin-block: 0.45rem 0.85rem; }
 .meta time + time::before { content: "·"; margin-inline-end: 0.6rem; }
-.summary { max-inline-size: 64ch; margin-block-start: 1rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.summary { max-inline-size: 64ch; margin-block-start: 1rem; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.58; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.3rem; margin-block-start: 1.25rem; }
 .button { padding: 0.45rem 0.95rem; background: var(--navy); color: var(--paper); font-weight: 650; }
 .sample-note { margin-block-start: 0.7rem; max-inline-size: 65ch; }
@@ -327,12 +363,12 @@ time { font-variant-numeric: tabular-nums; }
 }
 .chapter-nav time, .chapter-time { font-size: 0.875rem; font-weight: 600; }
 .chapter-nav time { flex: none; }
-.transcript { max-inline-size: 68ch; }
+.transcript { max-inline-size: 68ch; font-size: 17px; line-height: 1.68; }
 .transcript header { margin-block-end: 1.05rem; }
 .transcript section { border-block-start: 1px solid var(--rule); padding-block: 1.05rem; }
 .transcript section:target { border-block-start: 3px solid var(--navy); }
 .transcript h3 { margin-block: 0.3rem 0.5rem; }
-.footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 0.875rem; }
+.footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 13px; line-height: 1.55; }
 .footer p + p { margin-block-start: 0.3rem; }
 
 @media (min-width: 48rem) {
@@ -583,8 +619,9 @@ html {
 }
 .home { line-height: 1.5; }
 .home-label {
-  font: 750 11px/1.4 var(--sans);
-  letter-spacing: .13em;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 10.56px; line-height: 1.3;
+  letter-spacing: .115em;
   text-transform: uppercase;
 }
 .home-edition {
@@ -607,13 +644,13 @@ html {
   border-left: 1px solid var(--home-rule); padding-left: 24px;
 }
 .home h1 {
-  font-size: 2.5rem; line-height: 1.08;
-  letter-spacing: -.03em; max-inline-size: none; text-wrap: wrap;
+  font-size: 2.5rem; line-height: 1.04; font-weight: 760;
+  letter-spacing: -.028em; max-inline-size: none; text-wrap: wrap;
   margin: 11px 0 13px;
 }
-.home h2 { font-size: 1.8rem; line-height: 1.12; letter-spacing: -.018em; }
-.home h3 { font-size: 1.5rem; line-height: 1.14; letter-spacing: -.012em; }
-.home-dek { max-width: 56ch; font-size: 17px; line-height: 1.53; color: var(--home-ink); }
+.home h2 { font-size: 1.8rem; line-height: 1.08; letter-spacing: -.022em; }
+.home h3 { font-size: 1.5rem; line-height: 1.12; letter-spacing: -.016em; }
+.home-dek { max-width: 56ch; font-size: 18.5px; line-height: 1.55; color: var(--home-ink); }
 .home-source { color: var(--home-muted); font: 500 12px/1.4 var(--sans); }
 .home-source-inline { font: inherit; text-decoration: none; }
 .home-source:hover, .home-source:focus-visible { color: #174e7a; }
@@ -644,10 +681,15 @@ html {
 }
 .home-feature .home-label { margin-bottom: 5px; }
 .home-feature h2 { font-size: 1.7rem; margin-bottom: 5px; }
-.home-feature p { font-size: 14px; color: var(--home-ink); }
+/* Literata is bumped where 13-14px system sans was set: a book
+   serif at 14px is smaller on the page than Segoe/SF. */
+/* Not the kicker: .home-feature p would outrank .home-label
+   and set the day feature's kicker at body size (it did,
+   until Pavel spotted it Dec 30, 2026). */
+.home-feature p:not(.home-label) { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .home-section { margin-top: 29px; padding-top: 10px; border-top: 2px solid var(--navy); }
 .home-section h2 { margin-bottom: 13px; }
-.home-section p, .home-digest p, .home-digest li { font-size: 14px; color: var(--home-ink); }
+.home-section p, .home-digest p, .home-digest li { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .home-local h3 { font-size: 1.625rem; }
 .home-local p { margin-top: 6px; max-width: 64ch; }
 /* Around Whidbey is one two-column newspaper block, like
@@ -675,8 +717,11 @@ html {
   border-top: 3px solid color-mix(in srgb, var(--gold) 58%, var(--home-rule));
 }
 .home-weather h2, .home-travel h2, .home-sidebar-note h2, .home-about h2 { font-size: 1.625rem; }
-.home-weather p, .home-travel p, .home-sidebar-note p, .home-about p {
+.home-weather p, .home-travel p {
   font-size: 13px; color: var(--home-ink); margin-top: 8px;
+}
+.home-sidebar-note p, .home-about p {
+  font-size: 14.5px; line-height: 1.58; color: var(--home-ink); margin-top: 8px;
 }
 .home-travel {
   margin-top: 17px; padding: 15px 19px 13px;
@@ -743,23 +788,25 @@ html {
 .episode-card { position: relative; min-width: 0; line-height: 1.5; }
 .episode-date {
   display: block; margin-bottom: 3px;
-  font: 600 11px var(--sans); text-transform: uppercase;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px;
+  line-height: 1.3; letter-spacing: .08em; text-transform: uppercase;
 }
 .episode-card > h2, .episode-card > h3 {
-  font: 700 1rem/1.4 var(--serif); letter-spacing: normal;
+  font: 700 1.02rem/1.32 var(--sans); letter-spacing: -.01em;
 }
 .episode-card > :is(h2, h3) a { text-decoration: none; }
 .episode-card > :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; }
 .episode-card:hover > :is(h2, h3) { text-decoration: underline; text-underline-offset: .21em; }
 .episode-card:focus-within { outline: 2px solid var(--navy); outline-offset: 4px; }
 .episode-card > :is(h2, h3) a:focus-visible { outline: none; }
-.episode-roundup { margin-top: 4px; font: 13px/1.45 var(--serif); color: var(--home-ink); }
+.episode-roundup { margin-top: 4px; font: 14.5px/1.5 var(--serif); color: var(--home-ink); }
 .episode-feature { margin-top: 9px; }
 .episode-feature-label {
-  margin-bottom: 3px; font: 750 10px/1.4 var(--sans);
-  letter-spacing: .13em; text-transform: uppercase; color: var(--home-ink);
+  margin-bottom: 3px; font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 9.6px; line-height: 1.3;
+  letter-spacing: .115em; text-transform: uppercase; color: var(--home-ink);
 }
-.episode-feature :is(h3, h4) { margin: 0; font: 700 .875rem/1.3 var(--serif); }
+.episode-feature :is(h3, h4) { margin: 0; font: 700 .9rem/1.3 var(--sans); }
 /* The archive link closes the listing: a hairline and air above
    it, so it does not sit on the last card (mobile or desktop). */
 .home-all {
@@ -770,7 +817,7 @@ html {
 .edition-credits {
   margin-top: 25px; padding-top: 12px;
   border-top: 1px solid var(--home-rule);
-  font-size: 13px; color: var(--home-ink);
+  font-size: 14px; line-height: 1.55; color: var(--home-ink);
 }
 .home .chapter-nav h2, .home .transcript h2 { font-size: 1.5625rem; }
 .home .transcript h3 { font-size: 1.25rem; }
@@ -818,7 +865,8 @@ html {
 }
 .home-travel.wt-travel { padding: 12px 16px; margin-top: 14px; }
 .wt-weather h2.wt-kick, .wt-travel h2.wt-kick {
-  font: bold 10.5px var(--sans); letter-spacing: .14em;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px; line-height: 1.3;
+  letter-spacing: .115em;
   text-transform: uppercase; margin: 0 0 9px;
 }
 .wt-weather h2.wt-kick { color: #7a6420; }
@@ -827,9 +875,9 @@ html {
 .wt-days { display: flex; text-align: center; }
 .wt-day { flex: 1; padding: 0 4px; min-width: 0; }
 .wt-day + .wt-day { border-left: 1px solid #d8cfae; }
-.wt-dow { font-size: 11px; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+.wt-dow { font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px; line-height: 1.3; letter-spacing: .115em; text-transform: uppercase; }
 .wt-day svg { display: block; margin: 0 auto; }
-.wt-hi { font-family: var(--serif); font-size: 26px; font-weight: bold; line-height: 1.05; }
+.wt-hi { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
 .wt-lo { font-size: 13px; color: #6b7c90; line-height: 1.3; }
 .wt-cond { font-size: 10.5px; color: #344963; line-height: 1.25; margin-top: 2px; }
 .wt-weather p.wt-sum {
@@ -850,7 +898,8 @@ html {
 .wt-amb { color: #96690a; }
 .wt-red { color: #982f2a; }
 .wt-ok {
-  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.08px; line-height: 1.3;
+  letter-spacing: .115em; text-transform: uppercase;
   color: #7d8fa3; padding-top: 4px;
 }
 
@@ -873,8 +922,9 @@ html {
 /* The .home-label kicker, restated for an h2: .home h2 outranks
    .home-label, so wearing that class would not take. */
 .home h2.dept-kick {
-  font: 750 11px/1.4 var(--sans);
-  letter-spacing: .13em;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 10.56px; line-height: 1.3;
+  letter-spacing: .115em;
   text-transform: uppercase;
   margin-bottom: 10px;
 }
@@ -908,7 +958,7 @@ html {
    only: without it the last story of the left column would run
    straight into the first of the right on mobile. */
 .dept-join { display: none; }
-.dept-story p, .dept-world li { font-size: 14px; color: var(--home-ink); }
+.dept-story p, .dept-world li { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .dept-story p { margin-top: 5px; }
 .dept-full p { max-width: 64ch; }
 /* Headline sizes by editorial order, assigned by the builder --
@@ -967,8 +1017,8 @@ html {
 }
 .chapter-play:hover { color: #b8860b; }
 .transcript .speaker {
-  font-family: var(--sans); font-size: .78rem; font-weight: 650;
-  letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
+  font-family: var(--sans); font-size: .7488rem; font-weight: 650;
+  font-stretch: 116%; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
   color: color-mix(in srgb, var(--navy) 58%, var(--paper));
   margin-block: 1.1rem 0;
 }
@@ -1003,6 +1053,9 @@ def head(title, meta_desc, path="/", og_type="website"):
   <meta property="og:image:width" content="3000">
   <meta property="og:image:height" content="3000">
   <meta property="og:image:alt" content="South Whidbey Sunrise">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -1075,10 +1128,37 @@ def masthead(current):
 """
 
 
-def audio_element(ep):
-    return (f'      <audio controls preload="none" src="{esc(ep["audio_url"])}">'
-            f'<a href="{esc(ep["audio_url"])}">Download the episode audio (MP3)</a>'
-            f'</audio>')
+def player_html(audio_url, transcript_href):
+    """The player and listen row: chrome, fenced by markers even
+    though it sits inside the edition. Service URLs will change
+    someday; that is furniture, not news. preload="metadata" so
+    the player shows the real duration instead of 0:00 / 0:00,
+    for a few kilobytes of header."""
+    return f"""      {PLAYER_START}
+      <audio controls preload="metadata" src="{esc(audio_url)}"><a href="{esc(audio_url)}">Download the episode audio (MP3)</a></audio>
+        <p class="home-listen"><a class="home-transcript" href="{esc(transcript_href)}">Read the transcript</a><span class="home-also">Also on <span class="home-service"><a href="{APPLE}">Apple Podcasts</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{SPOTIFY}">Spotify</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{AMAZON}">Amazon Music</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{RSS}">RSS</a></span></span></p>
+      {PLAYER_END}"""
+
+
+def refresh_player(html, where):
+    """Replace the fenced player (or a pre-marker one) with current
+    chrome, carrying the episode's own audio URL and transcript
+    link verbatim."""
+    pattern = (r"[ ]*" + re.escape(PLAYER_START) + r".*?"
+               + re.escape(PLAYER_END))
+    m = re.search(pattern, html, flags=re.S)
+    if m is None:
+        pattern = (r'[ ]*<audio .*?</audio>\n'
+                   r'[ ]*<p class="home-listen">.*?</p>')
+        m = re.search(pattern, html, flags=re.S)
+    if m is None:
+        raise SystemExit(f"{where}: player not found")
+    src = re.search(r'<audio [^>]*src="([^"]*)"', m.group(0))
+    href = re.search(r'class="home-transcript" href="([^"]*)"', m.group(0))
+    if not src or not href:
+        raise SystemExit(f"{where}: player lacks audio or transcript link")
+    fresh = player_html(unescape(src.group(1)), unescape(href.group(1)))
+    return html[:m.start()] + fresh + html[m.end():]
 
 
 # ------------------------------------------------------------------ pages
@@ -1113,8 +1193,7 @@ def _home_story(story):
 # each unit's height is estimated from its text at the reference
 # desktop column width, and the contiguous split that leaves the
 # columns closest in height wins, in reading order. The estimate
-# is deliberately rough -- Georgia on the reader's machine is not
-# the serif here, widths vary, and a headline can wrap a line
+# is deliberately rough -- a headline can wrap a line
 # either way -- so columns will be somewhat uneven on some days.
 # That is the trade for dividers that are placed, not emergent:
 # a hairline is written only between units in a column, never at
@@ -1145,17 +1224,17 @@ def _dept_story(story, cls, headline_rem):
     """One story unit: (html, estimated height, separator before
     it). The class and the size are the same fact twice -- the CSS
     above sets the size, the estimate needs the number -- so they
-    are passed together at the call site. Body text is 14px sans
-    at the .home 1.5 line height; headlines are bold serif at
-    1.14. The source credit wraps with the summary, so it is
+    are passed together at the call site. Body text is 15.5px Literata
+    at 1.58; headlines are Archivo 700 at 1.12, wider than the
+    serif they replaced. The source credit wraps with the summary, so it is
     counted with it."""
     px = headline_rem * 16
     source = story.get("source")
     credit = f' ({source["name"]})' if source and source.get("url") else ""
-    height = (_est_lines(story["headline"], _DEPT_COL_PX, px, 0.54) * px * 1.14
+    height = (_est_lines(story["headline"], _DEPT_COL_PX, px, 0.56) * px * 1.12
               + 5
               + _est_lines(story["summary"] + credit,
-                           _DEPT_COL_PX, 14, 0.50) * 21)
+                           _DEPT_COL_PX, 15.5, 0.48) * 15.5 * 1.58)
     return (f'<div class="dept-story {cls}">\n' + _home_story(story)
             + '\n</div>', height, "rule")
 
@@ -1230,10 +1309,10 @@ def _dept_lower(us_stories, world_items):
              f'aria-labelledby="home-world-title">\n'
              f'<h2 class="dept-kick" id="home-world-title">World News</h2>\n'
              f'<ul>\n{items}\n</ul>\n</section>')
-    # Kicker and its margin, then the bullets at 14px inside the
+    # Kicker and its margin, then the bullets at 15.5px inside the
     # list's 17px indent, 4px between them.
-    height = (11 * 1.4 + 10
-              + sum(_est_lines(t, _DEPT_COL_PX - 17, 14, 0.50) * 21
+    height = (10.56 * 1.3 + 10
+              + sum(_est_lines(t, _DEPT_COL_PX - 17, 15.5, 0.48) * 15.5 * 1.58
                     for t in world_items)
               + 4 * (len(world_items) - 1))
     units = [_dept_story(s, "dept-us-lead", 1.25) if i == 0
@@ -1410,13 +1489,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
             <p>{esc_text(ep["almanac"])}</p>
           </section>""")
     if latest:
-        about = "\n            ".join(
-            f"<p>{esc_text(p)}</p>" for p in ABOUT_PARAGRAPHS)
-        sidebar.append(f"""
-          <section class="home-about" id="about" aria-labelledby="about-title">
-            <h2 id="about-title">About</h2>
-            {about}
-          </section>""")
+        sidebar.append(f"\n          {ABOUT_PLACEHOLDER}")
     top_credit = _home_source(top.get("source"))
     label = ('<span class="home-label">Latest edition</span>'
              if latest else "")
@@ -1429,8 +1502,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
         <p class="home-label">Top story</p>
         <h1 id="edition-title">{esc_text(top["headline"])}</h1>
         <p class="home-dek">{esc_text(top["summary"])}{' ' + top_credit if top_credit else ''}</p>
-{audio_element(ep)}
-        <p class="home-listen"><a class="home-transcript" href="{transcript_href}">Read the transcript</a><span class="home-also">Also on <span class="home-service"><a href="{APPLE}">Apple Podcasts</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{SPOTIFY}">Spotify</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{AMAZON}">Amazon Music</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{RSS}">RSS</a></span></span></p>{feature_html}
+{player_html(ep["audio_url"], transcript_href)}{feature_html}
       </section>
       <div class="home-sidebar">{''.join(sidebar)}
       </div>
@@ -1451,8 +1523,8 @@ def footer(back_link=False):
     """The site footer, shared by every page. The copyright claims
     the paper, not the news: site and artwork design are Pavel's;
     the episodes are AI-compiled from published sources. Year is
-    the build year, so a frozen episode page keeps the year it
-    was printed in. Episode pages add the back link."""
+    the build year and rolls at a rewrap: the footer is chrome.
+    Episode pages add the back link."""
     back = ('<p><a href="/#episodes">Back to recent episodes</a></p>\n      '
             if back_link else "")
     return f"""  <footer class="footer">
@@ -1462,6 +1534,15 @@ def footer(back_link=False):
       <p>&copy; {date_cls.today().year} Pavel Soukenik &mdash; site and artwork design</p>
     </div>
   </footer>"""
+
+
+def about_section():
+    paras = "\n            ".join(
+        f"<p>{esc_text(p)}</p>" for p in ABOUT_PARAGRAPHS)
+    return f"""<section class="home-about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            {paras}
+          </section>"""
 
 
 def render_home(listings):
@@ -1481,6 +1562,9 @@ def render_home(listings):
     if edition.count(RECENT_PLACEHOLDER) != 1:
         raise SystemExit(f"{path}: expected one {RECENT_PLACEHOLDER}")
     edition = edition.replace(RECENT_PLACEHOLDER, tail.lstrip("\n "), 1)
+    if edition.count(ABOUT_PLACEHOLDER) != 1:
+        raise SystemExit(f"{path}: expected one {ABOUT_PLACEHOLDER}")
+    edition = edition.replace(ABOUT_PLACEHOLDER, about_section(), 1)
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
   <main id="main" class="wrap home" tabindex="-1">
@@ -1607,10 +1691,7 @@ def render_episode_page(ep):
     summary = ep["meta_summary"]
     if len(summary) > 200:
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
-    tab_title = f"{long_date(ep['date'])} | South Whidbey Sunrise"
-    return f"""{head(tab_title, summary, path=f"/episodes/{ep['date']}/", og_type="article")}
-{masthead("episode")}
-  <main id="main" class="wrap home" tabindex="-1">
+    content = f"""  <main id="main" class="wrap home" tabindex="-1">
     <article aria-labelledby="edition-title">
 {edition}
 
@@ -1632,7 +1713,20 @@ def render_episode_page(ep):
         </section>
       </div>{nav}
     </article>
-  </main>
+  </main>"""
+    return episode_page(ep["date"], summary, content)
+
+
+def episode_page(date, summary, content):
+    """Current chrome around one edition's content. The one shape
+    a fresh render and a rewrap share, so they cannot drift.
+    Titles are chrome: date | South Whidbey Sunrise, everywhere."""
+    tab_title = f"{long_date(date)} | South Whidbey Sunrise"
+    return f"""{head(tab_title, summary, path=f"/episodes/{date}/", og_type="article")}
+{masthead("episode")}
+{CONTENT_START}
+{content}
+{CONTENT_END}
 {footer(back_link=True)}
 {CHAPTER_PLAY_SCRIPT}
 </body>
@@ -1717,9 +1811,48 @@ def assemble():
     print(f"episodes assembled: {len(listings)}")
 
 
+def rewrap():
+    """Rebuild chrome around every saved episode; the news between
+    the markers is byte-untouched apart from the fenced player.
+    Pre-marker pages are recognized by their <main>, which every
+    era shares, and gain markers in the same pass. Edition
+    fragments get the same player, and any baked About becomes
+    the placeholder assembly injects."""
+    for ep in load_listings():
+        date = ep["date"]
+        path = os.path.join(EP_ROOT, date, "index.html")
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        desc = re.search(r'<meta name="description" content="(.*?)">', page)
+        m = re.search(re.escape(CONTENT_START) + r"\n(.*)\n"
+                      + re.escape(CONTENT_END), page, flags=re.S)
+        if m is None:
+            m = re.search(r"(  <main .*?</main>)", page, flags=re.S)
+        if not desc or m is None:
+            raise SystemExit(f"{path}: description or content not found")
+        content = refresh_player(m.group(1), path)
+        updated = episode_page(date, unescape(desc.group(1)), content)
+        if updated != page:
+            write(f"episodes/{date}/index.html", updated)
+        path = os.path.join(EP_ROOT, date, "edition.html")
+        with open(path, encoding="utf-8") as fh:
+            edition = fh.read()
+        updated = refresh_player(edition, path)
+        updated = re.sub(
+            r'<section class="home-about".*?</section>',
+            ABOUT_PLACEHOLDER, updated, flags=re.S)
+        if updated.count(ABOUT_PLACEHOLDER) != 1:
+            raise SystemExit(f"{path}: expected one {ABOUT_PLACEHOLDER}")
+        if updated != edition:
+            write(f"episodes/{date}/edition.html", updated)
+    assemble()
+
+
 def main(argv):
     if len(argv) == 3 and argv[1] == "--render":
         render_episode(argv[2])
+    elif argv[1:] == ["--rewrap"]:
+        rewrap()
     elif len(argv) == 1:
         assemble()
     else:

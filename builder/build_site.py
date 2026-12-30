@@ -315,9 +315,10 @@ time { font-variant-numeric: tabular-nums; }
 }
 
 .lead { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
-.kicker, .meta, .sample-note { font-size: 0.875rem; }
+.meta, .sample-note { font-size: 0.875rem; }
 .kicker {
   font-family: var(--sans); font-weight: 650; font-stretch: 116%;
+  font-size: 10.56px;
   letter-spacing: .115em; text-transform: uppercase; line-height: 1.3;
 }
 .meta { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; margin-block: 0.45rem 0.85rem; }
@@ -682,7 +683,10 @@ html {
 .home-feature h2 { font-size: 1.7rem; margin-bottom: 5px; }
 /* Literata is bumped where 13-14px system sans was set: a book
    serif at 14px is smaller on the page than Segoe/SF. */
-.home-feature p { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
+/* Not the kicker: .home-feature p would outrank .home-label
+   and set the day feature's kicker at body size (it did,
+   until Pavel spotted it Dec 30, 2026). */
+.home-feature p:not(.home-label) { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
 .home-section { margin-top: 29px; padding-top: 10px; border-top: 2px solid var(--navy); }
 .home-section h2 { margin-bottom: 13px; }
 .home-section p, .home-digest p, .home-digest li { font-size: 15.5px; line-height: 1.58; color: var(--home-ink); }
@@ -861,7 +865,7 @@ html {
 }
 .home-travel.wt-travel { padding: 12px 16px; margin-top: 14px; }
 .wt-weather h2.wt-kick, .wt-travel h2.wt-kick {
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.08px; line-height: 1.3;
+  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px; line-height: 1.3;
   letter-spacing: .115em;
   text-transform: uppercase; margin: 0 0 9px;
 }

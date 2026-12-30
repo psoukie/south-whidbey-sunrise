@@ -4,9 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Top Story: Wind advisory for Island County 10 AM to 10 PM today, gusts up to 50 mph, gale warning on Admiralty Inlet and Puget Sound until midnight">
-  <title>South Whidbey Sunrise — Thursday, December 17, 2026</title>
+  <title>Thursday, December 17, 2026 | South Whidbey Sunrise</title>
+  <meta property="og:title" content="Thursday, December 17, 2026 | South Whidbey Sunrise">
+  <meta property="og:site_name" content="South Whidbey Sunrise">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://southwhidbeysunrise.com/episodes/2026-12-17/">
+  <meta property="og:description" content="Top Story: Wind advisory for Island County 10 AM to 10 PM today, gusts up to 50 mph, gale warning on Admiralty Inlet and Puget Sound until midnight">
+  <meta property="og:image" content="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-cover.png">
+  <meta property="og:image:width" content="3000">
+  <meta property="og:image:height" content="3000">
+  <meta property="og:image:alt" content="South Whidbey Sunrise">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="icon" type="image/svg+xml" href="/south-whidbey-sunrise-logo-web.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="South Whidbey Sunrise" href="https://southwhidbeysunrise.com/feed.xml">
 </head>
 
@@ -58,6 +72,7 @@
     </div>
   </header>
 
+<!-- content -->
   <main id="main" class="wrap home" tabindex="-1">
     <article aria-labelledby="edition-title">
     <div class="home-edition"><time datetime="2026-12-17">Thursday, December 17, 2026</time><span class="home-sep">&middot;</span><span>Episode 17</span><span class="home-sep">&middot;</span><span>9 min</span></div>
@@ -66,8 +81,10 @@
         <p class="home-label">Top story</p>
         <h1 id="edition-title">Gusts to 50 mph expected again today</h1>
         <p class="home-dek">Wind advisory for Island County 10 AM to 10 PM today, gusts up to 50 mph, gale warning on Admiralty Inlet and Puget Sound until midnight <a class="home-source home-source-inline" href="https://tgftp.nws.noaa.gov/data/raw/fp/fpus56.ksew.zfp.sew.txt">(National Weather Service)</a></p>
-      <audio controls preload="none" src="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-17.mp3"><a href="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-17.mp3">Download the episode audio (MP3)</a></audio>
+      <!-- player -->
+      <audio controls preload="metadata" src="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-17.mp3"><a href="https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-17.mp3">Download the episode audio (MP3)</a></audio>
         <p class="home-listen"><a class="home-transcript" href="#transcript-title">Read the transcript</a><span class="home-also">Also on <span class="home-service"><a href="https://podcasts.apple.com/us/podcast/south-whidbey-sunrise/id6839390891">Apple Podcasts</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="https://open.spotify.com/show/2NDxscDAvsZ0L2NNaIwzkB">Spotify</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="https://music.amazon.com/podcasts/58d64354-d76d-48ee-adb2-8b4102a3e04a/south-whidbey-sunrise">Amazon Music</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="https://southwhidbeysunrise.com/feed.xml">RSS</a></span></span></p>
+      <!-- /player -->
           <section class="home-feature" aria-labelledby="home-feature-title">
             <p class="home-label">Arts and Entertainment</p>
             <h2 id="home-feature-title">Thirteen dollhouses come to Clinton</h2>
@@ -210,6 +227,29 @@
       </nav><!-- /episode-nav -->
     </article>
   </main>
-  <footer class="footer"><div class="wrap"><a href="/#episodes">Back to recent episodes</a></div></footer>
+<!-- /content -->
+  <footer class="footer">
+    <div class="wrap">
+      <p><a href="/#episodes">Back to recent episodes</a></p>
+      <p>Langley &middot; Clinton &middot; Freeland &middot; Coupeville</p>
+      <p>AI-compiled from published sources. Corrections and news tips: <a href="mailto:southwhidbeysunrise@gmail.com">southwhidbeysunrise@gmail.com</a></p>
+      <p>&copy; 2026 Pavel Soukenik &mdash; site and artwork design</p>
+    </div>
+  </footer>
+  <script>
+    const player = document.querySelector("audio");
+    document.querySelectorAll(".chapter-play").forEach((b) => {
+      b.addEventListener("click", () => {
+        const start = Number(b.dataset.start);
+        if (player.readyState === 0) {
+          player.addEventListener("loadedmetadata",
+            () => { player.currentTime = start; }, { once: true });
+        } else {
+          player.currentTime = start;
+        }
+        player.play();
+      });
+    });
+  </script>
 </body>
 </html>

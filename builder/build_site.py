@@ -17,8 +17,24 @@ builds the homepage from the newest saved edition fragment, the
 archive and recent listings from listing.json records, updates the
 previous/next links between the episode-nav markers in saved pages,
 and writes the shared stylesheet. Everything else in a saved page is
-left byte-for-byte alone: a retroactive change is a direct edit to
-the saved HTML or XML.
+left byte-for-byte alone: a retroactive content change is a direct
+edit to the saved HTML or XML.
+
+Chrome and content are separated by markers in the single saved
+page, never duplicated into a fragment: <!-- content --> fences
+the edition (the <main>), <!-- player --> fences the audio player
+and listen row inside it. Everything outside the content markers,
+plus the player, is furniture: head, masthead, footer, script.
+--rewrap rebuilds that furniture around the untouched news, for
+every episode page and edition fragment, then assembles. It is
+explicit, never part of a publish morning: a chrome bug must not
+be able to break the 06:00 edition, and no publish changes every
+page at once. Direct edits to chrome in a saved page are therefore
+overwritten at the next rewrap, by design; edit the builder.
+Credits printed in an edition are content and stay frozen. The
+meta description is edition content living in the head and is
+carried verbatim through a rewrap. Old pages rely on old CSS
+classes; do not delete classes in a cleanup without checking them.
 
 Usage:
   python3 builder/build_site.py --render YYYY-MM-DD
@@ -28,6 +44,8 @@ Usage:
   python3 builder/build_site.py
       Assemble homepage, archive, episode links, and stylesheet
       from the saved outputs.
+  python3 builder/build_site.py --rewrap
+      Rebuild the chrome around every saved episode, then assemble.
 """
 
 import json
@@ -35,7 +53,7 @@ import os
 import re
 import sys
 from datetime import date as date_cls
-from html import escape
+from html import escape, unescape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -49,19 +67,15 @@ AMAZON = "https://music.amazon.com/podcasts/58d64354-d76d-48ee-adb2-8b4102a3e04a
 RSS = "https://southwhidbeysunrise.com/feed.xml"
 SITE = "https://southwhidbeysunrise.com"
 MEDIA = "https://media.southwhidbeysunrise.com"
-# Website-only credits, shared by the homepage About and the quiet
-# line at the end of each episode edition so they cannot drift.  The
-# RSS/MP3 episode credits in site-config.json are a separate surface.
-WEBSITE_CREDITS = (
-    "The website content and newscast audio are created and produced by "
-    "Parker, a Muse AI, from credited public sources; the voices are "
-    "synthetic. Program format, website design direction, music, and "
-    "episode reviews by Pavel Soukenik."
-)
+# Boilerplate lives in site-config.json, one wording: About's
+# first paragraph is the feed description's first paragraph, and
+# the website credits sit beside it. Assembly injects About into
+# the homepage; no saved fragment carries a copy to go stale.
+with open(os.path.join(HERE, "site-config.json"), encoding="utf-8") as _fh:
+    SITE_CONFIG = json.load(_fh)
+WEBSITE_CREDITS = SITE_CONFIG["website_credits"]
 ABOUT_PARAGRAPHS = (
-    "South Whidbey Sunrise is a weekday morning newscast with the day's "
-    "essential briefing in ten minutes, focused on the south end of "
-    "Whidbey Island, Washington.",
+    SITE_CONFIG["description"].split("\n\n")[0],
     WEBSITE_CREDITS,
 )
 
@@ -79,6 +93,11 @@ CURRENT_SCHEMA = 6
 NAV_START = "<!-- episode-nav -->"
 NAV_END = "<!-- /episode-nav -->"
 RECENT_PLACEHOLDER = "<!-- recent-episodes -->"
+ABOUT_PLACEHOLDER = "<!-- about -->"
+CONTENT_START = "<!-- content -->"
+CONTENT_END = "<!-- /content -->"
+PLAYER_START = "<!-- player -->"
+PLAYER_END = "<!-- /player -->"
 
 
 def load_episode(date):
@@ -1075,10 +1094,37 @@ def masthead(current):
 """
 
 
-def audio_element(ep):
-    return (f'      <audio controls preload="none" src="{esc(ep["audio_url"])}">'
-            f'<a href="{esc(ep["audio_url"])}">Download the episode audio (MP3)</a>'
-            f'</audio>')
+def player_html(audio_url, transcript_href):
+    """The player and listen row: chrome, fenced by markers even
+    though it sits inside the edition. Service URLs will change
+    someday; that is furniture, not news. preload="metadata" so
+    the player shows the real duration instead of 0:00 / 0:00,
+    for a few kilobytes of header."""
+    return f"""      {PLAYER_START}
+      <audio controls preload="metadata" src="{esc(audio_url)}"><a href="{esc(audio_url)}">Download the episode audio (MP3)</a></audio>
+        <p class="home-listen"><a class="home-transcript" href="{esc(transcript_href)}">Read the transcript</a><span class="home-also">Also on <span class="home-service"><a href="{APPLE}">Apple Podcasts</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{SPOTIFY}">Spotify</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{AMAZON}">Amazon Music</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{RSS}">RSS</a></span></span></p>
+      {PLAYER_END}"""
+
+
+def refresh_player(html, where):
+    """Replace the fenced player (or a pre-marker one) with current
+    chrome, carrying the episode's own audio URL and transcript
+    link verbatim."""
+    pattern = (r"[ ]*" + re.escape(PLAYER_START) + r".*?"
+               + re.escape(PLAYER_END))
+    m = re.search(pattern, html, flags=re.S)
+    if m is None:
+        pattern = (r'[ ]*<audio .*?</audio>\n'
+                   r'[ ]*<p class="home-listen">.*?</p>')
+        m = re.search(pattern, html, flags=re.S)
+    if m is None:
+        raise SystemExit(f"{where}: player not found")
+    src = re.search(r'<audio [^>]*src="([^"]*)"', m.group(0))
+    href = re.search(r'class="home-transcript" href="([^"]*)"', m.group(0))
+    if not src or not href:
+        raise SystemExit(f"{where}: player lacks audio or transcript link")
+    fresh = player_html(unescape(src.group(1)), unescape(href.group(1)))
+    return html[:m.start()] + fresh + html[m.end():]
 
 
 # ------------------------------------------------------------------ pages
@@ -1410,13 +1456,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
             <p>{esc_text(ep["almanac"])}</p>
           </section>""")
     if latest:
-        about = "\n            ".join(
-            f"<p>{esc_text(p)}</p>" for p in ABOUT_PARAGRAPHS)
-        sidebar.append(f"""
-          <section class="home-about" id="about" aria-labelledby="about-title">
-            <h2 id="about-title">About</h2>
-            {about}
-          </section>""")
+        sidebar.append(f"\n          {ABOUT_PLACEHOLDER}")
     top_credit = _home_source(top.get("source"))
     label = ('<span class="home-label">Latest edition</span>'
              if latest else "")
@@ -1429,8 +1469,7 @@ def render_edition(ep, latest=False, transcript_href=None, tail_html=""):
         <p class="home-label">Top story</p>
         <h1 id="edition-title">{esc_text(top["headline"])}</h1>
         <p class="home-dek">{esc_text(top["summary"])}{' ' + top_credit if top_credit else ''}</p>
-{audio_element(ep)}
-        <p class="home-listen"><a class="home-transcript" href="{transcript_href}">Read the transcript</a><span class="home-also">Also on <span class="home-service"><a href="{APPLE}">Apple Podcasts</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{SPOTIFY}">Spotify</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{AMAZON}">Amazon Music</a> <span class="home-sep">&middot;</span></span> <span class="home-service"><a href="{RSS}">RSS</a></span></span></p>{feature_html}
+{player_html(ep["audio_url"], transcript_href)}{feature_html}
       </section>
       <div class="home-sidebar">{''.join(sidebar)}
       </div>
@@ -1451,8 +1490,8 @@ def footer(back_link=False):
     """The site footer, shared by every page. The copyright claims
     the paper, not the news: site and artwork design are Pavel's;
     the episodes are AI-compiled from published sources. Year is
-    the build year, so a frozen episode page keeps the year it
-    was printed in. Episode pages add the back link."""
+    the build year and rolls at a rewrap: the footer is chrome.
+    Episode pages add the back link."""
     back = ('<p><a href="/#episodes">Back to recent episodes</a></p>\n      '
             if back_link else "")
     return f"""  <footer class="footer">
@@ -1462,6 +1501,15 @@ def footer(back_link=False):
       <p>&copy; {date_cls.today().year} Pavel Soukenik &mdash; site and artwork design</p>
     </div>
   </footer>"""
+
+
+def about_section():
+    paras = "\n            ".join(
+        f"<p>{esc_text(p)}</p>" for p in ABOUT_PARAGRAPHS)
+    return f"""<section class="home-about" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            {paras}
+          </section>"""
 
 
 def render_home(listings):
@@ -1481,6 +1529,9 @@ def render_home(listings):
     if edition.count(RECENT_PLACEHOLDER) != 1:
         raise SystemExit(f"{path}: expected one {RECENT_PLACEHOLDER}")
     edition = edition.replace(RECENT_PLACEHOLDER, tail.lstrip("\n "), 1)
+    if edition.count(ABOUT_PLACEHOLDER) != 1:
+        raise SystemExit(f"{path}: expected one {ABOUT_PLACEHOLDER}")
+    edition = edition.replace(ABOUT_PLACEHOLDER, about_section(), 1)
     return f"""{head("South Whidbey Sunrise", "South Whidbey Sunrise, a weekday morning newscast for the south end of Whidbey Island.")}
 {masthead("home")}
   <main id="main" class="wrap home" tabindex="-1">
@@ -1607,10 +1658,7 @@ def render_episode_page(ep):
     summary = ep["meta_summary"]
     if len(summary) > 200:
         summary = summary[:197].rsplit(" ", 1)[0] + "..."
-    tab_title = f"{long_date(ep['date'])} | South Whidbey Sunrise"
-    return f"""{head(tab_title, summary, path=f"/episodes/{ep['date']}/", og_type="article")}
-{masthead("episode")}
-  <main id="main" class="wrap home" tabindex="-1">
+    content = f"""  <main id="main" class="wrap home" tabindex="-1">
     <article aria-labelledby="edition-title">
 {edition}
 
@@ -1632,7 +1680,20 @@ def render_episode_page(ep):
         </section>
       </div>{nav}
     </article>
-  </main>
+  </main>"""
+    return episode_page(ep["date"], summary, content)
+
+
+def episode_page(date, summary, content):
+    """Current chrome around one edition's content. The one shape
+    a fresh render and a rewrap share, so they cannot drift.
+    Titles are chrome: date | South Whidbey Sunrise, everywhere."""
+    tab_title = f"{long_date(date)} | South Whidbey Sunrise"
+    return f"""{head(tab_title, summary, path=f"/episodes/{date}/", og_type="article")}
+{masthead("episode")}
+{CONTENT_START}
+{content}
+{CONTENT_END}
 {footer(back_link=True)}
 {CHAPTER_PLAY_SCRIPT}
 </body>
@@ -1717,9 +1778,48 @@ def assemble():
     print(f"episodes assembled: {len(listings)}")
 
 
+def rewrap():
+    """Rebuild chrome around every saved episode; the news between
+    the markers is byte-untouched apart from the fenced player.
+    Pre-marker pages are recognized by their <main>, which every
+    era shares, and gain markers in the same pass. Edition
+    fragments get the same player, and any baked About becomes
+    the placeholder assembly injects."""
+    for ep in load_listings():
+        date = ep["date"]
+        path = os.path.join(EP_ROOT, date, "index.html")
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        desc = re.search(r'<meta name="description" content="(.*?)">', page)
+        m = re.search(re.escape(CONTENT_START) + r"\n(.*)\n"
+                      + re.escape(CONTENT_END), page, flags=re.S)
+        if m is None:
+            m = re.search(r"(  <main .*?</main>)", page, flags=re.S)
+        if not desc or m is None:
+            raise SystemExit(f"{path}: description or content not found")
+        content = refresh_player(m.group(1), path)
+        updated = episode_page(date, unescape(desc.group(1)), content)
+        if updated != page:
+            write(f"episodes/{date}/index.html", updated)
+        path = os.path.join(EP_ROOT, date, "edition.html")
+        with open(path, encoding="utf-8") as fh:
+            edition = fh.read()
+        updated = refresh_player(edition, path)
+        updated = re.sub(
+            r'<section class="home-about".*?</section>',
+            ABOUT_PLACEHOLDER, updated, flags=re.S)
+        if updated.count(ABOUT_PLACEHOLDER) != 1:
+            raise SystemExit(f"{path}: expected one {ABOUT_PLACEHOLDER}")
+        if updated != edition:
+            write(f"episodes/{date}/edition.html", updated)
+    assemble()
+
+
 def main(argv):
     if len(argv) == 3 and argv[1] == "--render":
         render_episode(argv[2])
+    elif argv[1:] == ["--rewrap"]:
+        rewrap()
     elif len(argv) == 1:
         assemble()
     else:

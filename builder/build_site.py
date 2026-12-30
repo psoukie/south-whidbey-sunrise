@@ -234,9 +234,10 @@ PROTO_CSS = r""":root {
   --water: #9AD0FD;
   --gold: #FEC83E;
   --rule: color-mix(in srgb, var(--navy) 24%, var(--paper));
-  /* Type (Dec 30, 2026): Literata body copy, Archivo headings
-     and furniture, Archivo Expanded caps for kickers -- wider
-     letters read lower, so the caps label without shouting.
+  /* Type (Dec 30, 2026): Literata body copy, Archivo headings,
+     furniture, and caps kickers at regular width (Expanded was
+     tried the same day and read too wide in context). Kickers and
+     the footer wear --home-muted, the source-attribution color.
      Two families, from Google Fonts (link in the chrome head);
      the fallbacks are what a reader gets if it never arrives. */
   --serif: "Literata", Georgia, serif;
@@ -317,9 +318,10 @@ time { font-variant-numeric: tabular-nums; }
 .lead { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
 .meta, .sample-note { font-size: 0.875rem; }
 .kicker {
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
-  font-size: 10.56px;
-  letter-spacing: .115em; text-transform: uppercase; line-height: 1.3;
+  font-family: var(--sans); font-weight: 650;
+  font-size: 11px;
+  letter-spacing: .14em; text-transform: uppercase; line-height: 1.3;
+  color: var(--home-muted);
 }
 .meta { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; margin-block: 0.45rem 0.85rem; }
 .meta time + time::before { content: "·"; margin-inline-end: 0.6rem; }
@@ -368,7 +370,7 @@ time { font-variant-numeric: tabular-nums; }
 .transcript section { border-block-start: 1px solid var(--rule); padding-block: 1.05rem; }
 .transcript section:target { border-block-start: 3px solid var(--navy); }
 .transcript h3 { margin-block: 0.3rem 0.5rem; }
-.footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 13px; line-height: 1.55; }
+.footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); font-size: 13px; line-height: 1.55; color: var(--home-muted); }
 .footer p + p { margin-block-start: 0.3rem; }
 
 @media (min-width: 48rem) {
@@ -619,10 +621,11 @@ html {
 }
 .home { line-height: 1.5; }
 .home-label {
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
-  font-size: 10.56px; line-height: 1.3;
-  letter-spacing: .115em;
+  font-family: var(--sans); font-weight: 650;
+  font-size: 11px; line-height: 1.3;
+  letter-spacing: .14em;
   text-transform: uppercase;
+  color: var(--home-muted);
 }
 .home-edition {
   display: flex; gap: 11px; flex-wrap: wrap; align-items: baseline;
@@ -788,8 +791,9 @@ html {
 .episode-card { position: relative; min-width: 0; line-height: 1.5; }
 .episode-date {
   display: block; margin-bottom: 3px;
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px;
+  font-family: var(--sans); font-weight: 650; font-size: 11px;
   line-height: 1.3; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--home-muted);
 }
 .episode-card > h2, .episode-card > h3 {
   font: 700 1.02rem/1.32 var(--sans); letter-spacing: -.01em;
@@ -802,9 +806,9 @@ html {
 .episode-roundup { margin-top: 4px; font: 14.5px/1.5 var(--serif); color: var(--home-ink); }
 .episode-feature { margin-top: 9px; }
 .episode-feature-label {
-  margin-bottom: 3px; font-family: var(--sans); font-weight: 650; font-stretch: 116%;
-  font-size: 9.6px; line-height: 1.3;
-  letter-spacing: .115em; text-transform: uppercase; color: var(--home-ink);
+  margin-bottom: 3px; font-family: var(--sans); font-weight: 650;
+  font-size: 10px; line-height: 1.3;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--home-muted);
 }
 .episode-feature :is(h3, h4) { margin: 0; font: 700 .9rem/1.3 var(--sans); }
 /* The archive link closes the listing: a hairline and air above
@@ -865,8 +869,8 @@ html {
 }
 .home-travel.wt-travel { padding: 12px 16px; margin-top: 14px; }
 .wt-weather h2.wt-kick, .wt-travel h2.wt-kick {
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px; line-height: 1.3;
-  letter-spacing: .115em;
+  font-family: var(--sans); font-weight: 650; font-size: 11px; line-height: 1.3;
+  letter-spacing: .14em;
   text-transform: uppercase; margin: 0 0 9px;
 }
 .wt-weather h2.wt-kick { color: #7a6420; }
@@ -875,7 +879,7 @@ html {
 .wt-days { display: flex; text-align: center; }
 .wt-day { flex: 1; padding: 0 4px; min-width: 0; }
 .wt-day + .wt-day { border-left: 1px solid #d8cfae; }
-.wt-dow { font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.56px; line-height: 1.3; letter-spacing: .115em; text-transform: uppercase; }
+.wt-dow { font-family: var(--sans); font-weight: 650; font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--home-muted); }
 .wt-day svg { display: block; margin: 0 auto; }
 .wt-hi { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
 .wt-lo { font-size: 13px; color: #6b7c90; line-height: 1.3; }
@@ -898,8 +902,8 @@ html {
 .wt-amb { color: #96690a; }
 .wt-red { color: #982f2a; }
 .wt-ok {
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%; font-size: 10.08px; line-height: 1.3;
-  letter-spacing: .115em; text-transform: uppercase;
+  font-family: var(--sans); font-weight: 650; font-size: 10.5px; line-height: 1.3;
+  letter-spacing: .14em; text-transform: uppercase;
   color: #7d8fa3; padding-top: 4px;
 }
 
@@ -922,10 +926,11 @@ html {
 /* The .home-label kicker, restated for an h2: .home h2 outranks
    .home-label, so wearing that class would not take. */
 .home h2.dept-kick {
-  font-family: var(--sans); font-weight: 650; font-stretch: 116%;
-  font-size: 10.56px; line-height: 1.3;
-  letter-spacing: .115em;
+  font-family: var(--sans); font-weight: 650;
+  font-size: 11px; line-height: 1.3;
+  letter-spacing: .14em;
   text-transform: uppercase;
+  color: var(--home-muted);
   margin-bottom: 10px;
 }
 .dept-cols {
@@ -1017,9 +1022,9 @@ html {
 }
 .chapter-play:hover { color: #b8860b; }
 .transcript .speaker {
-  font-family: var(--sans); font-size: .7488rem; font-weight: 650;
-  font-stretch: 116%; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
-  color: color-mix(in srgb, var(--navy) 58%, var(--paper));
+  font-family: var(--sans); font-size: .78rem; font-weight: 650;
+  letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
+  color: var(--home-muted);
   margin-block: 1.1rem 0;
 }
 /* The label belongs to the paragraph under it: no paragraph rhythm
@@ -1055,7 +1060,7 @@ def head(title, meta_desc, path="/", og_type="website"):
   <meta property="og:image:alt" content="South Whidbey Sunrise">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">

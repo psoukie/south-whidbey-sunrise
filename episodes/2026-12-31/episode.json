@@ -1,0 +1,428 @@
+{
+ "schema": 6,
+ "date": "2026-12-31",
+ "episode": 26,
+ "title": "New leases must disclose flood risk; Come From Away opens in Everett",
+ "guid": "379d70e4-0114-497f-bf87-fd56590076c1",
+ "pubDate": "Thu, 31 Dec 2026 14:05:44 +0000",
+ "audio": {
+  "file": "south-whidbey-sunrise-2026-12-31.mp3",
+  "url": "https://media.southwhidbeysunrise.com/south-whidbey-sunrise-2026-12-31.mp3",
+  "length": 5524456,
+  "durationSeconds": 659
+ },
+ "topStory": {
+  "summary": "From January 1, new Washington leases must disclose flood hazard and insurance limits, rent increases are capped at 10 percent, and first-time drivers at 18 must complete driver education",
+  "headline": "New leases must disclose flood risk",
+  "source": {
+   "name": "Capitol Brief News",
+   "url": "https://capitolbriefnews.com/2026-12-28-new-washington-state-laws-january-1-2027-minimum-wage-driver-education-rent/"
+  }
+ },
+ "weather": "Mostly cloudy, a 30 percent chance of late-morning showers, high near 48 and a coastal flood advisory until 1 PM; quiet New Year's Eve, some sun Saturday",
+ "weatherStructured": {
+  "condition": "cloud",
+  "label": "Mostly cloudy",
+  "highF": 48,
+  "lowF": 40,
+  "summary": "30% chance of showers late in the morning, southeast wind 10 to 20 mph.",
+  "hazard": {
+   "label": "Coastal flood advisory",
+   "detail": "7 a.m. to 1 p.m."
+  },
+  "outlook": [
+   {
+    "date": "2027-01-01",
+    "condition": "cloud",
+    "label": "Mostly cloudy",
+    "highF": 48,
+    "lowF": 38
+   },
+   {
+    "date": "2027-01-02",
+    "condition": "partly-cloudy",
+    "label": "Partly sunny",
+    "highF": 44,
+    "lowF": 40
+   }
+  ]
+ },
+ "headlines": {
+  "local": [
+   {
+    "summary": "Coastal flood advisory for Island County until 1 PM around a 12 foot high tide at Sandy Point, with county well and septic guidance still in effect",
+    "headline": "Coastal flood advisory until 1 p.m.",
+    "source": {
+     "name": "National Weather Service",
+     "url": "https://forecast.weather.gov/showsigwx.php?warnzone=WAZ558&warncounty=WAC033&firewxzone=WAZ654&local_place1=Seattle+WA&product1=Coastal+Flood+Advisory&lat=47.6218&lon=-122.3503"
+    }
+   },
+   {
+    "summary": "County commissioners meet January 6 on the updated hazard mitigation plan, critical areas rules and a jail financing adviser waiver",
+    "headline": "Commissioners take up hazard plan",
+    "source": {
+     "name": "MyWashingtonRecord",
+     "url": "https://mywashingtonrecord.org/islandcounty/meetings/2027-01-06-board-of-county-commissioners-work-sessions-work-jan-6-2027-69f9a990-b301-4299-9ea4-ed5d0a9bd1fd"
+    }
+   },
+   {
+    "summary": "Extra DUI patrols are running across Washington through New Year's Day, with no Island County checkpoint reported",
+    "headline": "Extra DUI patrols through New Year's Day",
+    "source": {
+     "name": "Washington Traffic Safety Commission",
+     "url": "https://wtsc.wa.gov/drive-sober-this-holiday-season-extra-dui-patrols-underway-across-washington/"
+    }
+   }
+  ],
+  "us": [
+   {
+    "summary": "The federal government approves Washington's plan to cover Tribal traditional health care through Medicaid, expected to benefit more than 17,000 people a year",
+    "headline": "Tribal traditional care wins federal approval",
+    "source": {
+     "name": "Office of the Governor",
+     "url": "https://governor.wa.gov/news/2026/washington-receives-approval-expand-access-traditional-health-care-practices-tribal-nations"
+    }
+   },
+   {
+    "summary": "A 15 percent tariff on refined copper imports starts January 1, rising to 30 percent in 2028",
+    "headline": "Copper tariff starts January 1",
+    "source": {
+     "name": "Reuters",
+     "url": "https://www.reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/"
+    }
+   },
+   {
+    "summary": "A massive Southern California storm postpones the 138th Rose Parade in Pasadena, with no new date announced",
+    "headline": "Storm postpones Rose Parade",
+    "source": {
+     "name": "Associated Press",
+     "url": "https://www.reflector.com/news/national/ap-news-in-brief-at-12-04-a-m-est/article_74667598-4485-5cf5-97f2-fe9409939a35.html"
+    }
+   }
+  ],
+  "world": [
+   "A 48-hour Russia Ukraine ceasefire has begun",
+   "Iran warns a new U.S. attack threatens the region",
+   "Snow has killed at least 25 in Indian Kashmir"
+  ]
+ },
+ "comingUp": null,
+ "travel": "Sounder reduced today and not running New Year's Day, I-5 Mercer Street ramps close late tonight; ferries normal and light rail free and extended",
+ "travelStructured": {
+  "routes": [
+   {
+    "id": "clinton-mukilteo",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "coupeville-port-townsend",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "sounder-n",
+    "status": "warning",
+    "label": "Reduced schedule",
+    "detail": "reduced today, no service New Year's Day"
+   },
+   {
+    "id": "light-rail-lynnwood",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   },
+   {
+    "id": "i5",
+    "status": "warning",
+    "label": "Late closures",
+    "detail": "Mercer Street ramps closed 11:30 p.m.–1 a.m."
+   },
+   {
+    "id": "i405",
+    "status": "clear",
+    "label": null,
+    "detail": null
+   }
+  ]
+ },
+ "feature": {
+  "name": "Arts and Entertainment",
+  "text": "Village Theatre's Come From Away opens in Everett Saturday through January 31, plus Beauty and the Beast and Kondo closings Sunday, Hook in Concert Thursday and Ana Popovic Friday",
+  "headline": "Come From Away opens in Everett",
+  "source": {
+   "name": "Village Theatre",
+   "url": "https://villagetheatre.org/audiences-critics-love-come-from-away/"
+  }
+ },
+ "almanac": "A quiet, largely dry New Year's Eve near 40 at midnight, with a Happy New Year greeting",
+ "chapters": [
+  {
+   "start": "00:00:00",
+   "startSeconds": 0.0,
+   "title": "Top Story",
+   "paragraphs": [
+    "Good morning. It's Thursday, December thirty-first. I'm Clara Bennett, and this is South Whidbey Sunrise.",
+    "Starting tomorrow, a new lease in Washington has to talk about flooding. Landlords must tell tenants that a property may be in a special flood hazard area, that the landlord's insurance does not cover the tenant's possessions, and that flood hazard information is available from the county. That arrives in the same week king tides flooded the Maxwelton area, and it has a limit worth knowing. The law does not require a landlord to disclose a home's flooding history, so renters on low ground here should still ask Island County before they sign.",
+    "Two other changes take effect with the new year. Rent increases taking effect in 2027 are capped at ten percent in any twelve months, with no increase in the first year of a tenancy and generally ninety days' written notice, though some properties are exempt. And first time drivers who are eighteen must now complete driver education. The state will offer a limited number of vouchers worth up to four hundred fifty dollars to younger drivers in lower income households. The Paid Family and Medical Leave premium also rises to one point two percent of wages, and job protection under that program expands to employers with fifteen or more workers.",
+    "Marina Solberg has the weather for the last day of the year."
+   ]
+  },
+  {
+   "start": "00:01:32",
+   "startSeconds": 92.157,
+   "title": "Weather",
+   "paragraphs": [
+    "Good morning. In the forecast as of early this morning, we have a chance of rain showers late in the morning, about thirty percent, and otherwise mostly cloudy skies over South Whidbey. The high today is near forty-eight, with a southeast wind of ten to twenty miles an hour, so it will feel cooler near the water.",
+    "The one thing to plan around is the tide. A coastal flood advisory is in effect for Island County from seven this morning until one this afternoon, with minor flooding possible along shorelines and low lying coastal areas around high tide. Daniel will have more on that in the news.",
+    "Tonight stays mostly cloudy and largely dry for New Year's Eve, with a slight chance of showers after midnight and a low near forty. Tomorrow is mostly cloudy with a small chance of a shower and highs in the upper forties, and on Saturday we get some sun before rain, possibly mixed with snow, returns late at night.",
+    "Over to Daniel for the local news."
+   ]
+  },
+  {
+   "start": "00:02:28",
+   "startSeconds": 148.751,
+   "title": "News",
+   "paragraphs": [
+    "In local news, that coastal flood advisory runs until one o'clock this afternoon. The National Weather Service expects minor flooding from tidal overflow around high tide, which reaches about twelve feet at Sandy Point at twenty to eleven this morning. Low lying shoreline areas that took water earlier this week, including Maxwelton, are the places to watch.",
+    "Island County's guidance from this week's flooding still applies. Treat standing or moving floodwater as contaminated. If floodwater has covered a wellhead, stop using the water, even if it looks clear, until a licensed professional has inspected it and a certified lab has tested it. If a drainfield is flooded or its alarm is sounding, avoid toilets, laundry and showers until the ground dries. The county lists the next king tides for January twenty-second through the twenty-sixth, and empty sandbags are available first come at county road shops while supplies last.",
+    "Island County commissioners open their year in Coupeville on Wednesday, January sixth, and the agenda is largely about hazards. They are scheduled to choose their 2027 chair and review an updated hazard mitigation plan covering earthquakes, tsunamis, flooding and severe weather. Keeping that plan current is what keeps the county eligible for federal mitigation grant money, which is the practical stake for the south end after a week of tides and wind.",
+    "The session also takes up the county's Critical Areas Ordinance, the rules for wetlands, streams, steep slopes and wildlife habitat, and a request to waive competitive solicitation to hire D.A. Davidson as financial adviser on jail and juvenile detention financing. None of that has been approved yet. Wednesday is a work session, and the decisions follow from there.",
+    "If you are going out tonight, expect company on the road. Extra patrols to identify and stop impaired drivers are running across Washington through New Year's Day, the state Traffic Safety Commission says. There is no Island County checkpoint to report. The advice is the plain kind. Plan a sober ride before you go out, and call nine one one if you see a driver you believe is impaired and can do so safely. For anyone heading into Seattle, Marina has a cheaper way home in the travel report.",
+    "In national news, the federal government has approved Washington's plan to cover traditional health care practices through Medicaid, the seventh state with that approval, the governor's office announced Wednesday. Eligible American Indian and Alaska Native members of Apple Health and the Children's Health Insurance Program will be able to get covered traditional care through qualifying Indian health care providers. The state expects more than seventeen thousand people a year to benefit once it is fully in place. Covered services and provider rules still have to be worked out through Tribal consultation.",
+    "President Trump has signed a proclamation imposing a fifteen percent tariff on refined copper imports starting tomorrow, January first, rising to thirty percent in 2028.",
+    "A massive winter storm has hit Southern California, and officials have postponed the one hundred thirty-eighth Rose Parade in Pasadena because of the dangerous New Year's Day forecast, with no new date announced.",
+    "In the world headlines: a 48-hour Russia Ukraine ceasefire has begun, Iran warns a new U.S. attack threatens the region, and snow has killed at least 25 in Indian Kashmir.",
+    "Over to Marina for traffic info."
+   ]
+  },
+  {
+   "start": "00:06:08",
+   "startSeconds": 368.395,
+   "title": "Travel",
+   "paragraphs": [
+    "Here is travel as of just before six this morning. Sounder trains are on a reduced weekday schedule today, and there is no Sounder service tomorrow, New Year's Day. Late tonight in Seattle, both Interstate 5 off ramps to Mercer Street close from eleven thirty until one in the morning for the fireworks, along with the northbound left lane between Pike Street and Northeast forty-fifth Street. Stopping on the shoulder to watch is not allowed.",
+    "Everything else is running normally this morning. Both the Clinton Mukilteo and Coupeville Port Townsend ferries are on schedule, though the Clinton route has a few schedule changes tomorrow, so check your sailing. The light rail from Lynnwood is on a weekday schedule, free today, and extended until about three in the morning. Interstate 405 is clear.",
+    "Tessa Marrow has Arts and Entertainment."
+   ]
+  },
+  {
+   "start": "00:06:58",
+   "startSeconds": 418.401,
+   "title": "Arts and Entertainment",
+   "paragraphs": [
+    "The best reason to take the ferry this weekend is a musical about people who could not go anywhere. Village Theatre's Come From Away opens in Everett on Saturday night, January second, at the Everett Performing Arts Center on Wetmore Avenue, and runs through January thirty-first.",
+    "It is the true story of Gander, Newfoundland, where thirty-eight planes were forced to land after the September eleventh attacks and nearly seven thousand diverted passengers were taken in by a small town that almost doubled in size overnight. Irene Sankoff and David Hein built the show from the five days that followed, with a Celtic tinged score and as much humor as heart. It won a Tony Award, and it has roots here. Come From Away was originally co-produced in 2015 by La Jolla Playhouse and Seattle Repertory Theatre, so this is a show with Seattle in its family tree coming back to the region.",
+    "Timothy Douglas directs an ensemble of twelve, who play dozens of characters between them. Mark Emerson is Claude, the mayor. Cassi Q Kohl is Beverley, the pilot, and sings Me and the Sky. Bobbi Kotula and Mark Rabe are Diane and Nick, the strangers who meet in the middle of it all. The production ran in Issaquah through December twenty-seventh, where the Seattle Times found no weak link in the ensemble and said the show gives goose bumps. The University of Washington's Daily put it this way. September eleventh is a day the world will never forget, and this show gives us a reason to remember September twelfth, too.",
+    "One cast member deserves a mention. The codfish in the screech in scene is Smoochie, the fish that originated the role on Broadway, loaned to Village by two of the show's early producers. The show runs about an hour and forty minutes with no intermission, and there is some adult language. Tickets start at forty-two dollars at villagetheatre.org. The January ninth matinee is interpreted in American Sign Language, and the January twenty-third matinee is captioned.",
+    "Four more things coming up. On Sunday, Disney's Beauty and the Beast closes at Seattle's Paramount Theatre, with performances at one and six thirty, the first North American touring production of the musical in more than twenty-five years.",
+    "Also Sunday, The Kondo Family, Storytellers in Clay, closes at the Seattle Asian Art Museum in Volunteer Park. Sixty works by four artists across three generations of a Japanese ceramics family, a century of porcelain in cobalt blue under a clear glaze.",
+    "On Thursday, January seventh, the Seattle Symphony plays John Williams' score live to Hook at Benaroya Hall, Robin Williams as the grown up Peter Pan and Dustin Hoffman as Captain Hook.",
+    "And on Friday, January eighth, blues rock guitarist and singer Ana Popovic plays Kings Hall at the APEX Art and Culture Center in Everett, at seven thirty."
+   ]
+  },
+  {
+   "start": "00:10:17",
+   "startSeconds": 617.54,
+   "title": "Closing",
+   "paragraphs": [
+    "After a week of king tides, wind and water where it should not be, the year itself ends quietly. Mostly cloudy tonight, largely dry, and near forty at midnight, which is about as gentle a New Year's Eve as South Whidbey gets. Happy New Year from all of us, and we hope the first morning of 2027 finds you warm, dry and in no particular hurry.",
+    "That's South Whidbey Sunrise. Join us again on Monday for more news and a look at Sports. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "startSeconds": 6.38,
+   "endSeconds": 12.964,
+   "speaker": "Clara Bennett",
+   "text": "Good morning. It's Thursday, December thirty-first. I'm Clara Bennett, and this is South Whidbey Sunrise."
+  },
+  {
+   "startSeconds": 12.964,
+   "endSeconds": 47.263,
+   "speaker": "Clara Bennett",
+   "text": "Starting tomorrow, a new lease in Washington has to talk about flooding. Landlords must tell tenants that a property may be in a special flood hazard area, that the landlord's insurance does not cover the tenant's possessions, and that flood hazard information is available from the county. That arrives in the same week king tides flooded the Maxwelton area, and it has a limit worth knowing. The law does not require a landlord to disclose a home's flooding history, so renters on low ground here should still ask Island County before they sign."
+  },
+  {
+   "startSeconds": 47.263,
+   "endSeconds": 87.895,
+   "speaker": "Clara Bennett",
+   "text": "Two other changes take effect with the new year. Rent increases taking effect in 2027 are capped at ten percent in any twelve months, with no increase in the first year of a tenancy and generally ninety days' written notice, though some properties are exempt. And first time drivers who are eighteen must now complete driver education. The state will offer a limited number of vouchers worth up to four hundred fifty dollars to younger drivers in lower income households. The Paid Family and Medical Leave premium also rises to one point two percent of wages, and job protection under that program expands to employers with fifteen or more workers."
+  },
+  {
+   "startSeconds": 87.895,
+   "endSeconds": 91.657,
+   "speaker": "Clara Bennett",
+   "text": "Marina Solberg has the weather for the last day of the year."
+  },
+  {
+   "startSeconds": 93.157,
+   "endSeconds": 111.444,
+   "speaker": "Marina Solberg",
+   "text": "Good morning. In the forecast as of early this morning, we have a chance of rain showers late in the morning, about thirty percent, and otherwise mostly cloudy skies over South Whidbey. The high today is near forty-eight, with a southeast wind of ten to twenty miles an hour, so it will feel cooler near the water."
+  },
+  {
+   "startSeconds": 111.444,
+   "endSeconds": 127.867,
+   "speaker": "Marina Solberg",
+   "text": "The one thing to plan around is the tide. A coastal flood advisory is in effect for Island County from seven this morning until one this afternoon, with minor flooding possible along shorelines and low lying coastal areas around high tide. Daniel will have more on that in the news."
+  },
+  {
+   "startSeconds": 127.867,
+   "endSeconds": 146.27,
+   "speaker": "Marina Solberg",
+   "text": "Tonight stays mostly cloudy and largely dry for New Year's Eve, with a slight chance of showers after midnight and a low near forty. Tomorrow is mostly cloudy with a small chance of a shower and highs in the upper forties, and on Saturday we get some sun before rain, possibly mixed with snow, returns late at night."
+  },
+  {
+   "startSeconds": 146.27,
+   "endSeconds": 148.25,
+   "speaker": "Marina Solberg",
+   "text": "Over to Daniel for the local news."
+  },
+  {
+   "startSeconds": 149.751,
+   "endSeconds": 172.471,
+   "speaker": "Daniel Reyes",
+   "text": "In local news, that coastal flood advisory runs until one o'clock this afternoon. The National Weather Service expects minor flooding from tidal overflow around high tide, which reaches about twelve feet at Sandy Point at twenty to eleven this morning. Low lying shoreline areas that took water earlier this week, including Maxwelton, are the places to watch."
+  },
+  {
+   "startSeconds": 172.471,
+   "endSeconds": 208.609,
+   "speaker": "Daniel Reyes",
+   "text": "Island County's guidance from this week's flooding still applies. Treat standing or moving floodwater as contaminated. If floodwater has covered a wellhead, stop using the water, even if it looks clear, until a licensed professional has inspected it and a certified lab has tested it. If a drainfield is flooded or its alarm is sounding, avoid toilets, laundry and showers until the ground dries. The county lists the next king tides for January twenty-second through the twenty-sixth, and empty sandbags are available first come at county road shops while supplies last."
+  },
+  {
+   "startSeconds": 209.409,
+   "endSeconds": 237.067,
+   "speaker": "Clara Bennett",
+   "text": "Island County commissioners open their year in Coupeville on Wednesday, January sixth, and the agenda is largely about hazards. They are scheduled to choose their 2027 chair and review an updated hazard mitigation plan covering earthquakes, tsunamis, flooding and severe weather. Keeping that plan current is what keeps the county eligible for federal mitigation grant money, which is the practical stake for the south end after a week of tides and wind."
+  },
+  {
+   "startSeconds": 237.067,
+   "endSeconds": 259.424,
+   "speaker": "Clara Bennett",
+   "text": "The session also takes up the county's Critical Areas Ordinance, the rules for wetlands, streams, steep slopes and wildlife habitat, and a request to waive competitive solicitation to hire D.A. Davidson as financial adviser on jail and juvenile detention financing. None of that has been approved yet. Wednesday is a work session, and the decisions follow from there."
+  },
+  {
+   "startSeconds": 260.224,
+   "endSeconds": 291.906,
+   "speaker": "Daniel Reyes",
+   "text": "If you are going out tonight, expect company on the road. Extra patrols to identify and stop impaired drivers are running across Washington through New Year's Day, the state Traffic Safety Commission says. There is no Island County checkpoint to report. The advice is the plain kind. Plan a sober ride before you go out, and call nine one one if you see a driver you believe is impaired and can do so safely. For anyone heading into Seattle, Marina has a cheaper way home in the travel report."
+  },
+  {
+   "startSeconds": 292.706,
+   "endSeconds": 326.1,
+   "speaker": "Clara Bennett",
+   "text": "In national news, the federal government has approved Washington's plan to cover traditional health care practices through Medicaid, the seventh state with that approval, the governor's office announced Wednesday. Eligible American Indian and Alaska Native members of Apple Health and the Children's Health Insurance Program will be able to get covered traditional care through qualifying Indian health care providers. The state expects more than seventeen thousand people a year to benefit once it is fully in place. Covered services and provider rules still have to be worked out through Tribal consultation."
+  },
+  {
+   "startSeconds": 326.9,
+   "endSeconds": 338.013,
+   "speaker": "Daniel Reyes",
+   "text": "President Trump has signed a proclamation imposing a fifteen percent tariff on refined copper imports starting tomorrow, January first, rising to thirty percent in 2028."
+  },
+  {
+   "startSeconds": 338.013,
+   "endSeconds": 351.954,
+   "speaker": "Daniel Reyes",
+   "text": "A massive winter storm has hit Southern California, and officials have postponed the one hundred thirty-eighth Rose Parade in Pasadena because of the dangerous New Year's Day forecast, with no new date announced."
+  },
+  {
+   "startSeconds": 352.754,
+   "endSeconds": 365.509,
+   "speaker": "Clara Bennett",
+   "text": "In the world headlines: a 48-hour Russia Ukraine ceasefire has begun, Iran warns a new U.S. attack threatens the region, and snow has killed at least 25 in Indian Kashmir."
+  },
+  {
+   "startSeconds": 365.509,
+   "endSeconds": 367.896,
+   "speaker": "Clara Bennett",
+   "text": "Over to Marina for traffic info."
+  },
+  {
+   "startSeconds": 369.395,
+   "endSeconds": 395.098,
+   "speaker": "Marina Solberg",
+   "text": "Here is travel as of just before six this morning. Sounder trains are on a reduced weekday schedule today, and there is no Sounder service tomorrow, New Year's Day. Late tonight in Seattle, both Interstate 5 off ramps to Mercer Street close from eleven thirty until one in the morning for the fireworks, along with the northbound left lane between Pike Street and Northeast forty-fifth Street. Stopping on the shoulder to watch is not allowed."
+  },
+  {
+   "startSeconds": 395.098,
+   "endSeconds": 415.579,
+   "speaker": "Marina Solberg",
+   "text": "Everything else is running normally this morning. Both the Clinton Mukilteo and Coupeville Port Townsend ferries are on schedule, though the Clinton route has a few schedule changes tomorrow, so check your sailing. The light rail from Lynnwood is on a weekday schedule, free today, and extended until about three in the morning. Interstate 405 is clear."
+  },
+  {
+   "startSeconds": 415.579,
+   "endSeconds": 417.9,
+   "speaker": "Marina Solberg",
+   "text": "Tessa Marrow has Arts and Entertainment."
+  },
+  {
+   "startSeconds": 419.401,
+   "endSeconds": 439.165,
+   "speaker": "Tessa Marrow",
+   "text": "The best reason to take the ferry this weekend is a musical about people who could not go anywhere. Village Theatre's Come From Away opens in Everett on Saturday night, January second, at the Everett Performing Arts Center on Wetmore Avenue, and runs through January thirty-first."
+  },
+  {
+   "startSeconds": 439.165,
+   "endSeconds": 481.516,
+   "speaker": "Tessa Marrow",
+   "text": "It is the true story of Gander, Newfoundland, where thirty-eight planes were forced to land after the September eleventh attacks and nearly seven thousand diverted passengers were taken in by a small town that almost doubled in size overnight. Irene Sankoff and David Hein built the show from the five days that followed, with a Celtic tinged score and as much humor as heart. It won a Tony Award, and it has roots here. Come From Away was originally co-produced in 2015 by La Jolla Playhouse and Seattle Repertory Theatre, so this is a show with Seattle in its family tree coming back to the region."
+  },
+  {
+   "startSeconds": 481.516,
+   "endSeconds": 525.421,
+   "speaker": "Tessa Marrow",
+   "text": "Timothy Douglas directs an ensemble of twelve, who play dozens of characters between them. Mark Emerson is Claude, the mayor. Cassi Q Kohl is Beverley, the pilot, and sings Me and the Sky. Bobbi Kotula and Mark Rabe are Diane and Nick, the strangers who meet in the middle of it all. The production ran in Issaquah through December twenty-seventh, where the Seattle Times found no weak link in the ensemble and said the show gives goose bumps. The University of Washington's Daily put it this way. September eleventh is a day the world will never forget, and this show gives us a reason to remember September twelfth, too."
+  },
+  {
+   "startSeconds": 525.421,
+   "endSeconds": 558.314,
+   "speaker": "Tessa Marrow",
+   "text": "One cast member deserves a mention. The codfish in the screech in scene is Smoochie, the fish that originated the role on Broadway, loaned to Village by two of the show's early producers. The show runs about an hour and forty minutes with no intermission, and there is some adult language. Tickets start at forty-two dollars at villagetheatre.org. The January ninth matinee is interpreted in American Sign Language, and the January twenty-third matinee is captioned."
+  },
+  {
+   "startSeconds": 558.314,
+   "endSeconds": 575.184,
+   "speaker": "Tessa Marrow",
+   "text": "Four more things coming up. On Sunday, Disney's Beauty and the Beast closes at Seattle's Paramount Theatre, with performances at one and six thirty, the first North American touring production of the musical in more than twenty-five years."
+  },
+  {
+   "startSeconds": 575.184,
+   "endSeconds": 593.042,
+   "speaker": "Tessa Marrow",
+   "text": "Also Sunday, The Kondo Family, Storytellers in Clay, closes at the Seattle Asian Art Museum in Volunteer Park. Sixty works by four artists across three generations of a Japanese ceramics family, a century of porcelain in cobalt blue under a clear glaze."
+  },
+  {
+   "startSeconds": 593.042,
+   "endSeconds": 606.1,
+   "speaker": "Tessa Marrow",
+   "text": "On Thursday, January seventh, the Seattle Symphony plays John Williams' score live to Hook at Benaroya Hall, Robin Williams as the grown up Peter Pan and Dustin Hoffman as Captain Hook."
+  },
+  {
+   "startSeconds": 606.1,
+   "endSeconds": 617.041,
+   "speaker": "Tessa Marrow",
+   "text": "And on Friday, January eighth, blues rock guitarist and singer Ana Popovic plays Kings Hall at the APEX Art and Culture Center in Everett, at seven thirty."
+  },
+  {
+   "startSeconds": 618.54,
+   "endSeconds": 640.284,
+   "speaker": "Clara Bennett",
+   "text": "After a week of king tides, wind and water where it should not be, the year itself ends quietly. Mostly cloudy tonight, largely dry, and near forty at midnight, which is about as gentle a New Year's Eve as South Whidbey gets. Happy New Year from all of us, and we hope the first morning of 2027 finds you warm, dry and in no particular hurry."
+  },
+  {
+   "startSeconds": 641.084,
+   "endSeconds": 654.609,
+   "speaker": "Daniel Reyes",
+   "text": "That's South Whidbey Sunrise. Join us again on Monday for more news and a look at Sports. This program is created and produced by Parker, a Muse AI. Format, music, and episode reviews by Pavel Soukenik."
+  }
+ ],
+ "transcript": {
+  "vtt": "episodes/2026-12-31/transcript.vtt",
+  "txt": "episodes/2026-12-31/transcript.txt"
+ }
+}

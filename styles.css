@@ -361,6 +361,28 @@ html {
       transition: transform 160ms ease, background-color 160ms ease;
     }
   }
+  /* Tap anywhere to close, still no JavaScript (Jan 1, 2027):
+     the menu is a <details>, not :target, so the open summary
+     itself carries a transparent full-screen backdrop -- any
+     tap outside the panel lands on the summary and toggles it
+     shut, exactly as tapping the X does. The panel follows the
+     summary in the document and is positioned, so it paints
+     above the backdrop and its links stay tappable. Explicit
+     size, not inset: 0: the masthead's translateZ(0) makes it
+     the containing block for fixed descendants, so inset: 0
+     would cover only the masthead; 100vw/100dvh from its top
+     covers the viewport it sits in. The mini bar is untransformed,
+     so there the same rule is plain viewport-fixed. Swiping
+     still scrolls; only a tap closes. */
+  .menu[open] summary::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    cursor: pointer;
+  }
   .menu-panel {
     position: absolute;
     inset-block-start: 100%;
@@ -506,6 +528,11 @@ html {
 .home-weather p, .home-travel p {
   font-size: 13px; color: var(--ink); margin-top: 8px;
 }
+/* Body text on the weather yellow wears the navy (Jan 1,
+   2027), the one exception to ink: warm near-black on cream
+   goes muddy, navy stays a printed color. Kickers, muted
+   lows and weekdays, and the red hazard word keep theirs. */
+.home-weather p { color: var(--navy); }
 .home-sidebar-note p, .home-about p {
   font-size: 14.5px; line-height: 1.58; color: var(--ink); margin-top: 8px;
 }
@@ -548,7 +575,10 @@ html {
    target), bullet-joined roundup, then the feature slug and
    headline. */
 .home-recent, .archive-listing { container-type: inline-size; }
-.home-recent { padding-top: 13px; border-top: 1px solid var(--home-rule); }
+/* The department rule, not a hairline (Jan 1, 2027): Recent
+   Episodes is a department of the paper, so it opens with
+   the same 2px navy as Around Whidbey and About. */
+.home-recent { padding-top: 13px; border-top: 2px solid var(--navy); }
 .archive-listing { margin-block: 1.5rem 3.5rem; }
 /* White space separates the episodes, in one column and two:
    no horizontal dividers. The gaps carry the full separation
@@ -664,14 +694,14 @@ html {
 .wt-day + .wt-day { border-left: 1px solid #d8cfae; }
 .wt-dow { font-family: var(--sans); font-weight: 650; font-size: 11px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--home-muted); }
 .wt-day svg { display: block; margin: 0 auto; }
-.wt-hi { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+.wt-hi { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; color: var(--navy); }
 .wt-lo { font-size: 13px; color: var(--home-muted); line-height: 1.3; }
-.wt-cond { font-size: 10.5px; color: var(--ink); line-height: 1.25; margin-top: 2px; }
+.wt-cond { font-size: 10.5px; color: var(--navy); line-height: 1.25; margin-top: 2px; }
 .wt-weather p.wt-sum {
-  font-size: 12.5px; color: var(--ink); line-height: 1.45;
+  font-size: 12.5px; color: var(--navy); line-height: 1.45;
   border-top: 1px solid #d8cfae; margin-top: 10px; padding-top: 8px;
 }
-.wt-weather p.wt-haz { font-size: 12.5px; margin-top: 5px; color: var(--ink); line-height: 1.45; }
+.wt-weather p.wt-haz { font-size: 12.5px; margin-top: 5px; color: var(--navy); line-height: 1.45; }
 .wt-haz b { color: #982f2a; }
 .wt-route {
   display: flex; align-items: flex-start; gap: 10.4px;

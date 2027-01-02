@@ -805,9 +805,6 @@ html {
    target), bullet-joined roundup, then the feature slug and
    headline. */
 .home-recent, .archive-listing { container-type: inline-size; }
-/* The department rule, not a hairline (Jan 1, 2027): Recent
-   Episodes is a department of the paper, so it opens with
-   the same 2px navy as Around Whidbey and About. */
 /* The day feature's double rule, inverted: thin above thick.
    Same 2px gap and same total height, so the heading sits
    exactly as far below the rule as the feature's kicker does

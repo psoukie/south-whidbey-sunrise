@@ -808,7 +808,18 @@ html {
 /* The department rule, not a hairline (Jan 1, 2027): Recent
    Episodes is a department of the paper, so it opens with
    the same 2px navy as Around Whidbey and About. */
-.home-recent { padding-top: 13px; border-top: 2px solid var(--navy); }
+/* The day feature's double rule, inverted: thin above thick.
+   Same 2px gap and same total height, so the heading sits
+   exactly as far below the rule as the feature's kicker does
+   (hence 15px of padding under a 1px border, not 13). */
+.home-recent {
+  position: relative; padding-top: 15px;
+  border-top: 1px solid var(--navy);
+}
+.home-recent::before {
+  content: ""; position: absolute; top: 2px; left: 0; right: 0;
+  border-top: 3px solid var(--navy);
+}
 .archive-listing { margin-block: 1.5rem 3.5rem; }
 /* White space separates the episodes, in one column and two:
    no horizontal dividers. The gaps carry the full separation
